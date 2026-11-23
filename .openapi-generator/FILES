@@ -151,6 +151,10 @@ docs/Model/GitHubRepositoryResponse.md
 docs/Model/GitHubSocialAccount.md
 docs/Model/GitHubStatus.md
 docs/Model/GitHubTextLink.md
+docs/Model/GoogleResolveItem.md
+docs/Model/GoogleResolveRequest.md
+docs/Model/GoogleResolveResponse.md
+docs/Model/GoogleResolveRow.md
 docs/Model/HTTPValidationError.md
 docs/Model/Imageurl.md
 docs/Model/IsLive.md
@@ -399,6 +403,10 @@ lib/Model/GitHubRepositoryResponse.php
 lib/Model/GitHubSocialAccount.php
 lib/Model/GitHubStatus.php
 lib/Model/GitHubTextLink.php
+lib/Model/GoogleResolveItem.php
+lib/Model/GoogleResolveRequest.php
+lib/Model/GoogleResolveResponse.php
+lib/Model/GoogleResolveRow.php
 lib/Model/HTTPValidationError.php
 lib/Model/Imageurl.php
 lib/Model/IsLive.php
@@ -646,6 +654,10 @@ test/Model/GitHubRepositoryTest.php
 test/Model/GitHubSocialAccountTest.php
 test/Model/GitHubStatusTest.php
 test/Model/GitHubTextLinkTest.php
+test/Model/GoogleResolveItemTest.php
+test/Model/GoogleResolveRequestTest.php
+test/Model/GoogleResolveResponseTest.php
+test/Model/GoogleResolveRowTest.php
 test/Model/HTTPValidationErrorTest.php
 test/Model/ImageurlTest.php
 test/Model/IsLiveTest.php

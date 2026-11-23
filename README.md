@@ -356,6 +356,7 @@ Class | Method | HTTP request | Description
 *GoogleApi* | [**googleNewsByTopic**](docs/Api/GoogleApi.md#googlenewsbytopic) | **GET** /v1/google/news/topics | News by topic
 *GoogleApi* | [**googlePatentDetails**](docs/Api/GoogleApi.md#googlepatentdetails) | **GET** /v1/google/patents/detail | Patent details
 *GoogleApi* | [**googleRelatedTopicsQueries**](docs/Api/GoogleApi.md#googlerelatedtopicsqueries) | **GET** /v1/google/trends/related | Related topics &amp; queries
+*GoogleApi* | [**googleResolve**](docs/Api/GoogleApi.md#googleresolve) | **POST** /v1/google/resolve | Resolve
 *GoogleApi* | [**googleSearchGoogleImages**](docs/Api/GoogleApi.md#googlesearchgoogleimages) | **GET** /v1/google/images/search | Search Google Images
 *GoogleApi* | [**googleSearchGoogleJobs**](docs/Api/GoogleApi.md#googlesearchgooglejobs) | **GET** /v1/google/jobs/search | Search Google Jobs
 *GoogleApi* | [**googleSearchGoogleMapsPlaces**](docs/Api/GoogleApi.md#googlesearchgooglemapsplaces) | **GET** /v1/google/maps/search | Search Google Maps places
@@ -850,6 +851,10 @@ Class | Method | HTTP request | Description
 - [GitHubSocialAccount](docs/Model/GitHubSocialAccount.md)
 - [GitHubStatus](docs/Model/GitHubStatus.md)
 - [GitHubTextLink](docs/Model/GitHubTextLink.md)
+- [GoogleResolveItem](docs/Model/GoogleResolveItem.md)
+- [GoogleResolveRequest](docs/Model/GoogleResolveRequest.md)
+- [GoogleResolveResponse](docs/Model/GoogleResolveResponse.md)
+- [GoogleResolveRow](docs/Model/GoogleResolveRow.md)
 - [HTTPValidationError](docs/Model/HTTPValidationError.md)
 - [Imageurl](docs/Model/Imageurl.md)
 - [IsLive](docs/Model/IsLive.md)

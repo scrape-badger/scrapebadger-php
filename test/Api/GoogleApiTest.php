@@ -396,6 +396,18 @@ class GoogleApiTest extends TestCase
     }
 
     /**
+     * Test case for googleResolve
+     *
+     * Resolve.
+     *
+     */
+    public function testGoogleResolve()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for googleSearchGoogleImages
      *
      * Search Google Images.

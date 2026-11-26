@@ -420,7 +420,7 @@ wallapopListCategories($market, $prefer, $x_callback_url, $idempotency_key, $asy
 
 List categories
 
-The full category tree; ids are usable as the search category_id.
+The full category tree; top-level ids are the search category_id, nested subcategory ids go in subcategory_ids.
 
 ### Example
 
@@ -491,7 +491,7 @@ try {
 ## `wallapopListFilterOptions()`
 
 ```php
-wallapopListFilterOptions($filter_id, $category_id, $query, $market, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2): mixed
+wallapopListFilterOptions($filter_id, $category_id, $subcategory_ids, $query, $market, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2): mixed
 ```
 
 List filter options
@@ -519,6 +519,7 @@ $apiInstance = new ScrapeBadger\Api\WallapopApi(
 );
 $filter_id = 'filter_id_example'; // string
 $category_id = 56; // int | Category to scope options to
+$subcategory_ids = 'subcategory_ids_example'; // string | Comma-separated subcategory ids to scope options to
 $query = 'query_example'; // string | Search text to scope options to
 $market = 'es'; // string | Market: es (Spain), it (Italy), pt (Portugal)
 $prefer = respond-async, wait=25; // string | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait.
@@ -530,7 +531,7 @@ $callback_url = 'callback_url_example'; // string | Query form of `X-Callback-UR
 $idempotency_key2 = 'idempotency_key_example'; // string | Query form of `Idempotency-Key`. Not sent to the scraper.
 
 try {
-    $result = $apiInstance->wallapopListFilterOptions($filter_id, $category_id, $query, $market, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2);
+    $result = $apiInstance->wallapopListFilterOptions($filter_id, $category_id, $subcategory_ids, $query, $market, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WallapopApi->wallapopListFilterOptions: ', $e->getMessage(), PHP_EOL;
@@ -543,6 +544,7 @@ try {
 | ------------- | ------------- | ------------- | ------------- |
 | **filter_id** | **string**|  | |
 | **category_id** | **int**| Category to scope options to | [optional] |
+| **subcategory_ids** | **string**| Comma-separated subcategory ids to scope options to | [optional] |
 | **query** | **string**| Search text to scope options to | [optional] |
 | **market** | **string**| Market: es (Spain), it (Italy), pt (Portugal) | [optional] [default to &#39;es&#39;] |
 | **prefer** | **string**| &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. | [optional] |
@@ -647,7 +649,7 @@ try {
 ## `wallapopListSearchFilters()`
 
 ```php
-wallapopListSearchFilters($category_id, $query, $market, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2): mixed
+wallapopListSearchFilters($category_id, $subcategory_ids, $query, $market, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2): mixed
 ```
 
 List search filters
@@ -674,6 +676,7 @@ $apiInstance = new ScrapeBadger\Api\WallapopApi(
     $config
 );
 $category_id = 56; // int | Category the filters apply to
+$subcategory_ids = 'subcategory_ids_example'; // string | Comma-separated subcategory ids the filters apply to
 $query = 'query_example'; // string | Search text the filters apply to
 $market = 'es'; // string | Market: es (Spain), it (Italy), pt (Portugal)
 $prefer = respond-async, wait=25; // string | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait.
@@ -685,7 +688,7 @@ $callback_url = 'callback_url_example'; // string | Query form of `X-Callback-UR
 $idempotency_key2 = 'idempotency_key_example'; // string | Query form of `Idempotency-Key`. Not sent to the scraper.
 
 try {
-    $result = $apiInstance->wallapopListSearchFilters($category_id, $query, $market, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2);
+    $result = $apiInstance->wallapopListSearchFilters($category_id, $subcategory_ids, $query, $market, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WallapopApi->wallapopListSearchFilters: ', $e->getMessage(), PHP_EOL;
@@ -697,6 +700,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **category_id** | **int**| Category the filters apply to | [optional] |
+| **subcategory_ids** | **string**| Comma-separated subcategory ids the filters apply to | [optional] |
 | **query** | **string**| Search text the filters apply to | [optional] |
 | **market** | **string**| Market: es (Spain), it (Italy), pt (Portugal) | [optional] [default to &#39;es&#39;] |
 | **prefer** | **string**| &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. | [optional] |
@@ -727,12 +731,12 @@ try {
 ## `wallapopSearchListings()`
 
 ```php
-wallapopSearchListings($query, $market, $latitude, $longitude, $distance_km, $category_id, $min_price, $max_price, $condition, $brand, $model, $color, $time_filter, $shippable, $has_warranty, $refurbished, $min_year, $max_year, $min_km, $max_km, $gearbox, $min_horsepower, $max_horsepower, $order_by, $next_page, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2): mixed
+wallapopSearchListings($query, $market, $latitude, $longitude, $distance_km, $category_id, $subcategory_ids, $min_price, $max_price, $condition, $brand, $model, $color, $time_filter, $shippable, $has_warranty, $refurbished, $min_year, $max_year, $min_km, $max_km, $gearbox, $min_horsepower, $max_horsepower, $order_by, $next_page, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2): mixed
 ```
 
 Search listings
 
-Search Wallapop listings (40 per page). Needs a query, a category_id, or both.
+Search Wallapop listings (40 per page). Needs a query, a category_id, subcategory_ids, or a combination.
 
 ### Example
 
@@ -759,6 +763,7 @@ $latitude = 3.4; // float | Search centre latitude (defaults to the market capit
 $longitude = 3.4; // float | Search centre longitude
 $distance_km = 56; // int | Search radius
 $category_id = 56; // int | Category id from /categories
+$subcategory_ids = 'subcategory_ids_example'; // string | Comma-separated subcategory ids from /categories (any level of the tree), e.g. 9447 (Smartphones) or 9447,10310
 $min_price = 3.4; // float | Minimum price (EUR)
 $max_price = 3.4; // float | Maximum price (EUR)
 $condition = 'condition_example'; // string | Comma-separated: un_opened, in_box, new, as_good_as_new, good, fair, has_given_it_all
@@ -787,7 +792,7 @@ $callback_url = 'callback_url_example'; // string | Query form of `X-Callback-UR
 $idempotency_key2 = 'idempotency_key_example'; // string | Query form of `Idempotency-Key`. Not sent to the scraper.
 
 try {
-    $result = $apiInstance->wallapopSearchListings($query, $market, $latitude, $longitude, $distance_km, $category_id, $min_price, $max_price, $condition, $brand, $model, $color, $time_filter, $shippable, $has_warranty, $refurbished, $min_year, $max_year, $min_km, $max_km, $gearbox, $min_horsepower, $max_horsepower, $order_by, $next_page, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2);
+    $result = $apiInstance->wallapopSearchListings($query, $market, $latitude, $longitude, $distance_km, $category_id, $subcategory_ids, $min_price, $max_price, $condition, $brand, $model, $color, $time_filter, $shippable, $has_warranty, $refurbished, $min_year, $max_year, $min_km, $max_km, $gearbox, $min_horsepower, $max_horsepower, $order_by, $next_page, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WallapopApi->wallapopSearchListings: ', $e->getMessage(), PHP_EOL;
@@ -804,6 +809,7 @@ try {
 | **longitude** | **float**| Search centre longitude | [optional] |
 | **distance_km** | **int**| Search radius | [optional] |
 | **category_id** | **int**| Category id from /categories | [optional] |
+| **subcategory_ids** | **string**| Comma-separated subcategory ids from /categories (any level of the tree), e.g. 9447 (Smartphones) or 9447,10310 | [optional] |
 | **min_price** | **float**| Minimum price (EUR) | [optional] |
 | **max_price** | **float**| Maximum price (EUR) | [optional] |
 | **condition** | **string**| Comma-separated: un_opened, in_box, new, as_good_as_new, good, fair, has_given_it_all | [optional] |

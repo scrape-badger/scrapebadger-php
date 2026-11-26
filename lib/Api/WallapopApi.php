@@ -3191,6 +3191,7 @@ class WallapopApi
      *
      * @param  string $filter_id filter_id (required)
      * @param  int $category_id Category to scope options to (optional)
+     * @param  string $subcategory_ids Comma-separated subcategory ids to scope options to (optional)
      * @param  string $query Search text to scope options to (optional)
      * @param  string $market Market: es (Spain), it (Italy), pt (Portugal) (optional, default to 'es')
      * @param  string $prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)
@@ -3206,9 +3207,9 @@ class WallapopApi
      * @throws \InvalidArgumentException
      * @return mixed|\ScrapeBadger\Model\HTTPValidationError|\ScrapeBadger\Model\AsyncAccepted
      */
-    public function wallapopListFilterOptions($filter_id, $category_id = null, $query = null, $market = 'es', $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['wallapopListFilterOptions'][0])
+    public function wallapopListFilterOptions($filter_id, $category_id = null, $subcategory_ids = null, $query = null, $market = 'es', $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['wallapopListFilterOptions'][0])
     {
-        list($response) = $this->wallapopListFilterOptionsWithHttpInfo($filter_id, $category_id, $query, $market, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
+        list($response) = $this->wallapopListFilterOptionsWithHttpInfo($filter_id, $category_id, $subcategory_ids, $query, $market, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
         return $response;
     }
 
@@ -3219,6 +3220,7 @@ class WallapopApi
      *
      * @param  string $filter_id (required)
      * @param  int $category_id Category to scope options to (optional)
+     * @param  string $subcategory_ids Comma-separated subcategory ids to scope options to (optional)
      * @param  string $query Search text to scope options to (optional)
      * @param  string $market Market: es (Spain), it (Italy), pt (Portugal) (optional, default to 'es')
      * @param  string $prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)
@@ -3234,9 +3236,9 @@ class WallapopApi
      * @throws \InvalidArgumentException
      * @return array of mixed|\ScrapeBadger\Model\HTTPValidationError|\ScrapeBadger\Model\AsyncAccepted, HTTP status code, HTTP response headers (array of strings)
      */
-    public function wallapopListFilterOptionsWithHttpInfo($filter_id, $category_id = null, $query = null, $market = 'es', $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['wallapopListFilterOptions'][0])
+    public function wallapopListFilterOptionsWithHttpInfo($filter_id, $category_id = null, $subcategory_ids = null, $query = null, $market = 'es', $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['wallapopListFilterOptions'][0])
     {
-        $request = $this->wallapopListFilterOptionsRequest($filter_id, $category_id, $query, $market, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
+        $request = $this->wallapopListFilterOptionsRequest($filter_id, $category_id, $subcategory_ids, $query, $market, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -3424,6 +3426,7 @@ class WallapopApi
      *
      * @param  string $filter_id (required)
      * @param  int $category_id Category to scope options to (optional)
+     * @param  string $subcategory_ids Comma-separated subcategory ids to scope options to (optional)
      * @param  string $query Search text to scope options to (optional)
      * @param  string $market Market: es (Spain), it (Italy), pt (Portugal) (optional, default to 'es')
      * @param  string $prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)
@@ -3438,9 +3441,9 @@ class WallapopApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function wallapopListFilterOptionsAsync($filter_id, $category_id = null, $query = null, $market = 'es', $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['wallapopListFilterOptions'][0])
+    public function wallapopListFilterOptionsAsync($filter_id, $category_id = null, $subcategory_ids = null, $query = null, $market = 'es', $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['wallapopListFilterOptions'][0])
     {
-        return $this->wallapopListFilterOptionsAsyncWithHttpInfo($filter_id, $category_id, $query, $market, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType)
+        return $this->wallapopListFilterOptionsAsyncWithHttpInfo($filter_id, $category_id, $subcategory_ids, $query, $market, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -3455,6 +3458,7 @@ class WallapopApi
      *
      * @param  string $filter_id (required)
      * @param  int $category_id Category to scope options to (optional)
+     * @param  string $subcategory_ids Comma-separated subcategory ids to scope options to (optional)
      * @param  string $query Search text to scope options to (optional)
      * @param  string $market Market: es (Spain), it (Italy), pt (Portugal) (optional, default to 'es')
      * @param  string $prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)
@@ -3469,10 +3473,10 @@ class WallapopApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function wallapopListFilterOptionsAsyncWithHttpInfo($filter_id, $category_id = null, $query = null, $market = 'es', $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['wallapopListFilterOptions'][0])
+    public function wallapopListFilterOptionsAsyncWithHttpInfo($filter_id, $category_id = null, $subcategory_ids = null, $query = null, $market = 'es', $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['wallapopListFilterOptions'][0])
     {
         $returnType = 'mixed';
-        $request = $this->wallapopListFilterOptionsRequest($filter_id, $category_id, $query, $market, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
+        $request = $this->wallapopListFilterOptionsRequest($filter_id, $category_id, $subcategory_ids, $query, $market, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -3515,6 +3519,7 @@ class WallapopApi
      *
      * @param  string $filter_id (required)
      * @param  int $category_id Category to scope options to (optional)
+     * @param  string $subcategory_ids Comma-separated subcategory ids to scope options to (optional)
      * @param  string $query Search text to scope options to (optional)
      * @param  string $market Market: es (Spain), it (Italy), pt (Portugal) (optional, default to 'es')
      * @param  string $prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)
@@ -3529,7 +3534,7 @@ class WallapopApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function wallapopListFilterOptionsRequest($filter_id, $category_id = null, $query = null, $market = 'es', $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['wallapopListFilterOptions'][0])
+    public function wallapopListFilterOptionsRequest($filter_id, $category_id = null, $subcategory_ids = null, $query = null, $market = 'es', $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['wallapopListFilterOptions'][0])
     {
 
         // verify the required parameter 'filter_id' is set
@@ -3538,6 +3543,7 @@ class WallapopApi
                 'Missing the required parameter $filter_id when calling wallapopListFilterOptions'
             );
         }
+
 
 
 
@@ -3577,6 +3583,15 @@ class WallapopApi
             $category_id,
             'category_id', // param base name
             'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $subcategory_ids,
+            'subcategory_ids', // param base name
+            'string', // openApiType
             'form', // style
             true, // explode
             false // required
@@ -4156,6 +4171,7 @@ class WallapopApi
      * List search filters
      *
      * @param  int $category_id Category the filters apply to (optional)
+     * @param  string $subcategory_ids Comma-separated subcategory ids the filters apply to (optional)
      * @param  string $query Search text the filters apply to (optional)
      * @param  string $market Market: es (Spain), it (Italy), pt (Portugal) (optional, default to 'es')
      * @param  string $prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)
@@ -4171,9 +4187,9 @@ class WallapopApi
      * @throws \InvalidArgumentException
      * @return mixed|\ScrapeBadger\Model\HTTPValidationError|\ScrapeBadger\Model\AsyncAccepted
      */
-    public function wallapopListSearchFilters($category_id = null, $query = null, $market = 'es', $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['wallapopListSearchFilters'][0])
+    public function wallapopListSearchFilters($category_id = null, $subcategory_ids = null, $query = null, $market = 'es', $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['wallapopListSearchFilters'][0])
     {
-        list($response) = $this->wallapopListSearchFiltersWithHttpInfo($category_id, $query, $market, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
+        list($response) = $this->wallapopListSearchFiltersWithHttpInfo($category_id, $subcategory_ids, $query, $market, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
         return $response;
     }
 
@@ -4183,6 +4199,7 @@ class WallapopApi
      * List search filters
      *
      * @param  int $category_id Category the filters apply to (optional)
+     * @param  string $subcategory_ids Comma-separated subcategory ids the filters apply to (optional)
      * @param  string $query Search text the filters apply to (optional)
      * @param  string $market Market: es (Spain), it (Italy), pt (Portugal) (optional, default to 'es')
      * @param  string $prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)
@@ -4198,9 +4215,9 @@ class WallapopApi
      * @throws \InvalidArgumentException
      * @return array of mixed|\ScrapeBadger\Model\HTTPValidationError|\ScrapeBadger\Model\AsyncAccepted, HTTP status code, HTTP response headers (array of strings)
      */
-    public function wallapopListSearchFiltersWithHttpInfo($category_id = null, $query = null, $market = 'es', $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['wallapopListSearchFilters'][0])
+    public function wallapopListSearchFiltersWithHttpInfo($category_id = null, $subcategory_ids = null, $query = null, $market = 'es', $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['wallapopListSearchFilters'][0])
     {
-        $request = $this->wallapopListSearchFiltersRequest($category_id, $query, $market, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
+        $request = $this->wallapopListSearchFiltersRequest($category_id, $subcategory_ids, $query, $market, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -4387,6 +4404,7 @@ class WallapopApi
      * List search filters
      *
      * @param  int $category_id Category the filters apply to (optional)
+     * @param  string $subcategory_ids Comma-separated subcategory ids the filters apply to (optional)
      * @param  string $query Search text the filters apply to (optional)
      * @param  string $market Market: es (Spain), it (Italy), pt (Portugal) (optional, default to 'es')
      * @param  string $prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)
@@ -4401,9 +4419,9 @@ class WallapopApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function wallapopListSearchFiltersAsync($category_id = null, $query = null, $market = 'es', $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['wallapopListSearchFilters'][0])
+    public function wallapopListSearchFiltersAsync($category_id = null, $subcategory_ids = null, $query = null, $market = 'es', $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['wallapopListSearchFilters'][0])
     {
-        return $this->wallapopListSearchFiltersAsyncWithHttpInfo($category_id, $query, $market, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType)
+        return $this->wallapopListSearchFiltersAsyncWithHttpInfo($category_id, $subcategory_ids, $query, $market, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -4417,6 +4435,7 @@ class WallapopApi
      * List search filters
      *
      * @param  int $category_id Category the filters apply to (optional)
+     * @param  string $subcategory_ids Comma-separated subcategory ids the filters apply to (optional)
      * @param  string $query Search text the filters apply to (optional)
      * @param  string $market Market: es (Spain), it (Italy), pt (Portugal) (optional, default to 'es')
      * @param  string $prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)
@@ -4431,10 +4450,10 @@ class WallapopApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function wallapopListSearchFiltersAsyncWithHttpInfo($category_id = null, $query = null, $market = 'es', $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['wallapopListSearchFilters'][0])
+    public function wallapopListSearchFiltersAsyncWithHttpInfo($category_id = null, $subcategory_ids = null, $query = null, $market = 'es', $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['wallapopListSearchFilters'][0])
     {
         $returnType = 'mixed';
-        $request = $this->wallapopListSearchFiltersRequest($category_id, $query, $market, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
+        $request = $this->wallapopListSearchFiltersRequest($category_id, $subcategory_ids, $query, $market, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -4476,6 +4495,7 @@ class WallapopApi
      * Create request for operation 'wallapopListSearchFilters'
      *
      * @param  int $category_id Category the filters apply to (optional)
+     * @param  string $subcategory_ids Comma-separated subcategory ids the filters apply to (optional)
      * @param  string $query Search text the filters apply to (optional)
      * @param  string $market Market: es (Spain), it (Italy), pt (Portugal) (optional, default to 'es')
      * @param  string $prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)
@@ -4490,8 +4510,9 @@ class WallapopApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function wallapopListSearchFiltersRequest($category_id = null, $query = null, $market = 'es', $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['wallapopListSearchFilters'][0])
+    public function wallapopListSearchFiltersRequest($category_id = null, $subcategory_ids = null, $query = null, $market = 'es', $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['wallapopListSearchFilters'][0])
     {
+
 
 
 
@@ -4531,6 +4552,15 @@ class WallapopApi
             $category_id,
             'category_id', // param base name
             'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $subcategory_ids,
+            'subcategory_ids', // param base name
+            'string', // openApiType
             'form', // style
             true, // explode
             false // required
@@ -4674,6 +4704,7 @@ class WallapopApi
      * @param  float $longitude Search centre longitude (optional)
      * @param  int $distance_km Search radius (optional)
      * @param  int $category_id Category id from /categories (optional)
+     * @param  string $subcategory_ids Comma-separated subcategory ids from /categories (any level of the tree), e.g. 9447 (Smartphones) or 9447,10310 (optional)
      * @param  float $min_price Minimum price (EUR) (optional)
      * @param  float $max_price Maximum price (EUR) (optional)
      * @param  string $condition Comma-separated: un_opened, in_box, new, as_good_as_new, good, fair, has_given_it_all (optional)
@@ -4706,9 +4737,9 @@ class WallapopApi
      * @throws \InvalidArgumentException
      * @return mixed|\ScrapeBadger\Model\HTTPValidationError|\ScrapeBadger\Model\AsyncAccepted
      */
-    public function wallapopSearchListings($query = null, $market = 'es', $latitude = null, $longitude = null, $distance_km = null, $category_id = null, $min_price = null, $max_price = null, $condition = null, $brand = null, $model = null, $color = null, $time_filter = null, $shippable = false, $has_warranty = false, $refurbished = false, $min_year = null, $max_year = null, $min_km = null, $max_km = null, $gearbox = null, $min_horsepower = null, $max_horsepower = null, $order_by = 'most_relevance', $next_page = null, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['wallapopSearchListings'][0])
+    public function wallapopSearchListings($query = null, $market = 'es', $latitude = null, $longitude = null, $distance_km = null, $category_id = null, $subcategory_ids = null, $min_price = null, $max_price = null, $condition = null, $brand = null, $model = null, $color = null, $time_filter = null, $shippable = false, $has_warranty = false, $refurbished = false, $min_year = null, $max_year = null, $min_km = null, $max_km = null, $gearbox = null, $min_horsepower = null, $max_horsepower = null, $order_by = 'most_relevance', $next_page = null, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['wallapopSearchListings'][0])
     {
-        list($response) = $this->wallapopSearchListingsWithHttpInfo($query, $market, $latitude, $longitude, $distance_km, $category_id, $min_price, $max_price, $condition, $brand, $model, $color, $time_filter, $shippable, $has_warranty, $refurbished, $min_year, $max_year, $min_km, $max_km, $gearbox, $min_horsepower, $max_horsepower, $order_by, $next_page, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
+        list($response) = $this->wallapopSearchListingsWithHttpInfo($query, $market, $latitude, $longitude, $distance_km, $category_id, $subcategory_ids, $min_price, $max_price, $condition, $brand, $model, $color, $time_filter, $shippable, $has_warranty, $refurbished, $min_year, $max_year, $min_km, $max_km, $gearbox, $min_horsepower, $max_horsepower, $order_by, $next_page, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
         return $response;
     }
 
@@ -4723,6 +4754,7 @@ class WallapopApi
      * @param  float $longitude Search centre longitude (optional)
      * @param  int $distance_km Search radius (optional)
      * @param  int $category_id Category id from /categories (optional)
+     * @param  string $subcategory_ids Comma-separated subcategory ids from /categories (any level of the tree), e.g. 9447 (Smartphones) or 9447,10310 (optional)
      * @param  float $min_price Minimum price (EUR) (optional)
      * @param  float $max_price Maximum price (EUR) (optional)
      * @param  string $condition Comma-separated: un_opened, in_box, new, as_good_as_new, good, fair, has_given_it_all (optional)
@@ -4755,9 +4787,9 @@ class WallapopApi
      * @throws \InvalidArgumentException
      * @return array of mixed|\ScrapeBadger\Model\HTTPValidationError|\ScrapeBadger\Model\AsyncAccepted, HTTP status code, HTTP response headers (array of strings)
      */
-    public function wallapopSearchListingsWithHttpInfo($query = null, $market = 'es', $latitude = null, $longitude = null, $distance_km = null, $category_id = null, $min_price = null, $max_price = null, $condition = null, $brand = null, $model = null, $color = null, $time_filter = null, $shippable = false, $has_warranty = false, $refurbished = false, $min_year = null, $max_year = null, $min_km = null, $max_km = null, $gearbox = null, $min_horsepower = null, $max_horsepower = null, $order_by = 'most_relevance', $next_page = null, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['wallapopSearchListings'][0])
+    public function wallapopSearchListingsWithHttpInfo($query = null, $market = 'es', $latitude = null, $longitude = null, $distance_km = null, $category_id = null, $subcategory_ids = null, $min_price = null, $max_price = null, $condition = null, $brand = null, $model = null, $color = null, $time_filter = null, $shippable = false, $has_warranty = false, $refurbished = false, $min_year = null, $max_year = null, $min_km = null, $max_km = null, $gearbox = null, $min_horsepower = null, $max_horsepower = null, $order_by = 'most_relevance', $next_page = null, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['wallapopSearchListings'][0])
     {
-        $request = $this->wallapopSearchListingsRequest($query, $market, $latitude, $longitude, $distance_km, $category_id, $min_price, $max_price, $condition, $brand, $model, $color, $time_filter, $shippable, $has_warranty, $refurbished, $min_year, $max_year, $min_km, $max_km, $gearbox, $min_horsepower, $max_horsepower, $order_by, $next_page, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
+        $request = $this->wallapopSearchListingsRequest($query, $market, $latitude, $longitude, $distance_km, $category_id, $subcategory_ids, $min_price, $max_price, $condition, $brand, $model, $color, $time_filter, $shippable, $has_warranty, $refurbished, $min_year, $max_year, $min_km, $max_km, $gearbox, $min_horsepower, $max_horsepower, $order_by, $next_page, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -4949,6 +4981,7 @@ class WallapopApi
      * @param  float $longitude Search centre longitude (optional)
      * @param  int $distance_km Search radius (optional)
      * @param  int $category_id Category id from /categories (optional)
+     * @param  string $subcategory_ids Comma-separated subcategory ids from /categories (any level of the tree), e.g. 9447 (Smartphones) or 9447,10310 (optional)
      * @param  float $min_price Minimum price (EUR) (optional)
      * @param  float $max_price Maximum price (EUR) (optional)
      * @param  string $condition Comma-separated: un_opened, in_box, new, as_good_as_new, good, fair, has_given_it_all (optional)
@@ -4980,9 +5013,9 @@ class WallapopApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function wallapopSearchListingsAsync($query = null, $market = 'es', $latitude = null, $longitude = null, $distance_km = null, $category_id = null, $min_price = null, $max_price = null, $condition = null, $brand = null, $model = null, $color = null, $time_filter = null, $shippable = false, $has_warranty = false, $refurbished = false, $min_year = null, $max_year = null, $min_km = null, $max_km = null, $gearbox = null, $min_horsepower = null, $max_horsepower = null, $order_by = 'most_relevance', $next_page = null, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['wallapopSearchListings'][0])
+    public function wallapopSearchListingsAsync($query = null, $market = 'es', $latitude = null, $longitude = null, $distance_km = null, $category_id = null, $subcategory_ids = null, $min_price = null, $max_price = null, $condition = null, $brand = null, $model = null, $color = null, $time_filter = null, $shippable = false, $has_warranty = false, $refurbished = false, $min_year = null, $max_year = null, $min_km = null, $max_km = null, $gearbox = null, $min_horsepower = null, $max_horsepower = null, $order_by = 'most_relevance', $next_page = null, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['wallapopSearchListings'][0])
     {
-        return $this->wallapopSearchListingsAsyncWithHttpInfo($query, $market, $latitude, $longitude, $distance_km, $category_id, $min_price, $max_price, $condition, $brand, $model, $color, $time_filter, $shippable, $has_warranty, $refurbished, $min_year, $max_year, $min_km, $max_km, $gearbox, $min_horsepower, $max_horsepower, $order_by, $next_page, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType)
+        return $this->wallapopSearchListingsAsyncWithHttpInfo($query, $market, $latitude, $longitude, $distance_km, $category_id, $subcategory_ids, $min_price, $max_price, $condition, $brand, $model, $color, $time_filter, $shippable, $has_warranty, $refurbished, $min_year, $max_year, $min_km, $max_km, $gearbox, $min_horsepower, $max_horsepower, $order_by, $next_page, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -5001,6 +5034,7 @@ class WallapopApi
      * @param  float $longitude Search centre longitude (optional)
      * @param  int $distance_km Search radius (optional)
      * @param  int $category_id Category id from /categories (optional)
+     * @param  string $subcategory_ids Comma-separated subcategory ids from /categories (any level of the tree), e.g. 9447 (Smartphones) or 9447,10310 (optional)
      * @param  float $min_price Minimum price (EUR) (optional)
      * @param  float $max_price Maximum price (EUR) (optional)
      * @param  string $condition Comma-separated: un_opened, in_box, new, as_good_as_new, good, fair, has_given_it_all (optional)
@@ -5032,10 +5066,10 @@ class WallapopApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function wallapopSearchListingsAsyncWithHttpInfo($query = null, $market = 'es', $latitude = null, $longitude = null, $distance_km = null, $category_id = null, $min_price = null, $max_price = null, $condition = null, $brand = null, $model = null, $color = null, $time_filter = null, $shippable = false, $has_warranty = false, $refurbished = false, $min_year = null, $max_year = null, $min_km = null, $max_km = null, $gearbox = null, $min_horsepower = null, $max_horsepower = null, $order_by = 'most_relevance', $next_page = null, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['wallapopSearchListings'][0])
+    public function wallapopSearchListingsAsyncWithHttpInfo($query = null, $market = 'es', $latitude = null, $longitude = null, $distance_km = null, $category_id = null, $subcategory_ids = null, $min_price = null, $max_price = null, $condition = null, $brand = null, $model = null, $color = null, $time_filter = null, $shippable = false, $has_warranty = false, $refurbished = false, $min_year = null, $max_year = null, $min_km = null, $max_km = null, $gearbox = null, $min_horsepower = null, $max_horsepower = null, $order_by = 'most_relevance', $next_page = null, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['wallapopSearchListings'][0])
     {
         $returnType = 'mixed';
-        $request = $this->wallapopSearchListingsRequest($query, $market, $latitude, $longitude, $distance_km, $category_id, $min_price, $max_price, $condition, $brand, $model, $color, $time_filter, $shippable, $has_warranty, $refurbished, $min_year, $max_year, $min_km, $max_km, $gearbox, $min_horsepower, $max_horsepower, $order_by, $next_page, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
+        $request = $this->wallapopSearchListingsRequest($query, $market, $latitude, $longitude, $distance_km, $category_id, $subcategory_ids, $min_price, $max_price, $condition, $brand, $model, $color, $time_filter, $shippable, $has_warranty, $refurbished, $min_year, $max_year, $min_km, $max_km, $gearbox, $min_horsepower, $max_horsepower, $order_by, $next_page, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -5082,6 +5116,7 @@ class WallapopApi
      * @param  float $longitude Search centre longitude (optional)
      * @param  int $distance_km Search radius (optional)
      * @param  int $category_id Category id from /categories (optional)
+     * @param  string $subcategory_ids Comma-separated subcategory ids from /categories (any level of the tree), e.g. 9447 (Smartphones) or 9447,10310 (optional)
      * @param  float $min_price Minimum price (EUR) (optional)
      * @param  float $max_price Maximum price (EUR) (optional)
      * @param  string $condition Comma-separated: un_opened, in_box, new, as_good_as_new, good, fair, has_given_it_all (optional)
@@ -5113,7 +5148,7 @@ class WallapopApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function wallapopSearchListingsRequest($query = null, $market = 'es', $latitude = null, $longitude = null, $distance_km = null, $category_id = null, $min_price = null, $max_price = null, $condition = null, $brand = null, $model = null, $color = null, $time_filter = null, $shippable = false, $has_warranty = false, $refurbished = false, $min_year = null, $max_year = null, $min_km = null, $max_km = null, $gearbox = null, $min_horsepower = null, $max_horsepower = null, $order_by = 'most_relevance', $next_page = null, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['wallapopSearchListings'][0])
+    public function wallapopSearchListingsRequest($query = null, $market = 'es', $latitude = null, $longitude = null, $distance_km = null, $category_id = null, $subcategory_ids = null, $min_price = null, $max_price = null, $condition = null, $brand = null, $model = null, $color = null, $time_filter = null, $shippable = false, $has_warranty = false, $refurbished = false, $min_year = null, $max_year = null, $min_km = null, $max_km = null, $gearbox = null, $min_horsepower = null, $max_horsepower = null, $order_by = 'most_relevance', $next_page = null, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['wallapopSearchListings'][0])
     {
 
 
@@ -5127,6 +5162,7 @@ class WallapopApi
             throw new \InvalidArgumentException('invalid value for "$distance_km" when calling WallapopApi.wallapopSearchListings, must be bigger than or equal to 1.');
         }
         
+
 
         if ($min_price !== null && $min_price < 0) {
             throw new \InvalidArgumentException('invalid value for "$min_price" when calling WallapopApi.wallapopSearchListings, must be bigger than or equal to 0.');
@@ -5245,6 +5281,15 @@ class WallapopApi
             $category_id,
             'category_id', // param base name
             'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $subcategory_ids,
+            'subcategory_ids', // param base name
+            'string', // openApiType
             'form', // style
             true, // explode
             false // required

@@ -519,7 +519,7 @@ $apiInstance = new ScrapeBadger\Api\WallapopApi(
 );
 $filter_id = 'filter_id_example'; // string
 $category_id = 56; // int | Category to scope options to
-$subcategory_ids = 'subcategory_ids_example'; // string | Comma-separated subcategory ids to scope options to
+$subcategory_ids = 'subcategory_ids_example'; // string | Comma-separated subcategory ids (needs their category_id)
 $query = 'query_example'; // string | Search text to scope options to
 $market = 'es'; // string | Market: es (Spain), it (Italy), pt (Portugal)
 $prefer = respond-async, wait=25; // string | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait.
@@ -544,7 +544,7 @@ try {
 | ------------- | ------------- | ------------- | ------------- |
 | **filter_id** | **string**|  | |
 | **category_id** | **int**| Category to scope options to | [optional] |
-| **subcategory_ids** | **string**| Comma-separated subcategory ids to scope options to | [optional] |
+| **subcategory_ids** | **string**| Comma-separated subcategory ids (needs their category_id) | [optional] |
 | **query** | **string**| Search text to scope options to | [optional] |
 | **market** | **string**| Market: es (Spain), it (Italy), pt (Portugal) | [optional] [default to &#39;es&#39;] |
 | **prefer** | **string**| &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. | [optional] |
@@ -676,7 +676,7 @@ $apiInstance = new ScrapeBadger\Api\WallapopApi(
     $config
 );
 $category_id = 56; // int | Category the filters apply to
-$subcategory_ids = 'subcategory_ids_example'; // string | Comma-separated subcategory ids the filters apply to
+$subcategory_ids = 'subcategory_ids_example'; // string | Comma-separated subcategory ids (needs their category_id)
 $query = 'query_example'; // string | Search text the filters apply to
 $market = 'es'; // string | Market: es (Spain), it (Italy), pt (Portugal)
 $prefer = respond-async, wait=25; // string | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait.
@@ -700,7 +700,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **category_id** | **int**| Category the filters apply to | [optional] |
-| **subcategory_ids** | **string**| Comma-separated subcategory ids the filters apply to | [optional] |
+| **subcategory_ids** | **string**| Comma-separated subcategory ids (needs their category_id) | [optional] |
 | **query** | **string**| Search text the filters apply to | [optional] |
 | **market** | **string**| Market: es (Spain), it (Italy), pt (Portugal) | [optional] [default to &#39;es&#39;] |
 | **prefer** | **string**| &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. | [optional] |

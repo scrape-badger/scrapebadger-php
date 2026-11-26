@@ -3191,7 +3191,7 @@ class WallapopApi
      *
      * @param  string $filter_id filter_id (required)
      * @param  int $category_id Category to scope options to (optional)
-     * @param  string $subcategory_ids Comma-separated subcategory ids to scope options to (optional)
+     * @param  string $subcategory_ids Comma-separated subcategory ids (needs their category_id) (optional)
      * @param  string $query Search text to scope options to (optional)
      * @param  string $market Market: es (Spain), it (Italy), pt (Portugal) (optional, default to 'es')
      * @param  string $prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)
@@ -3220,7 +3220,7 @@ class WallapopApi
      *
      * @param  string $filter_id (required)
      * @param  int $category_id Category to scope options to (optional)
-     * @param  string $subcategory_ids Comma-separated subcategory ids to scope options to (optional)
+     * @param  string $subcategory_ids Comma-separated subcategory ids (needs their category_id) (optional)
      * @param  string $query Search text to scope options to (optional)
      * @param  string $market Market: es (Spain), it (Italy), pt (Portugal) (optional, default to 'es')
      * @param  string $prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)
@@ -3426,7 +3426,7 @@ class WallapopApi
      *
      * @param  string $filter_id (required)
      * @param  int $category_id Category to scope options to (optional)
-     * @param  string $subcategory_ids Comma-separated subcategory ids to scope options to (optional)
+     * @param  string $subcategory_ids Comma-separated subcategory ids (needs their category_id) (optional)
      * @param  string $query Search text to scope options to (optional)
      * @param  string $market Market: es (Spain), it (Italy), pt (Portugal) (optional, default to 'es')
      * @param  string $prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)
@@ -3458,7 +3458,7 @@ class WallapopApi
      *
      * @param  string $filter_id (required)
      * @param  int $category_id Category to scope options to (optional)
-     * @param  string $subcategory_ids Comma-separated subcategory ids to scope options to (optional)
+     * @param  string $subcategory_ids Comma-separated subcategory ids (needs their category_id) (optional)
      * @param  string $query Search text to scope options to (optional)
      * @param  string $market Market: es (Spain), it (Italy), pt (Portugal) (optional, default to 'es')
      * @param  string $prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)
@@ -3519,7 +3519,7 @@ class WallapopApi
      *
      * @param  string $filter_id (required)
      * @param  int $category_id Category to scope options to (optional)
-     * @param  string $subcategory_ids Comma-separated subcategory ids to scope options to (optional)
+     * @param  string $subcategory_ids Comma-separated subcategory ids (needs their category_id) (optional)
      * @param  string $query Search text to scope options to (optional)
      * @param  string $market Market: es (Spain), it (Italy), pt (Portugal) (optional, default to 'es')
      * @param  string $prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)
@@ -4171,7 +4171,7 @@ class WallapopApi
      * List search filters
      *
      * @param  int $category_id Category the filters apply to (optional)
-     * @param  string $subcategory_ids Comma-separated subcategory ids the filters apply to (optional)
+     * @param  string $subcategory_ids Comma-separated subcategory ids (needs their category_id) (optional)
      * @param  string $query Search text the filters apply to (optional)
      * @param  string $market Market: es (Spain), it (Italy), pt (Portugal) (optional, default to 'es')
      * @param  string $prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)
@@ -4199,7 +4199,7 @@ class WallapopApi
      * List search filters
      *
      * @param  int $category_id Category the filters apply to (optional)
-     * @param  string $subcategory_ids Comma-separated subcategory ids the filters apply to (optional)
+     * @param  string $subcategory_ids Comma-separated subcategory ids (needs their category_id) (optional)
      * @param  string $query Search text the filters apply to (optional)
      * @param  string $market Market: es (Spain), it (Italy), pt (Portugal) (optional, default to 'es')
      * @param  string $prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)
@@ -4404,7 +4404,7 @@ class WallapopApi
      * List search filters
      *
      * @param  int $category_id Category the filters apply to (optional)
-     * @param  string $subcategory_ids Comma-separated subcategory ids the filters apply to (optional)
+     * @param  string $subcategory_ids Comma-separated subcategory ids (needs their category_id) (optional)
      * @param  string $query Search text the filters apply to (optional)
      * @param  string $market Market: es (Spain), it (Italy), pt (Portugal) (optional, default to 'es')
      * @param  string $prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)
@@ -4435,7 +4435,7 @@ class WallapopApi
      * List search filters
      *
      * @param  int $category_id Category the filters apply to (optional)
-     * @param  string $subcategory_ids Comma-separated subcategory ids the filters apply to (optional)
+     * @param  string $subcategory_ids Comma-separated subcategory ids (needs their category_id) (optional)
      * @param  string $query Search text the filters apply to (optional)
      * @param  string $market Market: es (Spain), it (Italy), pt (Portugal) (optional, default to 'es')
      * @param  string $prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)
@@ -4495,7 +4495,7 @@ class WallapopApi
      * Create request for operation 'wallapopListSearchFilters'
      *
      * @param  int $category_id Category the filters apply to (optional)
-     * @param  string $subcategory_ids Comma-separated subcategory ids the filters apply to (optional)
+     * @param  string $subcategory_ids Comma-separated subcategory ids (needs their category_id) (optional)
      * @param  string $query Search text the filters apply to (optional)
      * @param  string $market Market: es (Spain), it (Italy), pt (Portugal) (optional, default to 'es')
      * @param  string $prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)

@@ -7670,6 +7670,7 @@ class GoogleApi
      * @param  string $safe Safe search: off or active (optional, default to 'off')
      * @param  int $filter filter (optional)
      * @param  int $nfpr Disable auto-correction (optional, default to 0)
+     * @param  bool $require_resolved_links Require direct organic result URLs and resolve Google redirects in returned result links. JSON only. The handler returns HTTP 503 on a budget miss (2 s fast, 2.5 s full). (optional, default to false)
      * @param  string $output output (optional, default to 'json')
      * @param  string $oq Original query sent to Google. Defaults to q; an empty string omits it. (optional)
      * @param  string $sourceid Google source identifier. Defaults to chrome; an empty string omits it. (optional)
@@ -7715,9 +7716,9 @@ class GoogleApi
      * @throws \InvalidArgumentException
      * @return mixed|\ScrapeBadger\Model\HTTPValidationError|\ScrapeBadger\Model\AsyncAccepted
      */
-    public function googleGoogleLightWebSearch($q, $gl = 'us', $hl = 'en', $num = 10, $start = 0, $domain = 'google.com', $location = null, $uule = null, $lr = null, $tbs = null, $safe = 'off', $filter = null, $nfpr = 0, $output = 'json', $oq = null, $sourceid = null, $ie = null, $google_domain = null, $lat = null, $lon = null, $radius = null, $color_scheme = null, $tbm = null, $udm = null, $no_cache = false, $as_dt = null, $as_epq = null, $as_eq = null, $as_lq = null, $as_nlo = null, $as_nhi = null, $as_oq = null, $as_q = null, $as_qdr = null, $as_rq = null, $as_sitesearch = null, $device = null, $user_agent = null, $cr = null, $ludocid = null, $lsig = null, $kgmid = null, $si = null, $ibp = null, $uds = null, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['googleGoogleLightWebSearch'][0])
+    public function googleGoogleLightWebSearch($q, $gl = 'us', $hl = 'en', $num = 10, $start = 0, $domain = 'google.com', $location = null, $uule = null, $lr = null, $tbs = null, $safe = 'off', $filter = null, $nfpr = 0, $require_resolved_links = false, $output = 'json', $oq = null, $sourceid = null, $ie = null, $google_domain = null, $lat = null, $lon = null, $radius = null, $color_scheme = null, $tbm = null, $udm = null, $no_cache = false, $as_dt = null, $as_epq = null, $as_eq = null, $as_lq = null, $as_nlo = null, $as_nhi = null, $as_oq = null, $as_q = null, $as_qdr = null, $as_rq = null, $as_sitesearch = null, $device = null, $user_agent = null, $cr = null, $ludocid = null, $lsig = null, $kgmid = null, $si = null, $ibp = null, $uds = null, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['googleGoogleLightWebSearch'][0])
     {
-        list($response) = $this->googleGoogleLightWebSearchWithHttpInfo($q, $gl, $hl, $num, $start, $domain, $location, $uule, $lr, $tbs, $safe, $filter, $nfpr, $output, $oq, $sourceid, $ie, $google_domain, $lat, $lon, $radius, $color_scheme, $tbm, $udm, $no_cache, $as_dt, $as_epq, $as_eq, $as_lq, $as_nlo, $as_nhi, $as_oq, $as_q, $as_qdr, $as_rq, $as_sitesearch, $device, $user_agent, $cr, $ludocid, $lsig, $kgmid, $si, $ibp, $uds, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
+        list($response) = $this->googleGoogleLightWebSearchWithHttpInfo($q, $gl, $hl, $num, $start, $domain, $location, $uule, $lr, $tbs, $safe, $filter, $nfpr, $require_resolved_links, $output, $oq, $sourceid, $ie, $google_domain, $lat, $lon, $radius, $color_scheme, $tbm, $udm, $no_cache, $as_dt, $as_epq, $as_eq, $as_lq, $as_nlo, $as_nhi, $as_oq, $as_q, $as_qdr, $as_rq, $as_sitesearch, $device, $user_agent, $cr, $ludocid, $lsig, $kgmid, $si, $ibp, $uds, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
         return $response;
     }
 
@@ -7739,6 +7740,7 @@ class GoogleApi
      * @param  string $safe Safe search: off or active (optional, default to 'off')
      * @param  int $filter (optional)
      * @param  int $nfpr Disable auto-correction (optional, default to 0)
+     * @param  bool $require_resolved_links Require direct organic result URLs and resolve Google redirects in returned result links. JSON only. The handler returns HTTP 503 on a budget miss (2 s fast, 2.5 s full). (optional, default to false)
      * @param  string $output (optional, default to 'json')
      * @param  string $oq Original query sent to Google. Defaults to q; an empty string omits it. (optional)
      * @param  string $sourceid Google source identifier. Defaults to chrome; an empty string omits it. (optional)
@@ -7784,9 +7786,9 @@ class GoogleApi
      * @throws \InvalidArgumentException
      * @return array of mixed|\ScrapeBadger\Model\HTTPValidationError|\ScrapeBadger\Model\AsyncAccepted, HTTP status code, HTTP response headers (array of strings)
      */
-    public function googleGoogleLightWebSearchWithHttpInfo($q, $gl = 'us', $hl = 'en', $num = 10, $start = 0, $domain = 'google.com', $location = null, $uule = null, $lr = null, $tbs = null, $safe = 'off', $filter = null, $nfpr = 0, $output = 'json', $oq = null, $sourceid = null, $ie = null, $google_domain = null, $lat = null, $lon = null, $radius = null, $color_scheme = null, $tbm = null, $udm = null, $no_cache = false, $as_dt = null, $as_epq = null, $as_eq = null, $as_lq = null, $as_nlo = null, $as_nhi = null, $as_oq = null, $as_q = null, $as_qdr = null, $as_rq = null, $as_sitesearch = null, $device = null, $user_agent = null, $cr = null, $ludocid = null, $lsig = null, $kgmid = null, $si = null, $ibp = null, $uds = null, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['googleGoogleLightWebSearch'][0])
+    public function googleGoogleLightWebSearchWithHttpInfo($q, $gl = 'us', $hl = 'en', $num = 10, $start = 0, $domain = 'google.com', $location = null, $uule = null, $lr = null, $tbs = null, $safe = 'off', $filter = null, $nfpr = 0, $require_resolved_links = false, $output = 'json', $oq = null, $sourceid = null, $ie = null, $google_domain = null, $lat = null, $lon = null, $radius = null, $color_scheme = null, $tbm = null, $udm = null, $no_cache = false, $as_dt = null, $as_epq = null, $as_eq = null, $as_lq = null, $as_nlo = null, $as_nhi = null, $as_oq = null, $as_q = null, $as_qdr = null, $as_rq = null, $as_sitesearch = null, $device = null, $user_agent = null, $cr = null, $ludocid = null, $lsig = null, $kgmid = null, $si = null, $ibp = null, $uds = null, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['googleGoogleLightWebSearch'][0])
     {
-        $request = $this->googleGoogleLightWebSearchRequest($q, $gl, $hl, $num, $start, $domain, $location, $uule, $lr, $tbs, $safe, $filter, $nfpr, $output, $oq, $sourceid, $ie, $google_domain, $lat, $lon, $radius, $color_scheme, $tbm, $udm, $no_cache, $as_dt, $as_epq, $as_eq, $as_lq, $as_nlo, $as_nhi, $as_oq, $as_q, $as_qdr, $as_rq, $as_sitesearch, $device, $user_agent, $cr, $ludocid, $lsig, $kgmid, $si, $ibp, $uds, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
+        $request = $this->googleGoogleLightWebSearchRequest($q, $gl, $hl, $num, $start, $domain, $location, $uule, $lr, $tbs, $safe, $filter, $nfpr, $require_resolved_links, $output, $oq, $sourceid, $ie, $google_domain, $lat, $lon, $radius, $color_scheme, $tbm, $udm, $no_cache, $as_dt, $as_epq, $as_eq, $as_lq, $as_nlo, $as_nhi, $as_oq, $as_q, $as_qdr, $as_rq, $as_sitesearch, $device, $user_agent, $cr, $ludocid, $lsig, $kgmid, $si, $ibp, $uds, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -7985,6 +7987,7 @@ class GoogleApi
      * @param  string $safe Safe search: off or active (optional, default to 'off')
      * @param  int $filter (optional)
      * @param  int $nfpr Disable auto-correction (optional, default to 0)
+     * @param  bool $require_resolved_links Require direct organic result URLs and resolve Google redirects in returned result links. JSON only. The handler returns HTTP 503 on a budget miss (2 s fast, 2.5 s full). (optional, default to false)
      * @param  string $output (optional, default to 'json')
      * @param  string $oq Original query sent to Google. Defaults to q; an empty string omits it. (optional)
      * @param  string $sourceid Google source identifier. Defaults to chrome; an empty string omits it. (optional)
@@ -8029,9 +8032,9 @@ class GoogleApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function googleGoogleLightWebSearchAsync($q, $gl = 'us', $hl = 'en', $num = 10, $start = 0, $domain = 'google.com', $location = null, $uule = null, $lr = null, $tbs = null, $safe = 'off', $filter = null, $nfpr = 0, $output = 'json', $oq = null, $sourceid = null, $ie = null, $google_domain = null, $lat = null, $lon = null, $radius = null, $color_scheme = null, $tbm = null, $udm = null, $no_cache = false, $as_dt = null, $as_epq = null, $as_eq = null, $as_lq = null, $as_nlo = null, $as_nhi = null, $as_oq = null, $as_q = null, $as_qdr = null, $as_rq = null, $as_sitesearch = null, $device = null, $user_agent = null, $cr = null, $ludocid = null, $lsig = null, $kgmid = null, $si = null, $ibp = null, $uds = null, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['googleGoogleLightWebSearch'][0])
+    public function googleGoogleLightWebSearchAsync($q, $gl = 'us', $hl = 'en', $num = 10, $start = 0, $domain = 'google.com', $location = null, $uule = null, $lr = null, $tbs = null, $safe = 'off', $filter = null, $nfpr = 0, $require_resolved_links = false, $output = 'json', $oq = null, $sourceid = null, $ie = null, $google_domain = null, $lat = null, $lon = null, $radius = null, $color_scheme = null, $tbm = null, $udm = null, $no_cache = false, $as_dt = null, $as_epq = null, $as_eq = null, $as_lq = null, $as_nlo = null, $as_nhi = null, $as_oq = null, $as_q = null, $as_qdr = null, $as_rq = null, $as_sitesearch = null, $device = null, $user_agent = null, $cr = null, $ludocid = null, $lsig = null, $kgmid = null, $si = null, $ibp = null, $uds = null, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['googleGoogleLightWebSearch'][0])
     {
-        return $this->googleGoogleLightWebSearchAsyncWithHttpInfo($q, $gl, $hl, $num, $start, $domain, $location, $uule, $lr, $tbs, $safe, $filter, $nfpr, $output, $oq, $sourceid, $ie, $google_domain, $lat, $lon, $radius, $color_scheme, $tbm, $udm, $no_cache, $as_dt, $as_epq, $as_eq, $as_lq, $as_nlo, $as_nhi, $as_oq, $as_q, $as_qdr, $as_rq, $as_sitesearch, $device, $user_agent, $cr, $ludocid, $lsig, $kgmid, $si, $ibp, $uds, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType)
+        return $this->googleGoogleLightWebSearchAsyncWithHttpInfo($q, $gl, $hl, $num, $start, $domain, $location, $uule, $lr, $tbs, $safe, $filter, $nfpr, $require_resolved_links, $output, $oq, $sourceid, $ie, $google_domain, $lat, $lon, $radius, $color_scheme, $tbm, $udm, $no_cache, $as_dt, $as_epq, $as_eq, $as_lq, $as_nlo, $as_nhi, $as_oq, $as_q, $as_qdr, $as_rq, $as_sitesearch, $device, $user_agent, $cr, $ludocid, $lsig, $kgmid, $si, $ibp, $uds, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -8057,6 +8060,7 @@ class GoogleApi
      * @param  string $safe Safe search: off or active (optional, default to 'off')
      * @param  int $filter (optional)
      * @param  int $nfpr Disable auto-correction (optional, default to 0)
+     * @param  bool $require_resolved_links Require direct organic result URLs and resolve Google redirects in returned result links. JSON only. The handler returns HTTP 503 on a budget miss (2 s fast, 2.5 s full). (optional, default to false)
      * @param  string $output (optional, default to 'json')
      * @param  string $oq Original query sent to Google. Defaults to q; an empty string omits it. (optional)
      * @param  string $sourceid Google source identifier. Defaults to chrome; an empty string omits it. (optional)
@@ -8101,10 +8105,10 @@ class GoogleApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function googleGoogleLightWebSearchAsyncWithHttpInfo($q, $gl = 'us', $hl = 'en', $num = 10, $start = 0, $domain = 'google.com', $location = null, $uule = null, $lr = null, $tbs = null, $safe = 'off', $filter = null, $nfpr = 0, $output = 'json', $oq = null, $sourceid = null, $ie = null, $google_domain = null, $lat = null, $lon = null, $radius = null, $color_scheme = null, $tbm = null, $udm = null, $no_cache = false, $as_dt = null, $as_epq = null, $as_eq = null, $as_lq = null, $as_nlo = null, $as_nhi = null, $as_oq = null, $as_q = null, $as_qdr = null, $as_rq = null, $as_sitesearch = null, $device = null, $user_agent = null, $cr = null, $ludocid = null, $lsig = null, $kgmid = null, $si = null, $ibp = null, $uds = null, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['googleGoogleLightWebSearch'][0])
+    public function googleGoogleLightWebSearchAsyncWithHttpInfo($q, $gl = 'us', $hl = 'en', $num = 10, $start = 0, $domain = 'google.com', $location = null, $uule = null, $lr = null, $tbs = null, $safe = 'off', $filter = null, $nfpr = 0, $require_resolved_links = false, $output = 'json', $oq = null, $sourceid = null, $ie = null, $google_domain = null, $lat = null, $lon = null, $radius = null, $color_scheme = null, $tbm = null, $udm = null, $no_cache = false, $as_dt = null, $as_epq = null, $as_eq = null, $as_lq = null, $as_nlo = null, $as_nhi = null, $as_oq = null, $as_q = null, $as_qdr = null, $as_rq = null, $as_sitesearch = null, $device = null, $user_agent = null, $cr = null, $ludocid = null, $lsig = null, $kgmid = null, $si = null, $ibp = null, $uds = null, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['googleGoogleLightWebSearch'][0])
     {
         $returnType = 'mixed';
-        $request = $this->googleGoogleLightWebSearchRequest($q, $gl, $hl, $num, $start, $domain, $location, $uule, $lr, $tbs, $safe, $filter, $nfpr, $output, $oq, $sourceid, $ie, $google_domain, $lat, $lon, $radius, $color_scheme, $tbm, $udm, $no_cache, $as_dt, $as_epq, $as_eq, $as_lq, $as_nlo, $as_nhi, $as_oq, $as_q, $as_qdr, $as_rq, $as_sitesearch, $device, $user_agent, $cr, $ludocid, $lsig, $kgmid, $si, $ibp, $uds, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
+        $request = $this->googleGoogleLightWebSearchRequest($q, $gl, $hl, $num, $start, $domain, $location, $uule, $lr, $tbs, $safe, $filter, $nfpr, $require_resolved_links, $output, $oq, $sourceid, $ie, $google_domain, $lat, $lon, $radius, $color_scheme, $tbm, $udm, $no_cache, $as_dt, $as_epq, $as_eq, $as_lq, $as_nlo, $as_nhi, $as_oq, $as_q, $as_qdr, $as_rq, $as_sitesearch, $device, $user_agent, $cr, $ludocid, $lsig, $kgmid, $si, $ibp, $uds, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -8158,6 +8162,7 @@ class GoogleApi
      * @param  string $safe Safe search: off or active (optional, default to 'off')
      * @param  int $filter (optional)
      * @param  int $nfpr Disable auto-correction (optional, default to 0)
+     * @param  bool $require_resolved_links Require direct organic result URLs and resolve Google redirects in returned result links. JSON only. The handler returns HTTP 503 on a budget miss (2 s fast, 2.5 s full). (optional, default to false)
      * @param  string $output (optional, default to 'json')
      * @param  string $oq Original query sent to Google. Defaults to q; an empty string omits it. (optional)
      * @param  string $sourceid Google source identifier. Defaults to chrome; an empty string omits it. (optional)
@@ -8202,7 +8207,7 @@ class GoogleApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function googleGoogleLightWebSearchRequest($q, $gl = 'us', $hl = 'en', $num = 10, $start = 0, $domain = 'google.com', $location = null, $uule = null, $lr = null, $tbs = null, $safe = 'off', $filter = null, $nfpr = 0, $output = 'json', $oq = null, $sourceid = null, $ie = null, $google_domain = null, $lat = null, $lon = null, $radius = null, $color_scheme = null, $tbm = null, $udm = null, $no_cache = false, $as_dt = null, $as_epq = null, $as_eq = null, $as_lq = null, $as_nlo = null, $as_nhi = null, $as_oq = null, $as_q = null, $as_qdr = null, $as_rq = null, $as_sitesearch = null, $device = null, $user_agent = null, $cr = null, $ludocid = null, $lsig = null, $kgmid = null, $si = null, $ibp = null, $uds = null, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['googleGoogleLightWebSearch'][0])
+    public function googleGoogleLightWebSearchRequest($q, $gl = 'us', $hl = 'en', $num = 10, $start = 0, $domain = 'google.com', $location = null, $uule = null, $lr = null, $tbs = null, $safe = 'off', $filter = null, $nfpr = 0, $require_resolved_links = false, $output = 'json', $oq = null, $sourceid = null, $ie = null, $google_domain = null, $lat = null, $lon = null, $radius = null, $color_scheme = null, $tbm = null, $udm = null, $no_cache = false, $as_dt = null, $as_epq = null, $as_eq = null, $as_lq = null, $as_nlo = null, $as_nhi = null, $as_oq = null, $as_q = null, $as_qdr = null, $as_rq = null, $as_sitesearch = null, $device = null, $user_agent = null, $cr = null, $ludocid = null, $lsig = null, $kgmid = null, $si = null, $ibp = null, $uds = null, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['googleGoogleLightWebSearch'][0])
     {
 
         // verify the required parameter 'q' is set
@@ -8238,6 +8243,7 @@ class GoogleApi
             throw new \InvalidArgumentException('invalid value for "$filter" when calling GoogleApi.googleGoogleLightWebSearch, must be bigger than or equal to 0.');
         }
         
+
 
 
 
@@ -8438,6 +8444,15 @@ class GoogleApi
             $nfpr,
             'nfpr', // param base name
             'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $require_resolved_links,
+            'require_resolved_links', // param base name
+            'boolean', // openApiType
             'form', // style
             true, // explode
             false // required
@@ -10531,6 +10546,7 @@ class GoogleApi
      * @param  string $domain Google domain (optional, default to 'google.com')
      * @param  string $device Device target: desktop, mobile, iphone, android, tablet (optional, default to 'desktop')
      * @param  string $user_agent Custom User-Agent (overrides device) (optional)
+     * @param  bool $require_resolved_links Require direct organic result URLs and resolve Google redirects in returned result links. JSON only. The handler returns HTTP 503 on a budget miss (2 s fast, 2.5 s full). (optional, default to false)
      * @param  string $output Response format: json (parsed) or html (raw SERP) (optional, default to 'json')
      * @param  string $location City-level geo-targeting (optional)
      * @param  string $lr Language restrict (e.g. lang_en) (optional)
@@ -10584,9 +10600,9 @@ class GoogleApi
      * @throws \InvalidArgumentException
      * @return mixed|\ScrapeBadger\Model\HTTPValidationError|\ScrapeBadger\Model\AsyncAccepted
      */
-    public function googleGoogleWebSearch($q, $gl = 'us', $hl = 'en', $num = 10, $start = 0, $domain = 'google.com', $device = 'desktop', $user_agent = null, $output = 'json', $location = null, $lr = null, $tbs = null, $safe = 'off', $uule = null, $filter = null, $nfpr = 0, $cr = null, $ludocid = null, $lsig = null, $kgmid = null, $si = null, $ibp = null, $uds = null, $ai_overview = false, $mode = 'full', $expand_related_questions = null, $oq = null, $sourceid = null, $ie = null, $google_domain = null, $lat = null, $lon = null, $radius = null, $color_scheme = null, $tbm = null, $udm = null, $no_cache = false, $as_dt = null, $as_epq = null, $as_eq = null, $as_lq = null, $as_nlo = null, $as_nhi = null, $as_oq = null, $as_q = null, $as_qdr = null, $as_rq = null, $as_sitesearch = null, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['googleGoogleWebSearch'][0])
+    public function googleGoogleWebSearch($q, $gl = 'us', $hl = 'en', $num = 10, $start = 0, $domain = 'google.com', $device = 'desktop', $user_agent = null, $require_resolved_links = false, $output = 'json', $location = null, $lr = null, $tbs = null, $safe = 'off', $uule = null, $filter = null, $nfpr = 0, $cr = null, $ludocid = null, $lsig = null, $kgmid = null, $si = null, $ibp = null, $uds = null, $ai_overview = false, $mode = 'full', $expand_related_questions = null, $oq = null, $sourceid = null, $ie = null, $google_domain = null, $lat = null, $lon = null, $radius = null, $color_scheme = null, $tbm = null, $udm = null, $no_cache = false, $as_dt = null, $as_epq = null, $as_eq = null, $as_lq = null, $as_nlo = null, $as_nhi = null, $as_oq = null, $as_q = null, $as_qdr = null, $as_rq = null, $as_sitesearch = null, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['googleGoogleWebSearch'][0])
     {
-        list($response) = $this->googleGoogleWebSearchWithHttpInfo($q, $gl, $hl, $num, $start, $domain, $device, $user_agent, $output, $location, $lr, $tbs, $safe, $uule, $filter, $nfpr, $cr, $ludocid, $lsig, $kgmid, $si, $ibp, $uds, $ai_overview, $mode, $expand_related_questions, $oq, $sourceid, $ie, $google_domain, $lat, $lon, $radius, $color_scheme, $tbm, $udm, $no_cache, $as_dt, $as_epq, $as_eq, $as_lq, $as_nlo, $as_nhi, $as_oq, $as_q, $as_qdr, $as_rq, $as_sitesearch, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
+        list($response) = $this->googleGoogleWebSearchWithHttpInfo($q, $gl, $hl, $num, $start, $domain, $device, $user_agent, $require_resolved_links, $output, $location, $lr, $tbs, $safe, $uule, $filter, $nfpr, $cr, $ludocid, $lsig, $kgmid, $si, $ibp, $uds, $ai_overview, $mode, $expand_related_questions, $oq, $sourceid, $ie, $google_domain, $lat, $lon, $radius, $color_scheme, $tbm, $udm, $no_cache, $as_dt, $as_epq, $as_eq, $as_lq, $as_nlo, $as_nhi, $as_oq, $as_q, $as_qdr, $as_rq, $as_sitesearch, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
         return $response;
     }
 
@@ -10603,6 +10619,7 @@ class GoogleApi
      * @param  string $domain Google domain (optional, default to 'google.com')
      * @param  string $device Device target: desktop, mobile, iphone, android, tablet (optional, default to 'desktop')
      * @param  string $user_agent Custom User-Agent (overrides device) (optional)
+     * @param  bool $require_resolved_links Require direct organic result URLs and resolve Google redirects in returned result links. JSON only. The handler returns HTTP 503 on a budget miss (2 s fast, 2.5 s full). (optional, default to false)
      * @param  string $output Response format: json (parsed) or html (raw SERP) (optional, default to 'json')
      * @param  string $location City-level geo-targeting (optional)
      * @param  string $lr Language restrict (e.g. lang_en) (optional)
@@ -10656,9 +10673,9 @@ class GoogleApi
      * @throws \InvalidArgumentException
      * @return array of mixed|\ScrapeBadger\Model\HTTPValidationError|\ScrapeBadger\Model\AsyncAccepted, HTTP status code, HTTP response headers (array of strings)
      */
-    public function googleGoogleWebSearchWithHttpInfo($q, $gl = 'us', $hl = 'en', $num = 10, $start = 0, $domain = 'google.com', $device = 'desktop', $user_agent = null, $output = 'json', $location = null, $lr = null, $tbs = null, $safe = 'off', $uule = null, $filter = null, $nfpr = 0, $cr = null, $ludocid = null, $lsig = null, $kgmid = null, $si = null, $ibp = null, $uds = null, $ai_overview = false, $mode = 'full', $expand_related_questions = null, $oq = null, $sourceid = null, $ie = null, $google_domain = null, $lat = null, $lon = null, $radius = null, $color_scheme = null, $tbm = null, $udm = null, $no_cache = false, $as_dt = null, $as_epq = null, $as_eq = null, $as_lq = null, $as_nlo = null, $as_nhi = null, $as_oq = null, $as_q = null, $as_qdr = null, $as_rq = null, $as_sitesearch = null, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['googleGoogleWebSearch'][0])
+    public function googleGoogleWebSearchWithHttpInfo($q, $gl = 'us', $hl = 'en', $num = 10, $start = 0, $domain = 'google.com', $device = 'desktop', $user_agent = null, $require_resolved_links = false, $output = 'json', $location = null, $lr = null, $tbs = null, $safe = 'off', $uule = null, $filter = null, $nfpr = 0, $cr = null, $ludocid = null, $lsig = null, $kgmid = null, $si = null, $ibp = null, $uds = null, $ai_overview = false, $mode = 'full', $expand_related_questions = null, $oq = null, $sourceid = null, $ie = null, $google_domain = null, $lat = null, $lon = null, $radius = null, $color_scheme = null, $tbm = null, $udm = null, $no_cache = false, $as_dt = null, $as_epq = null, $as_eq = null, $as_lq = null, $as_nlo = null, $as_nhi = null, $as_oq = null, $as_q = null, $as_qdr = null, $as_rq = null, $as_sitesearch = null, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['googleGoogleWebSearch'][0])
     {
-        $request = $this->googleGoogleWebSearchRequest($q, $gl, $hl, $num, $start, $domain, $device, $user_agent, $output, $location, $lr, $tbs, $safe, $uule, $filter, $nfpr, $cr, $ludocid, $lsig, $kgmid, $si, $ibp, $uds, $ai_overview, $mode, $expand_related_questions, $oq, $sourceid, $ie, $google_domain, $lat, $lon, $radius, $color_scheme, $tbm, $udm, $no_cache, $as_dt, $as_epq, $as_eq, $as_lq, $as_nlo, $as_nhi, $as_oq, $as_q, $as_qdr, $as_rq, $as_sitesearch, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
+        $request = $this->googleGoogleWebSearchRequest($q, $gl, $hl, $num, $start, $domain, $device, $user_agent, $require_resolved_links, $output, $location, $lr, $tbs, $safe, $uule, $filter, $nfpr, $cr, $ludocid, $lsig, $kgmid, $si, $ibp, $uds, $ai_overview, $mode, $expand_related_questions, $oq, $sourceid, $ie, $google_domain, $lat, $lon, $radius, $color_scheme, $tbm, $udm, $no_cache, $as_dt, $as_epq, $as_eq, $as_lq, $as_nlo, $as_nhi, $as_oq, $as_q, $as_qdr, $as_rq, $as_sitesearch, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -10852,6 +10869,7 @@ class GoogleApi
      * @param  string $domain Google domain (optional, default to 'google.com')
      * @param  string $device Device target: desktop, mobile, iphone, android, tablet (optional, default to 'desktop')
      * @param  string $user_agent Custom User-Agent (overrides device) (optional)
+     * @param  bool $require_resolved_links Require direct organic result URLs and resolve Google redirects in returned result links. JSON only. The handler returns HTTP 503 on a budget miss (2 s fast, 2.5 s full). (optional, default to false)
      * @param  string $output Response format: json (parsed) or html (raw SERP) (optional, default to 'json')
      * @param  string $location City-level geo-targeting (optional)
      * @param  string $lr Language restrict (e.g. lang_en) (optional)
@@ -10904,9 +10922,9 @@ class GoogleApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function googleGoogleWebSearchAsync($q, $gl = 'us', $hl = 'en', $num = 10, $start = 0, $domain = 'google.com', $device = 'desktop', $user_agent = null, $output = 'json', $location = null, $lr = null, $tbs = null, $safe = 'off', $uule = null, $filter = null, $nfpr = 0, $cr = null, $ludocid = null, $lsig = null, $kgmid = null, $si = null, $ibp = null, $uds = null, $ai_overview = false, $mode = 'full', $expand_related_questions = null, $oq = null, $sourceid = null, $ie = null, $google_domain = null, $lat = null, $lon = null, $radius = null, $color_scheme = null, $tbm = null, $udm = null, $no_cache = false, $as_dt = null, $as_epq = null, $as_eq = null, $as_lq = null, $as_nlo = null, $as_nhi = null, $as_oq = null, $as_q = null, $as_qdr = null, $as_rq = null, $as_sitesearch = null, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['googleGoogleWebSearch'][0])
+    public function googleGoogleWebSearchAsync($q, $gl = 'us', $hl = 'en', $num = 10, $start = 0, $domain = 'google.com', $device = 'desktop', $user_agent = null, $require_resolved_links = false, $output = 'json', $location = null, $lr = null, $tbs = null, $safe = 'off', $uule = null, $filter = null, $nfpr = 0, $cr = null, $ludocid = null, $lsig = null, $kgmid = null, $si = null, $ibp = null, $uds = null, $ai_overview = false, $mode = 'full', $expand_related_questions = null, $oq = null, $sourceid = null, $ie = null, $google_domain = null, $lat = null, $lon = null, $radius = null, $color_scheme = null, $tbm = null, $udm = null, $no_cache = false, $as_dt = null, $as_epq = null, $as_eq = null, $as_lq = null, $as_nlo = null, $as_nhi = null, $as_oq = null, $as_q = null, $as_qdr = null, $as_rq = null, $as_sitesearch = null, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['googleGoogleWebSearch'][0])
     {
-        return $this->googleGoogleWebSearchAsyncWithHttpInfo($q, $gl, $hl, $num, $start, $domain, $device, $user_agent, $output, $location, $lr, $tbs, $safe, $uule, $filter, $nfpr, $cr, $ludocid, $lsig, $kgmid, $si, $ibp, $uds, $ai_overview, $mode, $expand_related_questions, $oq, $sourceid, $ie, $google_domain, $lat, $lon, $radius, $color_scheme, $tbm, $udm, $no_cache, $as_dt, $as_epq, $as_eq, $as_lq, $as_nlo, $as_nhi, $as_oq, $as_q, $as_qdr, $as_rq, $as_sitesearch, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType)
+        return $this->googleGoogleWebSearchAsyncWithHttpInfo($q, $gl, $hl, $num, $start, $domain, $device, $user_agent, $require_resolved_links, $output, $location, $lr, $tbs, $safe, $uule, $filter, $nfpr, $cr, $ludocid, $lsig, $kgmid, $si, $ibp, $uds, $ai_overview, $mode, $expand_related_questions, $oq, $sourceid, $ie, $google_domain, $lat, $lon, $radius, $color_scheme, $tbm, $udm, $no_cache, $as_dt, $as_epq, $as_eq, $as_lq, $as_nlo, $as_nhi, $as_oq, $as_q, $as_qdr, $as_rq, $as_sitesearch, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -10927,6 +10945,7 @@ class GoogleApi
      * @param  string $domain Google domain (optional, default to 'google.com')
      * @param  string $device Device target: desktop, mobile, iphone, android, tablet (optional, default to 'desktop')
      * @param  string $user_agent Custom User-Agent (overrides device) (optional)
+     * @param  bool $require_resolved_links Require direct organic result URLs and resolve Google redirects in returned result links. JSON only. The handler returns HTTP 503 on a budget miss (2 s fast, 2.5 s full). (optional, default to false)
      * @param  string $output Response format: json (parsed) or html (raw SERP) (optional, default to 'json')
      * @param  string $location City-level geo-targeting (optional)
      * @param  string $lr Language restrict (e.g. lang_en) (optional)
@@ -10979,10 +10998,10 @@ class GoogleApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function googleGoogleWebSearchAsyncWithHttpInfo($q, $gl = 'us', $hl = 'en', $num = 10, $start = 0, $domain = 'google.com', $device = 'desktop', $user_agent = null, $output = 'json', $location = null, $lr = null, $tbs = null, $safe = 'off', $uule = null, $filter = null, $nfpr = 0, $cr = null, $ludocid = null, $lsig = null, $kgmid = null, $si = null, $ibp = null, $uds = null, $ai_overview = false, $mode = 'full', $expand_related_questions = null, $oq = null, $sourceid = null, $ie = null, $google_domain = null, $lat = null, $lon = null, $radius = null, $color_scheme = null, $tbm = null, $udm = null, $no_cache = false, $as_dt = null, $as_epq = null, $as_eq = null, $as_lq = null, $as_nlo = null, $as_nhi = null, $as_oq = null, $as_q = null, $as_qdr = null, $as_rq = null, $as_sitesearch = null, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['googleGoogleWebSearch'][0])
+    public function googleGoogleWebSearchAsyncWithHttpInfo($q, $gl = 'us', $hl = 'en', $num = 10, $start = 0, $domain = 'google.com', $device = 'desktop', $user_agent = null, $require_resolved_links = false, $output = 'json', $location = null, $lr = null, $tbs = null, $safe = 'off', $uule = null, $filter = null, $nfpr = 0, $cr = null, $ludocid = null, $lsig = null, $kgmid = null, $si = null, $ibp = null, $uds = null, $ai_overview = false, $mode = 'full', $expand_related_questions = null, $oq = null, $sourceid = null, $ie = null, $google_domain = null, $lat = null, $lon = null, $radius = null, $color_scheme = null, $tbm = null, $udm = null, $no_cache = false, $as_dt = null, $as_epq = null, $as_eq = null, $as_lq = null, $as_nlo = null, $as_nhi = null, $as_oq = null, $as_q = null, $as_qdr = null, $as_rq = null, $as_sitesearch = null, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['googleGoogleWebSearch'][0])
     {
         $returnType = 'mixed';
-        $request = $this->googleGoogleWebSearchRequest($q, $gl, $hl, $num, $start, $domain, $device, $user_agent, $output, $location, $lr, $tbs, $safe, $uule, $filter, $nfpr, $cr, $ludocid, $lsig, $kgmid, $si, $ibp, $uds, $ai_overview, $mode, $expand_related_questions, $oq, $sourceid, $ie, $google_domain, $lat, $lon, $radius, $color_scheme, $tbm, $udm, $no_cache, $as_dt, $as_epq, $as_eq, $as_lq, $as_nlo, $as_nhi, $as_oq, $as_q, $as_qdr, $as_rq, $as_sitesearch, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
+        $request = $this->googleGoogleWebSearchRequest($q, $gl, $hl, $num, $start, $domain, $device, $user_agent, $require_resolved_links, $output, $location, $lr, $tbs, $safe, $uule, $filter, $nfpr, $cr, $ludocid, $lsig, $kgmid, $si, $ibp, $uds, $ai_overview, $mode, $expand_related_questions, $oq, $sourceid, $ie, $google_domain, $lat, $lon, $radius, $color_scheme, $tbm, $udm, $no_cache, $as_dt, $as_epq, $as_eq, $as_lq, $as_nlo, $as_nhi, $as_oq, $as_q, $as_qdr, $as_rq, $as_sitesearch, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -11031,6 +11050,7 @@ class GoogleApi
      * @param  string $domain Google domain (optional, default to 'google.com')
      * @param  string $device Device target: desktop, mobile, iphone, android, tablet (optional, default to 'desktop')
      * @param  string $user_agent Custom User-Agent (overrides device) (optional)
+     * @param  bool $require_resolved_links Require direct organic result URLs and resolve Google redirects in returned result links. JSON only. The handler returns HTTP 503 on a budget miss (2 s fast, 2.5 s full). (optional, default to false)
      * @param  string $output Response format: json (parsed) or html (raw SERP) (optional, default to 'json')
      * @param  string $location City-level geo-targeting (optional)
      * @param  string $lr Language restrict (e.g. lang_en) (optional)
@@ -11083,7 +11103,7 @@ class GoogleApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function googleGoogleWebSearchRequest($q, $gl = 'us', $hl = 'en', $num = 10, $start = 0, $domain = 'google.com', $device = 'desktop', $user_agent = null, $output = 'json', $location = null, $lr = null, $tbs = null, $safe = 'off', $uule = null, $filter = null, $nfpr = 0, $cr = null, $ludocid = null, $lsig = null, $kgmid = null, $si = null, $ibp = null, $uds = null, $ai_overview = false, $mode = 'full', $expand_related_questions = null, $oq = null, $sourceid = null, $ie = null, $google_domain = null, $lat = null, $lon = null, $radius = null, $color_scheme = null, $tbm = null, $udm = null, $no_cache = false, $as_dt = null, $as_epq = null, $as_eq = null, $as_lq = null, $as_nlo = null, $as_nhi = null, $as_oq = null, $as_q = null, $as_qdr = null, $as_rq = null, $as_sitesearch = null, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['googleGoogleWebSearch'][0])
+    public function googleGoogleWebSearchRequest($q, $gl = 'us', $hl = 'en', $num = 10, $start = 0, $domain = 'google.com', $device = 'desktop', $user_agent = null, $require_resolved_links = false, $output = 'json', $location = null, $lr = null, $tbs = null, $safe = 'off', $uule = null, $filter = null, $nfpr = 0, $cr = null, $ludocid = null, $lsig = null, $kgmid = null, $si = null, $ibp = null, $uds = null, $ai_overview = false, $mode = 'full', $expand_related_questions = null, $oq = null, $sourceid = null, $ie = null, $google_domain = null, $lat = null, $lon = null, $radius = null, $color_scheme = null, $tbm = null, $udm = null, $no_cache = false, $as_dt = null, $as_epq = null, $as_eq = null, $as_lq = null, $as_nlo = null, $as_nhi = null, $as_oq = null, $as_q = null, $as_qdr = null, $as_rq = null, $as_sitesearch = null, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['googleGoogleWebSearch'][0])
     {
 
         // verify the required parameter 'q' is set
@@ -11115,6 +11135,7 @@ class GoogleApi
             throw new \InvalidArgumentException("invalid value for \"user_agent\" when calling GoogleApi.googleGoogleWebSearch, must conform to the pattern /^[^\\r\\n]*$/.");
         }
         
+
 
 
 
@@ -11280,6 +11301,15 @@ class GoogleApi
             $user_agent,
             'user_agent', // param base name
             'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $require_resolved_links,
+            'require_resolved_links', // param base name
+            'boolean', // openApiType
             'form', // style
             true, // explode
             false // required

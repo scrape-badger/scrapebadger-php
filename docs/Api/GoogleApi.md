@@ -1156,7 +1156,7 @@ try {
 ## `googleGoogleLightWebSearch()`
 
 ```php
-googleGoogleLightWebSearch($q, $gl, $hl, $num, $start, $domain, $location, $uule, $lr, $tbs, $safe, $filter, $nfpr, $output, $oq, $sourceid, $ie, $google_domain, $lat, $lon, $radius, $color_scheme, $tbm, $udm, $no_cache, $as_dt, $as_epq, $as_eq, $as_lq, $as_nlo, $as_nhi, $as_oq, $as_q, $as_qdr, $as_rq, $as_sitesearch, $device, $user_agent, $cr, $ludocid, $lsig, $kgmid, $si, $ibp, $uds, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2): mixed
+googleGoogleLightWebSearch($q, $gl, $hl, $num, $start, $domain, $location, $uule, $lr, $tbs, $safe, $filter, $nfpr, $require_resolved_links, $output, $oq, $sourceid, $ie, $google_domain, $lat, $lon, $radius, $color_scheme, $tbm, $udm, $no_cache, $as_dt, $as_epq, $as_eq, $as_lq, $as_nlo, $as_nhi, $as_oq, $as_q, $as_qdr, $as_rq, $as_sitesearch, $device, $user_agent, $cr, $ludocid, $lsig, $kgmid, $si, $ibp, $uds, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2): mixed
 ```
 
 Google Light web search
@@ -1195,6 +1195,7 @@ $tbs = 'tbs_example'; // string | Time filter (e.g. qdr:d)
 $safe = 'off'; // string | Safe search: off or active
 $filter = 56; // int
 $nfpr = 0; // int | Disable auto-correction
+$require_resolved_links = false; // bool | Require direct organic result URLs and resolve Google redirects in returned result links. JSON only. The handler returns HTTP 503 on a budget miss (2 s fast, 2.5 s full).
 $output = 'json'; // string
 $oq = 'oq_example'; // string | Original query sent to Google. Defaults to q; an empty string omits it.
 $sourceid = 'sourceid_example'; // string | Google source identifier. Defaults to chrome; an empty string omits it.
@@ -1236,7 +1237,7 @@ $callback_url = 'callback_url_example'; // string | Query form of `X-Callback-UR
 $idempotency_key2 = 'idempotency_key_example'; // string | Query form of `Idempotency-Key`. Not sent to the scraper.
 
 try {
-    $result = $apiInstance->googleGoogleLightWebSearch($q, $gl, $hl, $num, $start, $domain, $location, $uule, $lr, $tbs, $safe, $filter, $nfpr, $output, $oq, $sourceid, $ie, $google_domain, $lat, $lon, $radius, $color_scheme, $tbm, $udm, $no_cache, $as_dt, $as_epq, $as_eq, $as_lq, $as_nlo, $as_nhi, $as_oq, $as_q, $as_qdr, $as_rq, $as_sitesearch, $device, $user_agent, $cr, $ludocid, $lsig, $kgmid, $si, $ibp, $uds, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2);
+    $result = $apiInstance->googleGoogleLightWebSearch($q, $gl, $hl, $num, $start, $domain, $location, $uule, $lr, $tbs, $safe, $filter, $nfpr, $require_resolved_links, $output, $oq, $sourceid, $ie, $google_domain, $lat, $lon, $radius, $color_scheme, $tbm, $udm, $no_cache, $as_dt, $as_epq, $as_eq, $as_lq, $as_nlo, $as_nhi, $as_oq, $as_q, $as_qdr, $as_rq, $as_sitesearch, $device, $user_agent, $cr, $ludocid, $lsig, $kgmid, $si, $ibp, $uds, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling GoogleApi->googleGoogleLightWebSearch: ', $e->getMessage(), PHP_EOL;
@@ -1260,6 +1261,7 @@ try {
 | **safe** | **string**| Safe search: off or active | [optional] [default to &#39;off&#39;] |
 | **filter** | **int**|  | [optional] |
 | **nfpr** | **int**| Disable auto-correction | [optional] [default to 0] |
+| **require_resolved_links** | **bool**| Require direct organic result URLs and resolve Google redirects in returned result links. JSON only. The handler returns HTTP 503 on a budget miss (2 s fast, 2.5 s full). | [optional] [default to false] |
 | **output** | **string**|  | [optional] [default to &#39;json&#39;] |
 | **oq** | **string**| Original query sent to Google. Defaults to q; an empty string omits it. | [optional] |
 | **sourceid** | **string**| Google source identifier. Defaults to chrome; an empty string omits it. | [optional] |
@@ -1604,7 +1606,7 @@ try {
 ## `googleGoogleWebSearch()`
 
 ```php
-googleGoogleWebSearch($q, $gl, $hl, $num, $start, $domain, $device, $user_agent, $output, $location, $lr, $tbs, $safe, $uule, $filter, $nfpr, $cr, $ludocid, $lsig, $kgmid, $si, $ibp, $uds, $ai_overview, $mode, $expand_related_questions, $oq, $sourceid, $ie, $google_domain, $lat, $lon, $radius, $color_scheme, $tbm, $udm, $no_cache, $as_dt, $as_epq, $as_eq, $as_lq, $as_nlo, $as_nhi, $as_oq, $as_q, $as_qdr, $as_rq, $as_sitesearch, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2): mixed
+googleGoogleWebSearch($q, $gl, $hl, $num, $start, $domain, $device, $user_agent, $require_resolved_links, $output, $location, $lr, $tbs, $safe, $uule, $filter, $nfpr, $cr, $ludocid, $lsig, $kgmid, $si, $ibp, $uds, $ai_overview, $mode, $expand_related_questions, $oq, $sourceid, $ie, $google_domain, $lat, $lon, $radius, $color_scheme, $tbm, $udm, $no_cache, $as_dt, $as_epq, $as_eq, $as_lq, $as_nlo, $as_nhi, $as_oq, $as_q, $as_qdr, $as_rq, $as_sitesearch, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2): mixed
 ```
 
 Google web search
@@ -1638,6 +1640,7 @@ $start = 0; // int | Page offset (0, 10, 20...)
 $domain = 'google.com'; // string | Google domain
 $device = 'desktop'; // string | Device target: desktop, mobile, iphone, android, tablet
 $user_agent = 'user_agent_example'; // string | Custom User-Agent (overrides device)
+$require_resolved_links = false; // bool | Require direct organic result URLs and resolve Google redirects in returned result links. JSON only. The handler returns HTTP 503 on a budget miss (2 s fast, 2.5 s full).
 $output = 'json'; // string | Response format: json (parsed) or html (raw SERP)
 $location = 'location_example'; // string | City-level geo-targeting
 $lr = 'lr_example'; // string | Language restrict (e.g. lang_en)
@@ -1687,7 +1690,7 @@ $callback_url = 'callback_url_example'; // string | Query form of `X-Callback-UR
 $idempotency_key2 = 'idempotency_key_example'; // string | Query form of `Idempotency-Key`. Not sent to the scraper.
 
 try {
-    $result = $apiInstance->googleGoogleWebSearch($q, $gl, $hl, $num, $start, $domain, $device, $user_agent, $output, $location, $lr, $tbs, $safe, $uule, $filter, $nfpr, $cr, $ludocid, $lsig, $kgmid, $si, $ibp, $uds, $ai_overview, $mode, $expand_related_questions, $oq, $sourceid, $ie, $google_domain, $lat, $lon, $radius, $color_scheme, $tbm, $udm, $no_cache, $as_dt, $as_epq, $as_eq, $as_lq, $as_nlo, $as_nhi, $as_oq, $as_q, $as_qdr, $as_rq, $as_sitesearch, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2);
+    $result = $apiInstance->googleGoogleWebSearch($q, $gl, $hl, $num, $start, $domain, $device, $user_agent, $require_resolved_links, $output, $location, $lr, $tbs, $safe, $uule, $filter, $nfpr, $cr, $ludocid, $lsig, $kgmid, $si, $ibp, $uds, $ai_overview, $mode, $expand_related_questions, $oq, $sourceid, $ie, $google_domain, $lat, $lon, $radius, $color_scheme, $tbm, $udm, $no_cache, $as_dt, $as_epq, $as_eq, $as_lq, $as_nlo, $as_nhi, $as_oq, $as_q, $as_qdr, $as_rq, $as_sitesearch, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling GoogleApi->googleGoogleWebSearch: ', $e->getMessage(), PHP_EOL;
@@ -1706,6 +1709,7 @@ try {
 | **domain** | **string**| Google domain | [optional] [default to &#39;google.com&#39;] |
 | **device** | **string**| Device target: desktop, mobile, iphone, android, tablet | [optional] [default to &#39;desktop&#39;] |
 | **user_agent** | **string**| Custom User-Agent (overrides device) | [optional] |
+| **require_resolved_links** | **bool**| Require direct organic result URLs and resolve Google redirects in returned result links. JSON only. The handler returns HTTP 503 on a budget miss (2 s fast, 2.5 s full). | [optional] [default to false] |
 | **output** | **string**| Response format: json (parsed) or html (raw SERP) | [optional] [default to &#39;json&#39;] |
 | **location** | **string**| City-level geo-targeting | [optional] |
 | **lr** | **string**| Language restrict (e.g. lang_en) | [optional] |

@@ -34,7 +34,7 @@ use PHPUnit\Framework\TestCase;
  * AccountInfoTest Class Doc Comment
  *
  * @category    Class
- * @description Account information response.
+ * @description Account information response: credit balances and max concurrency.
  * @package     ScrapeBadger
  * @author      OpenAPI Generator team
  * @link        https://openapi-generator.tech
@@ -107,18 +107,18 @@ class AccountInfoTest extends TestCase
     }
 
     /**
-     * Test attribute "tier"
+     * Test attribute "max_concurrency"
      */
-    public function testPropertyTier()
+    public function testPropertyMaxConcurrency()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test attribute "rate_limit_per_minute"
+     * Test attribute "concurrent_requests"
      */
-    public function testPropertyRateLimitPerMinute()
+    public function testPropertyConcurrentRequests()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

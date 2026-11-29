@@ -35,7 +35,7 @@ use \ScrapeBadger\ObjectSerializer;
  * AccountInfo Class Doc Comment
  *
  * @category Class
- * @description Account information response.
+ * @description Account information response: credit balances and max concurrency.
  * @package  ScrapeBadger
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -61,8 +61,8 @@ class AccountInfo implements ModelInterface, ArrayAccess, \JsonSerializable
         'credits_balance' => 'int',
         'subscription_credits_balance' => 'int',
         'total_credits_balance' => 'int',
-        'tier' => 'string',
-        'rate_limit_per_minute' => 'int',
+        'max_concurrency' => 'int',
+        'concurrent_requests' => 'int',
         'subscription' => '\ScrapeBadger\Model\SubscriptionInfo',
         'agent_trial' => '\ScrapeBadger\Model\AgentTrialInfo'
     ];
@@ -78,8 +78,8 @@ class AccountInfo implements ModelInterface, ArrayAccess, \JsonSerializable
         'credits_balance' => null,
         'subscription_credits_balance' => null,
         'total_credits_balance' => null,
-        'tier' => null,
-        'rate_limit_per_minute' => null,
+        'max_concurrency' => null,
+        'concurrent_requests' => null,
         'subscription' => null,
         'agent_trial' => null
     ];
@@ -93,8 +93,8 @@ class AccountInfo implements ModelInterface, ArrayAccess, \JsonSerializable
         'credits_balance' => false,
         'subscription_credits_balance' => false,
         'total_credits_balance' => false,
-        'tier' => true,
-        'rate_limit_per_minute' => true,
+        'max_concurrency' => false,
+        'concurrent_requests' => false,
         'subscription' => true,
         'agent_trial' => true
     ];
@@ -188,8 +188,8 @@ class AccountInfo implements ModelInterface, ArrayAccess, \JsonSerializable
         'credits_balance' => 'credits_balance',
         'subscription_credits_balance' => 'subscription_credits_balance',
         'total_credits_balance' => 'total_credits_balance',
-        'tier' => 'tier',
-        'rate_limit_per_minute' => 'rate_limit_per_minute',
+        'max_concurrency' => 'max_concurrency',
+        'concurrent_requests' => 'concurrent_requests',
         'subscription' => 'subscription',
         'agent_trial' => 'agent_trial'
     ];
@@ -203,8 +203,8 @@ class AccountInfo implements ModelInterface, ArrayAccess, \JsonSerializable
         'credits_balance' => 'setCreditsBalance',
         'subscription_credits_balance' => 'setSubscriptionCreditsBalance',
         'total_credits_balance' => 'setTotalCreditsBalance',
-        'tier' => 'setTier',
-        'rate_limit_per_minute' => 'setRateLimitPerMinute',
+        'max_concurrency' => 'setMaxConcurrency',
+        'concurrent_requests' => 'setConcurrentRequests',
         'subscription' => 'setSubscription',
         'agent_trial' => 'setAgentTrial'
     ];
@@ -218,8 +218,8 @@ class AccountInfo implements ModelInterface, ArrayAccess, \JsonSerializable
         'credits_balance' => 'getCreditsBalance',
         'subscription_credits_balance' => 'getSubscriptionCreditsBalance',
         'total_credits_balance' => 'getTotalCreditsBalance',
-        'tier' => 'getTier',
-        'rate_limit_per_minute' => 'getRateLimitPerMinute',
+        'max_concurrency' => 'getMaxConcurrency',
+        'concurrent_requests' => 'getConcurrentRequests',
         'subscription' => 'getSubscription',
         'agent_trial' => 'getAgentTrial'
     ];
@@ -284,8 +284,8 @@ class AccountInfo implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('credits_balance', $data ?? [], null);
         $this->setIfExists('subscription_credits_balance', $data ?? [], null);
         $this->setIfExists('total_credits_balance', $data ?? [], null);
-        $this->setIfExists('tier', $data ?? [], null);
-        $this->setIfExists('rate_limit_per_minute', $data ?? [], null);
+        $this->setIfExists('max_concurrency', $data ?? [], null);
+        $this->setIfExists('concurrent_requests', $data ?? [], null);
         $this->setIfExists('subscription', $data ?? [], null);
         $this->setIfExists('agent_trial', $data ?? [], null);
     }
@@ -326,11 +326,11 @@ class AccountInfo implements ModelInterface, ArrayAccess, \JsonSerializable
         if ($this->container['total_credits_balance'] === null) {
             $invalidProperties[] = "'total_credits_balance' can't be null";
         }
-        if ($this->container['tier'] === null) {
-            $invalidProperties[] = "'tier' can't be null";
+        if ($this->container['max_concurrency'] === null) {
+            $invalidProperties[] = "'max_concurrency' can't be null";
         }
-        if ($this->container['rate_limit_per_minute'] === null) {
-            $invalidProperties[] = "'rate_limit_per_minute' can't be null";
+        if ($this->container['concurrent_requests'] === null) {
+            $invalidProperties[] = "'concurrent_requests' can't be null";
         }
         return $invalidProperties;
     }
@@ -429,69 +429,55 @@ class AccountInfo implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
     /**
-     * Gets tier
+     * Gets max_concurrency
      *
-     * @return string
+     * @return int
      */
-    public function getTier()
+    public function getMaxConcurrency()
     {
-        return $this->container['tier'];
+        return $this->container['max_concurrency'];
     }
 
     /**
-     * Sets tier
+     * Sets max_concurrency
      *
-     * @param string $tier tier
+     * @param int $max_concurrency max_concurrency
      *
      * @return self
      */
-    public function setTier($tier)
+    public function setMaxConcurrency($max_concurrency)
     {
-        if (is_null($tier)) {
-            array_push($this->openAPINullablesSetToNull, 'tier');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('tier', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
+        if (is_null($max_concurrency)) {
+            throw new \InvalidArgumentException('non-nullable max_concurrency cannot be null');
         }
-        $this->container['tier'] = $tier;
+        $this->container['max_concurrency'] = $max_concurrency;
 
         return $this;
     }
 
     /**
-     * Gets rate_limit_per_minute
+     * Gets concurrent_requests
      *
      * @return int
      */
-    public function getRateLimitPerMinute()
+    public function getConcurrentRequests()
     {
-        return $this->container['rate_limit_per_minute'];
+        return $this->container['concurrent_requests'];
     }
 
     /**
-     * Sets rate_limit_per_minute
+     * Sets concurrent_requests
      *
-     * @param int $rate_limit_per_minute rate_limit_per_minute
+     * @param int $concurrent_requests concurrent_requests
      *
      * @return self
      */
-    public function setRateLimitPerMinute($rate_limit_per_minute)
+    public function setConcurrentRequests($concurrent_requests)
     {
-        if (is_null($rate_limit_per_minute)) {
-            array_push($this->openAPINullablesSetToNull, 'rate_limit_per_minute');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('rate_limit_per_minute', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
+        if (is_null($concurrent_requests)) {
+            throw new \InvalidArgumentException('non-nullable concurrent_requests cannot be null');
         }
-        $this->container['rate_limit_per_minute'] = $rate_limit_per_minute;
+        $this->container['concurrent_requests'] = $concurrent_requests;
 
         return $this;
     }

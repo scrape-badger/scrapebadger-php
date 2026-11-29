@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **request_id** | **string** |  |
 **batch_id** | **string** |  |
 **status** | **int** | The call&#39;s own HTTP status. |
-**headers** | **array<string,string>** | The call&#39;s kept response headers, lower-case (content-type, x-credits-used, x-request-duration-ms, x-api-tier). |
+**headers** | **array<string,string>** | The call&#39;s kept response headers, lower-case (content-type, x-credits-used, x-request-duration-ms). |
 **result_url** | **string** |  |
 **result_expires_at** | **int** | Unix time. |
 **body_size** | **int** |  |

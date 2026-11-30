@@ -648,6 +648,18 @@ class TwitterApiTest extends TestCase
     }
 
     /**
+     * Test case for twitterSearchTweetsAcrossCommunities
+     *
+     * Search tweets across communities.
+     *
+     */
+    public function testTwitterSearchTweetsAcrossCommunities()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for twitterSearchUsers
      *
      * Search users.

@@ -96,4 +96,13 @@ class GitHubNamedLinkTest extends TestCase
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
+
+    /**
+     * Test attribute "repository_count"
+     */
+    public function testPropertyRepositoryCount()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
 }

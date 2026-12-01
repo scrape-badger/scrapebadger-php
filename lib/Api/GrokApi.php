@@ -149,8 +149,8 @@ class GrokApi
      * Ask Grok a question
      *
      * @param  string $prompt Prompt to send to Grok (max 4000 characters). (required)
-     * @param  string $conversation_id Existing Grok conversation to continue. (optional)
-     * @param  string $mode Assistant mode: auto, fast, or expert. (optional, default to 'auto')
+     * @param  string $conversation_id The &#x60;conversation_id&#x60; of an earlier answer, to continue that conversation. (optional)
+     * @param  string $mode Assistant mode: auto (answers in fast mode), fast, or expert. expert can answer 503 (not billed) asking you to retry with mode&#x3D;fast. (optional, default to 'auto')
      * @param  string $web_search Web and X search: auto, force, or off. (optional, default to 'auto')
      * @param  string $prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)
      * @param  string $x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. (optional)
@@ -177,8 +177,8 @@ class GrokApi
      * Ask Grok a question
      *
      * @param  string $prompt Prompt to send to Grok (max 4000 characters). (required)
-     * @param  string $conversation_id Existing Grok conversation to continue. (optional)
-     * @param  string $mode Assistant mode: auto, fast, or expert. (optional, default to 'auto')
+     * @param  string $conversation_id The &#x60;conversation_id&#x60; of an earlier answer, to continue that conversation. (optional)
+     * @param  string $mode Assistant mode: auto (answers in fast mode), fast, or expert. expert can answer 503 (not billed) asking you to retry with mode&#x3D;fast. (optional, default to 'auto')
      * @param  string $web_search Web and X search: auto, force, or off. (optional, default to 'auto')
      * @param  string $prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)
      * @param  string $x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. (optional)
@@ -382,8 +382,8 @@ class GrokApi
      * Ask Grok a question
      *
      * @param  string $prompt Prompt to send to Grok (max 4000 characters). (required)
-     * @param  string $conversation_id Existing Grok conversation to continue. (optional)
-     * @param  string $mode Assistant mode: auto, fast, or expert. (optional, default to 'auto')
+     * @param  string $conversation_id The &#x60;conversation_id&#x60; of an earlier answer, to continue that conversation. (optional)
+     * @param  string $mode Assistant mode: auto (answers in fast mode), fast, or expert. expert can answer 503 (not billed) asking you to retry with mode&#x3D;fast. (optional, default to 'auto')
      * @param  string $web_search Web and X search: auto, force, or off. (optional, default to 'auto')
      * @param  string $prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)
      * @param  string $x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. (optional)
@@ -413,8 +413,8 @@ class GrokApi
      * Ask Grok a question
      *
      * @param  string $prompt Prompt to send to Grok (max 4000 characters). (required)
-     * @param  string $conversation_id Existing Grok conversation to continue. (optional)
-     * @param  string $mode Assistant mode: auto, fast, or expert. (optional, default to 'auto')
+     * @param  string $conversation_id The &#x60;conversation_id&#x60; of an earlier answer, to continue that conversation. (optional)
+     * @param  string $mode Assistant mode: auto (answers in fast mode), fast, or expert. expert can answer 503 (not billed) asking you to retry with mode&#x3D;fast. (optional, default to 'auto')
      * @param  string $web_search Web and X search: auto, force, or off. (optional, default to 'auto')
      * @param  string $prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)
      * @param  string $x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. (optional)
@@ -473,8 +473,8 @@ class GrokApi
      * Create request for operation 'grokAskGrokAQuestion'
      *
      * @param  string $prompt Prompt to send to Grok (max 4000 characters). (required)
-     * @param  string $conversation_id Existing Grok conversation to continue. (optional)
-     * @param  string $mode Assistant mode: auto, fast, or expert. (optional, default to 'auto')
+     * @param  string $conversation_id The &#x60;conversation_id&#x60; of an earlier answer, to continue that conversation. (optional)
+     * @param  string $mode Assistant mode: auto (answers in fast mode), fast, or expert. expert can answer 503 (not billed) asking you to retry with mode&#x3D;fast. (optional, default to 'auto')
      * @param  string $web_search Web and X search: auto, force, or off. (optional, default to 'auto')
      * @param  string $prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)
      * @param  string $x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. (optional)
@@ -2626,7 +2626,7 @@ class GrokApi
      * @param  string $brand Brand name to measure. (required)
      * @param  string[] $competitors Competitor brand names. (optional)
      * @param  string $brand_domain Brand domain for citation rank. (optional)
-     * @param  string $mode Assistant mode: auto, fast, or expert. (optional, default to 'auto')
+     * @param  string $mode Assistant mode: auto (answers in fast mode), fast, or expert. expert can answer 503 (not billed) asking you to retry with mode&#x3D;fast. (optional, default to 'auto')
      * @param  string $web_search Web and X search mode. (optional, default to 'force')
      * @param  string $prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)
      * @param  string $x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. (optional)
@@ -2656,7 +2656,7 @@ class GrokApi
      * @param  string $brand Brand name to measure. (required)
      * @param  string[] $competitors Competitor brand names. (optional)
      * @param  string $brand_domain Brand domain for citation rank. (optional)
-     * @param  string $mode Assistant mode: auto, fast, or expert. (optional, default to 'auto')
+     * @param  string $mode Assistant mode: auto (answers in fast mode), fast, or expert. expert can answer 503 (not billed) asking you to retry with mode&#x3D;fast. (optional, default to 'auto')
      * @param  string $web_search Web and X search mode. (optional, default to 'force')
      * @param  string $prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)
      * @param  string $x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. (optional)
@@ -2863,7 +2863,7 @@ class GrokApi
      * @param  string $brand Brand name to measure. (required)
      * @param  string[] $competitors Competitor brand names. (optional)
      * @param  string $brand_domain Brand domain for citation rank. (optional)
-     * @param  string $mode Assistant mode: auto, fast, or expert. (optional, default to 'auto')
+     * @param  string $mode Assistant mode: auto (answers in fast mode), fast, or expert. expert can answer 503 (not billed) asking you to retry with mode&#x3D;fast. (optional, default to 'auto')
      * @param  string $web_search Web and X search mode. (optional, default to 'force')
      * @param  string $prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)
      * @param  string $x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. (optional)
@@ -2896,7 +2896,7 @@ class GrokApi
      * @param  string $brand Brand name to measure. (required)
      * @param  string[] $competitors Competitor brand names. (optional)
      * @param  string $brand_domain Brand domain for citation rank. (optional)
-     * @param  string $mode Assistant mode: auto, fast, or expert. (optional, default to 'auto')
+     * @param  string $mode Assistant mode: auto (answers in fast mode), fast, or expert. expert can answer 503 (not billed) asking you to retry with mode&#x3D;fast. (optional, default to 'auto')
      * @param  string $web_search Web and X search mode. (optional, default to 'force')
      * @param  string $prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)
      * @param  string $x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. (optional)
@@ -2958,7 +2958,7 @@ class GrokApi
      * @param  string $brand Brand name to measure. (required)
      * @param  string[] $competitors Competitor brand names. (optional)
      * @param  string $brand_domain Brand domain for citation rank. (optional)
-     * @param  string $mode Assistant mode: auto, fast, or expert. (optional, default to 'auto')
+     * @param  string $mode Assistant mode: auto (answers in fast mode), fast, or expert. expert can answer 503 (not billed) asking you to retry with mode&#x3D;fast. (optional, default to 'auto')
      * @param  string $web_search Web and X search mode. (optional, default to 'force')
      * @param  string $prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)
      * @param  string $x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. (optional)

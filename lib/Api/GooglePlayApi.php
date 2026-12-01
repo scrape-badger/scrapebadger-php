@@ -2283,7 +2283,7 @@ class GooglePlayApi
      *
      * Get developer apps
      *
-     * @param  string $developer Developer name or numeric id (required)
+     * @param  string $developer Developer name or numeric id: &#x60;developer.developer_id&#x60; from app detail (required)
      * @param  string $country Play storefront country (gl), ISO 3166-1 alpha-2, e.g. &#39;US&#39; (optional, default to 'US')
      * @param  string $lang Play content language (hl), e.g. &#39;en&#39; or &#39;pt-BR&#39; (optional, default to 'en')
      * @param  int $num Max apps; follows rail continuations above the page&#39;s directly-rendered slice (optional, default to 100)
@@ -2311,7 +2311,7 @@ class GooglePlayApi
      *
      * Get developer apps
      *
-     * @param  string $developer Developer name or numeric id (required)
+     * @param  string $developer Developer name or numeric id: &#x60;developer.developer_id&#x60; from app detail (required)
      * @param  string $country Play storefront country (gl), ISO 3166-1 alpha-2, e.g. &#39;US&#39; (optional, default to 'US')
      * @param  string $lang Play content language (hl), e.g. &#39;en&#39; or &#39;pt-BR&#39; (optional, default to 'en')
      * @param  int $num Max apps; follows rail continuations above the page&#39;s directly-rendered slice (optional, default to 100)
@@ -2516,7 +2516,7 @@ class GooglePlayApi
      *
      * Get developer apps
      *
-     * @param  string $developer Developer name or numeric id (required)
+     * @param  string $developer Developer name or numeric id: &#x60;developer.developer_id&#x60; from app detail (required)
      * @param  string $country Play storefront country (gl), ISO 3166-1 alpha-2, e.g. &#39;US&#39; (optional, default to 'US')
      * @param  string $lang Play content language (hl), e.g. &#39;en&#39; or &#39;pt-BR&#39; (optional, default to 'en')
      * @param  int $num Max apps; follows rail continuations above the page&#39;s directly-rendered slice (optional, default to 100)
@@ -2547,7 +2547,7 @@ class GooglePlayApi
      *
      * Get developer apps
      *
-     * @param  string $developer Developer name or numeric id (required)
+     * @param  string $developer Developer name or numeric id: &#x60;developer.developer_id&#x60; from app detail (required)
      * @param  string $country Play storefront country (gl), ISO 3166-1 alpha-2, e.g. &#39;US&#39; (optional, default to 'US')
      * @param  string $lang Play content language (hl), e.g. &#39;en&#39; or &#39;pt-BR&#39; (optional, default to 'en')
      * @param  int $num Max apps; follows rail continuations above the page&#39;s directly-rendered slice (optional, default to 100)
@@ -2607,7 +2607,7 @@ class GooglePlayApi
     /**
      * Create request for operation 'googlePlayGetDeveloperApps'
      *
-     * @param  string $developer Developer name or numeric id (required)
+     * @param  string $developer Developer name or numeric id: &#x60;developer.developer_id&#x60; from app detail (required)
      * @param  string $country Play storefront country (gl), ISO 3166-1 alpha-2, e.g. &#39;US&#39; (optional, default to 'US')
      * @param  string $lang Play content language (hl), e.g. &#39;en&#39; or &#39;pt-BR&#39; (optional, default to 'en')
      * @param  int $num Max apps; follows rail continuations above the page&#39;s directly-rendered slice (optional, default to 100)

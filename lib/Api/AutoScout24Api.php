@@ -432,7 +432,7 @@ class AutoScout24Api
      *
      * Get listing
      *
-     * @param  string $url Full HTTPS listing URL from search results. Supply url or listing_id, not both. (optional)
+     * @param  string $url Full HTTPS listing URL from search results, including online-purchase &#x60;/smyle/details/&lt;uuid&gt;/&#x60; URLs. Supply url or listing_id, not both. (optional)
      * @param  string $listing_id Listing UUID from search results; requires no SEO slug. (optional)
      * @param  string $market Inferred from URL, otherwise de. Explicit market must match the URL host. (optional)
      * @param  string $prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)
@@ -459,7 +459,7 @@ class AutoScout24Api
      *
      * Get listing
      *
-     * @param  string $url Full HTTPS listing URL from search results. Supply url or listing_id, not both. (optional)
+     * @param  string $url Full HTTPS listing URL from search results, including online-purchase &#x60;/smyle/details/&lt;uuid&gt;/&#x60; URLs. Supply url or listing_id, not both. (optional)
      * @param  string $listing_id Listing UUID from search results; requires no SEO slug. (optional)
      * @param  string $market Inferred from URL, otherwise de. Explicit market must match the URL host. (optional)
      * @param  string $prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)
@@ -663,7 +663,7 @@ class AutoScout24Api
      *
      * Get listing
      *
-     * @param  string $url Full HTTPS listing URL from search results. Supply url or listing_id, not both. (optional)
+     * @param  string $url Full HTTPS listing URL from search results, including online-purchase &#x60;/smyle/details/&lt;uuid&gt;/&#x60; URLs. Supply url or listing_id, not both. (optional)
      * @param  string $listing_id Listing UUID from search results; requires no SEO slug. (optional)
      * @param  string $market Inferred from URL, otherwise de. Explicit market must match the URL host. (optional)
      * @param  string $prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)
@@ -693,7 +693,7 @@ class AutoScout24Api
      *
      * Get listing
      *
-     * @param  string $url Full HTTPS listing URL from search results. Supply url or listing_id, not both. (optional)
+     * @param  string $url Full HTTPS listing URL from search results, including online-purchase &#x60;/smyle/details/&lt;uuid&gt;/&#x60; URLs. Supply url or listing_id, not both. (optional)
      * @param  string $listing_id Listing UUID from search results; requires no SEO slug. (optional)
      * @param  string $market Inferred from URL, otherwise de. Explicit market must match the URL host. (optional)
      * @param  string $prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)
@@ -752,7 +752,7 @@ class AutoScout24Api
     /**
      * Create request for operation 'autoscout24GetListing'
      *
-     * @param  string $url Full HTTPS listing URL from search results. Supply url or listing_id, not both. (optional)
+     * @param  string $url Full HTTPS listing URL from search results, including online-purchase &#x60;/smyle/details/&lt;uuid&gt;/&#x60; URLs. Supply url or listing_id, not both. (optional)
      * @param  string $listing_id Listing UUID from search results; requires no SEO slug. (optional)
      * @param  string $market Inferred from URL, otherwise de. Explicit market must match the URL host. (optional)
      * @param  string $prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)

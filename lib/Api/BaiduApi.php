@@ -654,6 +654,7 @@ class BaiduApi
      *
      * @param  string $query Search keywords (required)
      * @param  int $page page (optional, default to 1)
+     * @param  string $sort relevance (Baidu&#39;s order) | time (newest first) (optional, default to 'relevance')
      * @param  string $prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)
      * @param  string $x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. (optional)
      * @param  string $idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;. (optional)
@@ -667,9 +668,9 @@ class BaiduApi
      * @throws \InvalidArgumentException
      * @return mixed|\ScrapeBadger\Model\HTTPValidationError|\ScrapeBadger\Model\AsyncAccepted
      */
-    public function baiduBaiduNewsSearch($query, $page = 1, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['baiduBaiduNewsSearch'][0])
+    public function baiduBaiduNewsSearch($query, $page = 1, $sort = 'relevance', $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['baiduBaiduNewsSearch'][0])
     {
-        list($response) = $this->baiduBaiduNewsSearchWithHttpInfo($query, $page, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
+        list($response) = $this->baiduBaiduNewsSearchWithHttpInfo($query, $page, $sort, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
         return $response;
     }
 
@@ -680,6 +681,7 @@ class BaiduApi
      *
      * @param  string $query Search keywords (required)
      * @param  int $page (optional, default to 1)
+     * @param  string $sort relevance (Baidu&#39;s order) | time (newest first) (optional, default to 'relevance')
      * @param  string $prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)
      * @param  string $x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. (optional)
      * @param  string $idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;. (optional)
@@ -693,9 +695,9 @@ class BaiduApi
      * @throws \InvalidArgumentException
      * @return array of mixed|\ScrapeBadger\Model\HTTPValidationError|\ScrapeBadger\Model\AsyncAccepted, HTTP status code, HTTP response headers (array of strings)
      */
-    public function baiduBaiduNewsSearchWithHttpInfo($query, $page = 1, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['baiduBaiduNewsSearch'][0])
+    public function baiduBaiduNewsSearchWithHttpInfo($query, $page = 1, $sort = 'relevance', $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['baiduBaiduNewsSearch'][0])
     {
-        $request = $this->baiduBaiduNewsSearchRequest($query, $page, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
+        $request = $this->baiduBaiduNewsSearchRequest($query, $page, $sort, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -883,6 +885,7 @@ class BaiduApi
      *
      * @param  string $query Search keywords (required)
      * @param  int $page (optional, default to 1)
+     * @param  string $sort relevance (Baidu&#39;s order) | time (newest first) (optional, default to 'relevance')
      * @param  string $prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)
      * @param  string $x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. (optional)
      * @param  string $idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;. (optional)
@@ -895,9 +898,9 @@ class BaiduApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function baiduBaiduNewsSearchAsync($query, $page = 1, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['baiduBaiduNewsSearch'][0])
+    public function baiduBaiduNewsSearchAsync($query, $page = 1, $sort = 'relevance', $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['baiduBaiduNewsSearch'][0])
     {
-        return $this->baiduBaiduNewsSearchAsyncWithHttpInfo($query, $page, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType)
+        return $this->baiduBaiduNewsSearchAsyncWithHttpInfo($query, $page, $sort, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -912,6 +915,7 @@ class BaiduApi
      *
      * @param  string $query Search keywords (required)
      * @param  int $page (optional, default to 1)
+     * @param  string $sort relevance (Baidu&#39;s order) | time (newest first) (optional, default to 'relevance')
      * @param  string $prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)
      * @param  string $x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. (optional)
      * @param  string $idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;. (optional)
@@ -924,10 +928,10 @@ class BaiduApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function baiduBaiduNewsSearchAsyncWithHttpInfo($query, $page = 1, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['baiduBaiduNewsSearch'][0])
+    public function baiduBaiduNewsSearchAsyncWithHttpInfo($query, $page = 1, $sort = 'relevance', $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['baiduBaiduNewsSearch'][0])
     {
         $returnType = 'mixed';
-        $request = $this->baiduBaiduNewsSearchRequest($query, $page, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
+        $request = $this->baiduBaiduNewsSearchRequest($query, $page, $sort, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -970,6 +974,7 @@ class BaiduApi
      *
      * @param  string $query Search keywords (required)
      * @param  int $page (optional, default to 1)
+     * @param  string $sort relevance (Baidu&#39;s order) | time (newest first) (optional, default to 'relevance')
      * @param  string $prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)
      * @param  string $x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. (optional)
      * @param  string $idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;. (optional)
@@ -982,7 +987,7 @@ class BaiduApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function baiduBaiduNewsSearchRequest($query, $page = 1, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['baiduBaiduNewsSearch'][0])
+    public function baiduBaiduNewsSearchRequest($query, $page = 1, $sort = 'relevance', $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['baiduBaiduNewsSearch'][0])
     {
 
         // verify the required parameter 'query' is set
@@ -999,6 +1004,7 @@ class BaiduApi
             throw new \InvalidArgumentException('invalid value for "$page" when calling BaiduApi.baiduBaiduNewsSearch, must be bigger than or equal to 1.');
         }
         
+
 
 
         if ($idempotency_key !== null && strlen($idempotency_key) > 200) {
@@ -1043,6 +1049,15 @@ class BaiduApi
             $page,
             'page', // param base name
             'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $sort,
+            'sort', // param base name
+            'string', // openApiType
             'form', // style
             true, // explode
             false // required
@@ -1751,6 +1766,9 @@ class BaiduApi
      * @param  string $query Search keywords, e.g. &#39;咖啡机&#39; or &#39;coffee machine&#39; (required)
      * @param  int $page Result page (10 results per page) (optional, default to 1)
      * @param  int $num Results per page (rn) (optional, default to 10)
+     * @param  string $language Baidu&#39;s language filter: all, zh-cn (Simplified Chinese) or zh-tw (Traditional Chinese). Baidu treats it as a preference: results in the other script still appear. (optional, default to 'all')
+     * @param  int $time_from Only pages Baidu dates at or after this Unix time (seconds). (optional)
+     * @param  int $time_to Only pages Baidu dates at or before this Unix time (seconds). Default: now. (optional)
      * @param  string $prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)
      * @param  string $x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. (optional)
      * @param  string $idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;. (optional)
@@ -1764,9 +1782,9 @@ class BaiduApi
      * @throws \InvalidArgumentException
      * @return mixed|\ScrapeBadger\Model\HTTPValidationError|\ScrapeBadger\Model\AsyncAccepted
      */
-    public function baiduBaiduWebSearch($query, $page = 1, $num = 10, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['baiduBaiduWebSearch'][0])
+    public function baiduBaiduWebSearch($query, $page = 1, $num = 10, $language = 'all', $time_from = null, $time_to = null, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['baiduBaiduWebSearch'][0])
     {
-        list($response) = $this->baiduBaiduWebSearchWithHttpInfo($query, $page, $num, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
+        list($response) = $this->baiduBaiduWebSearchWithHttpInfo($query, $page, $num, $language, $time_from, $time_to, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
         return $response;
     }
 
@@ -1778,6 +1796,9 @@ class BaiduApi
      * @param  string $query Search keywords, e.g. &#39;咖啡机&#39; or &#39;coffee machine&#39; (required)
      * @param  int $page Result page (10 results per page) (optional, default to 1)
      * @param  int $num Results per page (rn) (optional, default to 10)
+     * @param  string $language Baidu&#39;s language filter: all, zh-cn (Simplified Chinese) or zh-tw (Traditional Chinese). Baidu treats it as a preference: results in the other script still appear. (optional, default to 'all')
+     * @param  int $time_from Only pages Baidu dates at or after this Unix time (seconds). (optional)
+     * @param  int $time_to Only pages Baidu dates at or before this Unix time (seconds). Default: now. (optional)
      * @param  string $prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)
      * @param  string $x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. (optional)
      * @param  string $idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;. (optional)
@@ -1791,9 +1812,9 @@ class BaiduApi
      * @throws \InvalidArgumentException
      * @return array of mixed|\ScrapeBadger\Model\HTTPValidationError|\ScrapeBadger\Model\AsyncAccepted, HTTP status code, HTTP response headers (array of strings)
      */
-    public function baiduBaiduWebSearchWithHttpInfo($query, $page = 1, $num = 10, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['baiduBaiduWebSearch'][0])
+    public function baiduBaiduWebSearchWithHttpInfo($query, $page = 1, $num = 10, $language = 'all', $time_from = null, $time_to = null, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['baiduBaiduWebSearch'][0])
     {
-        $request = $this->baiduBaiduWebSearchRequest($query, $page, $num, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
+        $request = $this->baiduBaiduWebSearchRequest($query, $page, $num, $language, $time_from, $time_to, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1982,6 +2003,9 @@ class BaiduApi
      * @param  string $query Search keywords, e.g. &#39;咖啡机&#39; or &#39;coffee machine&#39; (required)
      * @param  int $page Result page (10 results per page) (optional, default to 1)
      * @param  int $num Results per page (rn) (optional, default to 10)
+     * @param  string $language Baidu&#39;s language filter: all, zh-cn (Simplified Chinese) or zh-tw (Traditional Chinese). Baidu treats it as a preference: results in the other script still appear. (optional, default to 'all')
+     * @param  int $time_from Only pages Baidu dates at or after this Unix time (seconds). (optional)
+     * @param  int $time_to Only pages Baidu dates at or before this Unix time (seconds). Default: now. (optional)
      * @param  string $prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)
      * @param  string $x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. (optional)
      * @param  string $idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;. (optional)
@@ -1994,9 +2018,9 @@ class BaiduApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function baiduBaiduWebSearchAsync($query, $page = 1, $num = 10, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['baiduBaiduWebSearch'][0])
+    public function baiduBaiduWebSearchAsync($query, $page = 1, $num = 10, $language = 'all', $time_from = null, $time_to = null, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['baiduBaiduWebSearch'][0])
     {
-        return $this->baiduBaiduWebSearchAsyncWithHttpInfo($query, $page, $num, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType)
+        return $this->baiduBaiduWebSearchAsyncWithHttpInfo($query, $page, $num, $language, $time_from, $time_to, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2012,6 +2036,9 @@ class BaiduApi
      * @param  string $query Search keywords, e.g. &#39;咖啡机&#39; or &#39;coffee machine&#39; (required)
      * @param  int $page Result page (10 results per page) (optional, default to 1)
      * @param  int $num Results per page (rn) (optional, default to 10)
+     * @param  string $language Baidu&#39;s language filter: all, zh-cn (Simplified Chinese) or zh-tw (Traditional Chinese). Baidu treats it as a preference: results in the other script still appear. (optional, default to 'all')
+     * @param  int $time_from Only pages Baidu dates at or after this Unix time (seconds). (optional)
+     * @param  int $time_to Only pages Baidu dates at or before this Unix time (seconds). Default: now. (optional)
      * @param  string $prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)
      * @param  string $x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. (optional)
      * @param  string $idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;. (optional)
@@ -2024,10 +2051,10 @@ class BaiduApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function baiduBaiduWebSearchAsyncWithHttpInfo($query, $page = 1, $num = 10, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['baiduBaiduWebSearch'][0])
+    public function baiduBaiduWebSearchAsyncWithHttpInfo($query, $page = 1, $num = 10, $language = 'all', $time_from = null, $time_to = null, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['baiduBaiduWebSearch'][0])
     {
         $returnType = 'mixed';
-        $request = $this->baiduBaiduWebSearchRequest($query, $page, $num, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
+        $request = $this->baiduBaiduWebSearchRequest($query, $page, $num, $language, $time_from, $time_to, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2071,6 +2098,9 @@ class BaiduApi
      * @param  string $query Search keywords, e.g. &#39;咖啡机&#39; or &#39;coffee machine&#39; (required)
      * @param  int $page Result page (10 results per page) (optional, default to 1)
      * @param  int $num Results per page (rn) (optional, default to 10)
+     * @param  string $language Baidu&#39;s language filter: all, zh-cn (Simplified Chinese) or zh-tw (Traditional Chinese). Baidu treats it as a preference: results in the other script still appear. (optional, default to 'all')
+     * @param  int $time_from Only pages Baidu dates at or after this Unix time (seconds). (optional)
+     * @param  int $time_to Only pages Baidu dates at or before this Unix time (seconds). Default: now. (optional)
      * @param  string $prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)
      * @param  string $x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. (optional)
      * @param  string $idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;. (optional)
@@ -2083,7 +2113,7 @@ class BaiduApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function baiduBaiduWebSearchRequest($query, $page = 1, $num = 10, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['baiduBaiduWebSearch'][0])
+    public function baiduBaiduWebSearchRequest($query, $page = 1, $num = 10, $language = 'all', $time_from = null, $time_to = null, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['baiduBaiduWebSearch'][0])
     {
 
         // verify the required parameter 'query' is set
@@ -2105,6 +2135,15 @@ class BaiduApi
         }
         if ($num !== null && $num < 1) {
             throw new \InvalidArgumentException('invalid value for "$num" when calling BaiduApi.baiduBaiduWebSearch, must be bigger than or equal to 1.');
+        }
+        
+
+        if ($time_from !== null && $time_from < 0) {
+            throw new \InvalidArgumentException('invalid value for "$time_from" when calling BaiduApi.baiduBaiduWebSearch, must be bigger than or equal to 0.');
+        }
+        
+        if ($time_to !== null && $time_to < 0) {
+            throw new \InvalidArgumentException('invalid value for "$time_to" when calling BaiduApi.baiduBaiduWebSearch, must be bigger than or equal to 0.');
         }
         
 
@@ -2159,6 +2198,33 @@ class BaiduApi
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $num,
             'num', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $language,
+            'language', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $time_from,
+            'time_from', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $time_to,
+            'time_to', // param base name
             'integer', // openApiType
             'form', // style
             true, // explode

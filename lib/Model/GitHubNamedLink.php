@@ -58,7 +58,8 @@ class GitHubNamedLink implements ModelInterface, ArrayAccess, \JsonSerializable
       */
     protected static $openAPITypes = [
         'name' => 'string',
-        'link' => 'string'
+        'link' => 'string',
+        'repository_count' => 'int'
     ];
 
     /**
@@ -70,7 +71,8 @@ class GitHubNamedLink implements ModelInterface, ArrayAccess, \JsonSerializable
       */
     protected static $openAPIFormats = [
         'name' => null,
-        'link' => null
+        'link' => null,
+        'repository_count' => null
     ];
 
     /**
@@ -80,7 +82,8 @@ class GitHubNamedLink implements ModelInterface, ArrayAccess, \JsonSerializable
       */
     protected static array $openAPINullables = [
         'name' => false,
-        'link' => false
+        'link' => false,
+        'repository_count' => true
     ];
 
     /**
@@ -170,7 +173,8 @@ class GitHubNamedLink implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $attributeMap = [
         'name' => 'name',
-        'link' => 'link'
+        'link' => 'link',
+        'repository_count' => 'repository_count'
     ];
 
     /**
@@ -180,7 +184,8 @@ class GitHubNamedLink implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $setters = [
         'name' => 'setName',
-        'link' => 'setLink'
+        'link' => 'setLink',
+        'repository_count' => 'setRepositoryCount'
     ];
 
     /**
@@ -190,7 +195,8 @@ class GitHubNamedLink implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $getters = [
         'name' => 'getName',
-        'link' => 'getLink'
+        'link' => 'getLink',
+        'repository_count' => 'getRepositoryCount'
     ];
 
     /**
@@ -252,6 +258,7 @@ class GitHubNamedLink implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         $this->setIfExists('name', $data ?? [], null);
         $this->setIfExists('link', $data ?? [], null);
+        $this->setIfExists('repository_count', $data ?? [], null);
     }
 
     /**
@@ -287,6 +294,10 @@ class GitHubNamedLink implements ModelInterface, ArrayAccess, \JsonSerializable
         if ($this->container['link'] === null) {
             $invalidProperties[] = "'link' can't be null";
         }
+        if (!is_null($this->container['repository_count']) && ($this->container['repository_count'] < 0)) {
+            $invalidProperties[] = "invalid value for 'repository_count', must be bigger than or equal to 0.";
+        }
+
         return $invalidProperties;
     }
 
@@ -352,6 +363,45 @@ class GitHubNamedLink implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable link cannot be null');
         }
         $this->container['link'] = $link;
+
+        return $this;
+    }
+
+    /**
+     * Gets repository_count
+     *
+     * @return int|null
+     */
+    public function getRepositoryCount()
+    {
+        return $this->container['repository_count'];
+    }
+
+    /**
+     * Sets repository_count
+     *
+     * @param int|null $repository_count repository_count
+     *
+     * @return self
+     */
+    public function setRepositoryCount($repository_count)
+    {
+        if (is_null($repository_count)) {
+            array_push($this->openAPINullablesSetToNull, 'repository_count');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('repository_count', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+
+        if (!is_null($repository_count) && ($repository_count < 0)) {
+            throw new \InvalidArgumentException('invalid value for $repository_count when calling GitHubNamedLink., must be bigger than or equal to 0.');
+        }
+
+        $this->container['repository_count'] = $repository_count;
 
         return $this;
     }

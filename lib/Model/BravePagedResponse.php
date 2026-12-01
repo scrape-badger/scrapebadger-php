@@ -584,7 +584,7 @@ class BravePagedResponse implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Sets query_info
      *
-     * @param array<string,mixed> $query_info query_info
+     * @param array<string,mixed> $query_info How Brave read the query (original and altered query, spellcheck, related queries, operators, safesearch) and the `applied_preferences`.
      *
      * @return self
      */
@@ -611,7 +611,7 @@ class BravePagedResponse implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Sets source_url
      *
-     * @param string $source_url source_url
+     * @param string $source_url The Brave Search results page for the same request.
      *
      * @return self
      */

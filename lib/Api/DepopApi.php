@@ -733,8 +733,9 @@ class DepopApi
      *
      * @param  string $username username (required)
      * @param  string $market Market code (optional, default to 'us')
-     * @param  int $per_page per_page (optional, default to 24)
-     * @param  string $cursor Pagination cursor (optional)
+     * @param  int $per_page Results per page (at most 24) (optional, default to 24)
+     * @param  int $page Page number; or page with &#x60;cursor&#x60; (optional, default to 1)
+     * @param  string $cursor &#x60;meta.next_cursor&#x60; of the previous page, to get the next one (optional)
      * @param  string $prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)
      * @param  string $x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. (optional)
      * @param  string $idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;. (optional)
@@ -748,9 +749,9 @@ class DepopApi
      * @throws \InvalidArgumentException
      * @return mixed|\ScrapeBadger\Model\HTTPValidationError|\ScrapeBadger\Model\AsyncAccepted
      */
-    public function depopGetAUserSProducts($username, $market = 'us', $per_page = 24, $cursor = null, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['depopGetAUserSProducts'][0])
+    public function depopGetAUserSProducts($username, $market = 'us', $per_page = 24, $page = 1, $cursor = null, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['depopGetAUserSProducts'][0])
     {
-        list($response) = $this->depopGetAUserSProductsWithHttpInfo($username, $market, $per_page, $cursor, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
+        list($response) = $this->depopGetAUserSProductsWithHttpInfo($username, $market, $per_page, $page, $cursor, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
         return $response;
     }
 
@@ -761,8 +762,9 @@ class DepopApi
      *
      * @param  string $username (required)
      * @param  string $market Market code (optional, default to 'us')
-     * @param  int $per_page (optional, default to 24)
-     * @param  string $cursor Pagination cursor (optional)
+     * @param  int $per_page Results per page (at most 24) (optional, default to 24)
+     * @param  int $page Page number; or page with &#x60;cursor&#x60; (optional, default to 1)
+     * @param  string $cursor &#x60;meta.next_cursor&#x60; of the previous page, to get the next one (optional)
      * @param  string $prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)
      * @param  string $x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. (optional)
      * @param  string $idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;. (optional)
@@ -776,9 +778,9 @@ class DepopApi
      * @throws \InvalidArgumentException
      * @return array of mixed|\ScrapeBadger\Model\HTTPValidationError|\ScrapeBadger\Model\AsyncAccepted, HTTP status code, HTTP response headers (array of strings)
      */
-    public function depopGetAUserSProductsWithHttpInfo($username, $market = 'us', $per_page = 24, $cursor = null, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['depopGetAUserSProducts'][0])
+    public function depopGetAUserSProductsWithHttpInfo($username, $market = 'us', $per_page = 24, $page = 1, $cursor = null, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['depopGetAUserSProducts'][0])
     {
-        $request = $this->depopGetAUserSProductsRequest($username, $market, $per_page, $cursor, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
+        $request = $this->depopGetAUserSProductsRequest($username, $market, $per_page, $page, $cursor, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -966,8 +968,9 @@ class DepopApi
      *
      * @param  string $username (required)
      * @param  string $market Market code (optional, default to 'us')
-     * @param  int $per_page (optional, default to 24)
-     * @param  string $cursor Pagination cursor (optional)
+     * @param  int $per_page Results per page (at most 24) (optional, default to 24)
+     * @param  int $page Page number; or page with &#x60;cursor&#x60; (optional, default to 1)
+     * @param  string $cursor &#x60;meta.next_cursor&#x60; of the previous page, to get the next one (optional)
      * @param  string $prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)
      * @param  string $x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. (optional)
      * @param  string $idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;. (optional)
@@ -980,9 +983,9 @@ class DepopApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function depopGetAUserSProductsAsync($username, $market = 'us', $per_page = 24, $cursor = null, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['depopGetAUserSProducts'][0])
+    public function depopGetAUserSProductsAsync($username, $market = 'us', $per_page = 24, $page = 1, $cursor = null, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['depopGetAUserSProducts'][0])
     {
-        return $this->depopGetAUserSProductsAsyncWithHttpInfo($username, $market, $per_page, $cursor, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType)
+        return $this->depopGetAUserSProductsAsyncWithHttpInfo($username, $market, $per_page, $page, $cursor, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -997,8 +1000,9 @@ class DepopApi
      *
      * @param  string $username (required)
      * @param  string $market Market code (optional, default to 'us')
-     * @param  int $per_page (optional, default to 24)
-     * @param  string $cursor Pagination cursor (optional)
+     * @param  int $per_page Results per page (at most 24) (optional, default to 24)
+     * @param  int $page Page number; or page with &#x60;cursor&#x60; (optional, default to 1)
+     * @param  string $cursor &#x60;meta.next_cursor&#x60; of the previous page, to get the next one (optional)
      * @param  string $prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)
      * @param  string $x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. (optional)
      * @param  string $idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;. (optional)
@@ -1011,10 +1015,10 @@ class DepopApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function depopGetAUserSProductsAsyncWithHttpInfo($username, $market = 'us', $per_page = 24, $cursor = null, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['depopGetAUserSProducts'][0])
+    public function depopGetAUserSProductsAsyncWithHttpInfo($username, $market = 'us', $per_page = 24, $page = 1, $cursor = null, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['depopGetAUserSProducts'][0])
     {
         $returnType = 'mixed';
-        $request = $this->depopGetAUserSProductsRequest($username, $market, $per_page, $cursor, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
+        $request = $this->depopGetAUserSProductsRequest($username, $market, $per_page, $page, $cursor, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1057,8 +1061,9 @@ class DepopApi
      *
      * @param  string $username (required)
      * @param  string $market Market code (optional, default to 'us')
-     * @param  int $per_page (optional, default to 24)
-     * @param  string $cursor Pagination cursor (optional)
+     * @param  int $per_page Results per page (at most 24) (optional, default to 24)
+     * @param  int $page Page number; or page with &#x60;cursor&#x60; (optional, default to 1)
+     * @param  string $cursor &#x60;meta.next_cursor&#x60; of the previous page, to get the next one (optional)
      * @param  string $prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)
      * @param  string $x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. (optional)
      * @param  string $idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;. (optional)
@@ -1071,7 +1076,7 @@ class DepopApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function depopGetAUserSProductsRequest($username, $market = 'us', $per_page = 24, $cursor = null, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['depopGetAUserSProducts'][0])
+    public function depopGetAUserSProductsRequest($username, $market = 'us', $per_page = 24, $page = 1, $cursor = null, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['depopGetAUserSProducts'][0])
     {
 
         // verify the required parameter 'username' is set
@@ -1082,11 +1087,15 @@ class DepopApi
         }
 
 
-        if ($per_page !== null && $per_page > 100) {
-            throw new \InvalidArgumentException('invalid value for "$per_page" when calling DepopApi.depopGetAUserSProducts, must be smaller than or equal to 100.');
+        if ($per_page !== null && $per_page > 24) {
+            throw new \InvalidArgumentException('invalid value for "$per_page" when calling DepopApi.depopGetAUserSProducts, must be smaller than or equal to 24.');
         }
         if ($per_page !== null && $per_page < 1) {
             throw new \InvalidArgumentException('invalid value for "$per_page" when calling DepopApi.depopGetAUserSProducts, must be bigger than or equal to 1.');
+        }
+        
+        if ($page !== null && $page < 1) {
+            throw new \InvalidArgumentException('invalid value for "$page" when calling DepopApi.depopGetAUserSProducts, must be bigger than or equal to 1.');
         }
         
 
@@ -1133,6 +1142,15 @@ class DepopApi
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $per_page,
             'per_page', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $page,
+            'page', // param base name
             'integer', // openApiType
             'form', // style
             true, // explode
@@ -2711,12 +2729,13 @@ class DepopApi
      *
      * @param  string $query Search text, e.g. &#39;nike vintage&#39; (required)
      * @param  string $market Market code (us, gb, au, it, fr, ...) (optional, default to 'us')
-     * @param  int $per_page Results per page (optional, default to 24)
-     * @param  string $cursor Pagination cursor (from previous page) (optional)
+     * @param  int $per_page Results per page (at most 24) (optional, default to 24)
+     * @param  int $page Page number; or page with &#x60;cursor&#x60; (optional, default to 1)
+     * @param  string $cursor &#x60;meta.next_cursor&#x60; of the previous page, to get the next one (optional)
      * @param  float $price_min Minimum price (optional)
      * @param  float $price_max Maximum price (optional)
      * @param  string $brands Comma-separated brand IDs (optional)
-     * @param  string $categories Comma-separated category IDs (optional)
+     * @param  string $colours Comma-separated colour slugs, e.g. &#39;black,red&#39; (optional)
      * @param  string $sizes Comma-separated size IDs (optional)
      * @param  string $conditions Comma-separated condition slugs (brand_new, used_excellent, ...) (optional)
      * @param  string $gender male | female (optional)
@@ -2734,9 +2753,9 @@ class DepopApi
      * @throws \InvalidArgumentException
      * @return mixed|\ScrapeBadger\Model\HTTPValidationError|\ScrapeBadger\Model\AsyncAccepted
      */
-    public function depopSearchDepopProducts($query, $market = 'us', $per_page = 24, $cursor = null, $price_min = null, $price_max = null, $brands = null, $categories = null, $sizes = null, $conditions = null, $gender = null, $sort = null, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['depopSearchDepopProducts'][0])
+    public function depopSearchDepopProducts($query, $market = 'us', $per_page = 24, $page = 1, $cursor = null, $price_min = null, $price_max = null, $brands = null, $colours = null, $sizes = null, $conditions = null, $gender = null, $sort = null, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['depopSearchDepopProducts'][0])
     {
-        list($response) = $this->depopSearchDepopProductsWithHttpInfo($query, $market, $per_page, $cursor, $price_min, $price_max, $brands, $categories, $sizes, $conditions, $gender, $sort, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
+        list($response) = $this->depopSearchDepopProductsWithHttpInfo($query, $market, $per_page, $page, $cursor, $price_min, $price_max, $brands, $colours, $sizes, $conditions, $gender, $sort, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
         return $response;
     }
 
@@ -2747,12 +2766,13 @@ class DepopApi
      *
      * @param  string $query Search text, e.g. &#39;nike vintage&#39; (required)
      * @param  string $market Market code (us, gb, au, it, fr, ...) (optional, default to 'us')
-     * @param  int $per_page Results per page (optional, default to 24)
-     * @param  string $cursor Pagination cursor (from previous page) (optional)
+     * @param  int $per_page Results per page (at most 24) (optional, default to 24)
+     * @param  int $page Page number; or page with &#x60;cursor&#x60; (optional, default to 1)
+     * @param  string $cursor &#x60;meta.next_cursor&#x60; of the previous page, to get the next one (optional)
      * @param  float $price_min Minimum price (optional)
      * @param  float $price_max Maximum price (optional)
      * @param  string $brands Comma-separated brand IDs (optional)
-     * @param  string $categories Comma-separated category IDs (optional)
+     * @param  string $colours Comma-separated colour slugs, e.g. &#39;black,red&#39; (optional)
      * @param  string $sizes Comma-separated size IDs (optional)
      * @param  string $conditions Comma-separated condition slugs (brand_new, used_excellent, ...) (optional)
      * @param  string $gender male | female (optional)
@@ -2770,9 +2790,9 @@ class DepopApi
      * @throws \InvalidArgumentException
      * @return array of mixed|\ScrapeBadger\Model\HTTPValidationError|\ScrapeBadger\Model\AsyncAccepted, HTTP status code, HTTP response headers (array of strings)
      */
-    public function depopSearchDepopProductsWithHttpInfo($query, $market = 'us', $per_page = 24, $cursor = null, $price_min = null, $price_max = null, $brands = null, $categories = null, $sizes = null, $conditions = null, $gender = null, $sort = null, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['depopSearchDepopProducts'][0])
+    public function depopSearchDepopProductsWithHttpInfo($query, $market = 'us', $per_page = 24, $page = 1, $cursor = null, $price_min = null, $price_max = null, $brands = null, $colours = null, $sizes = null, $conditions = null, $gender = null, $sort = null, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['depopSearchDepopProducts'][0])
     {
-        $request = $this->depopSearchDepopProductsRequest($query, $market, $per_page, $cursor, $price_min, $price_max, $brands, $categories, $sizes, $conditions, $gender, $sort, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
+        $request = $this->depopSearchDepopProductsRequest($query, $market, $per_page, $page, $cursor, $price_min, $price_max, $brands, $colours, $sizes, $conditions, $gender, $sort, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2960,12 +2980,13 @@ class DepopApi
      *
      * @param  string $query Search text, e.g. &#39;nike vintage&#39; (required)
      * @param  string $market Market code (us, gb, au, it, fr, ...) (optional, default to 'us')
-     * @param  int $per_page Results per page (optional, default to 24)
-     * @param  string $cursor Pagination cursor (from previous page) (optional)
+     * @param  int $per_page Results per page (at most 24) (optional, default to 24)
+     * @param  int $page Page number; or page with &#x60;cursor&#x60; (optional, default to 1)
+     * @param  string $cursor &#x60;meta.next_cursor&#x60; of the previous page, to get the next one (optional)
      * @param  float $price_min Minimum price (optional)
      * @param  float $price_max Maximum price (optional)
      * @param  string $brands Comma-separated brand IDs (optional)
-     * @param  string $categories Comma-separated category IDs (optional)
+     * @param  string $colours Comma-separated colour slugs, e.g. &#39;black,red&#39; (optional)
      * @param  string $sizes Comma-separated size IDs (optional)
      * @param  string $conditions Comma-separated condition slugs (brand_new, used_excellent, ...) (optional)
      * @param  string $gender male | female (optional)
@@ -2982,9 +3003,9 @@ class DepopApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function depopSearchDepopProductsAsync($query, $market = 'us', $per_page = 24, $cursor = null, $price_min = null, $price_max = null, $brands = null, $categories = null, $sizes = null, $conditions = null, $gender = null, $sort = null, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['depopSearchDepopProducts'][0])
+    public function depopSearchDepopProductsAsync($query, $market = 'us', $per_page = 24, $page = 1, $cursor = null, $price_min = null, $price_max = null, $brands = null, $colours = null, $sizes = null, $conditions = null, $gender = null, $sort = null, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['depopSearchDepopProducts'][0])
     {
-        return $this->depopSearchDepopProductsAsyncWithHttpInfo($query, $market, $per_page, $cursor, $price_min, $price_max, $brands, $categories, $sizes, $conditions, $gender, $sort, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType)
+        return $this->depopSearchDepopProductsAsyncWithHttpInfo($query, $market, $per_page, $page, $cursor, $price_min, $price_max, $brands, $colours, $sizes, $conditions, $gender, $sort, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2999,12 +3020,13 @@ class DepopApi
      *
      * @param  string $query Search text, e.g. &#39;nike vintage&#39; (required)
      * @param  string $market Market code (us, gb, au, it, fr, ...) (optional, default to 'us')
-     * @param  int $per_page Results per page (optional, default to 24)
-     * @param  string $cursor Pagination cursor (from previous page) (optional)
+     * @param  int $per_page Results per page (at most 24) (optional, default to 24)
+     * @param  int $page Page number; or page with &#x60;cursor&#x60; (optional, default to 1)
+     * @param  string $cursor &#x60;meta.next_cursor&#x60; of the previous page, to get the next one (optional)
      * @param  float $price_min Minimum price (optional)
      * @param  float $price_max Maximum price (optional)
      * @param  string $brands Comma-separated brand IDs (optional)
-     * @param  string $categories Comma-separated category IDs (optional)
+     * @param  string $colours Comma-separated colour slugs, e.g. &#39;black,red&#39; (optional)
      * @param  string $sizes Comma-separated size IDs (optional)
      * @param  string $conditions Comma-separated condition slugs (brand_new, used_excellent, ...) (optional)
      * @param  string $gender male | female (optional)
@@ -3021,10 +3043,10 @@ class DepopApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function depopSearchDepopProductsAsyncWithHttpInfo($query, $market = 'us', $per_page = 24, $cursor = null, $price_min = null, $price_max = null, $brands = null, $categories = null, $sizes = null, $conditions = null, $gender = null, $sort = null, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['depopSearchDepopProducts'][0])
+    public function depopSearchDepopProductsAsyncWithHttpInfo($query, $market = 'us', $per_page = 24, $page = 1, $cursor = null, $price_min = null, $price_max = null, $brands = null, $colours = null, $sizes = null, $conditions = null, $gender = null, $sort = null, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['depopSearchDepopProducts'][0])
     {
         $returnType = 'mixed';
-        $request = $this->depopSearchDepopProductsRequest($query, $market, $per_page, $cursor, $price_min, $price_max, $brands, $categories, $sizes, $conditions, $gender, $sort, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
+        $request = $this->depopSearchDepopProductsRequest($query, $market, $per_page, $page, $cursor, $price_min, $price_max, $brands, $colours, $sizes, $conditions, $gender, $sort, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -3067,12 +3089,13 @@ class DepopApi
      *
      * @param  string $query Search text, e.g. &#39;nike vintage&#39; (required)
      * @param  string $market Market code (us, gb, au, it, fr, ...) (optional, default to 'us')
-     * @param  int $per_page Results per page (optional, default to 24)
-     * @param  string $cursor Pagination cursor (from previous page) (optional)
+     * @param  int $per_page Results per page (at most 24) (optional, default to 24)
+     * @param  int $page Page number; or page with &#x60;cursor&#x60; (optional, default to 1)
+     * @param  string $cursor &#x60;meta.next_cursor&#x60; of the previous page, to get the next one (optional)
      * @param  float $price_min Minimum price (optional)
      * @param  float $price_max Maximum price (optional)
      * @param  string $brands Comma-separated brand IDs (optional)
-     * @param  string $categories Comma-separated category IDs (optional)
+     * @param  string $colours Comma-separated colour slugs, e.g. &#39;black,red&#39; (optional)
      * @param  string $sizes Comma-separated size IDs (optional)
      * @param  string $conditions Comma-separated condition slugs (brand_new, used_excellent, ...) (optional)
      * @param  string $gender male | female (optional)
@@ -3089,7 +3112,7 @@ class DepopApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function depopSearchDepopProductsRequest($query, $market = 'us', $per_page = 24, $cursor = null, $price_min = null, $price_max = null, $brands = null, $categories = null, $sizes = null, $conditions = null, $gender = null, $sort = null, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['depopSearchDepopProducts'][0])
+    public function depopSearchDepopProductsRequest($query, $market = 'us', $per_page = 24, $page = 1, $cursor = null, $price_min = null, $price_max = null, $brands = null, $colours = null, $sizes = null, $conditions = null, $gender = null, $sort = null, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['depopSearchDepopProducts'][0])
     {
 
         // verify the required parameter 'query' is set
@@ -3100,11 +3123,15 @@ class DepopApi
         }
 
 
-        if ($per_page !== null && $per_page > 100) {
-            throw new \InvalidArgumentException('invalid value for "$per_page" when calling DepopApi.depopSearchDepopProducts, must be smaller than or equal to 100.');
+        if ($per_page !== null && $per_page > 24) {
+            throw new \InvalidArgumentException('invalid value for "$per_page" when calling DepopApi.depopSearchDepopProducts, must be smaller than or equal to 24.');
         }
         if ($per_page !== null && $per_page < 1) {
             throw new \InvalidArgumentException('invalid value for "$per_page" when calling DepopApi.depopSearchDepopProducts, must be bigger than or equal to 1.');
+        }
+        
+        if ($page !== null && $page < 1) {
+            throw new \InvalidArgumentException('invalid value for "$page" when calling DepopApi.depopSearchDepopProducts, must be bigger than or equal to 1.');
         }
         
 
@@ -3181,6 +3208,15 @@ class DepopApi
         ) ?? []);
         // query params
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $page,
+            'page', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $cursor,
             'cursor', // param base name
             'string', // openApiType
@@ -3217,8 +3253,8 @@ class DepopApi
         ) ?? []);
         // query params
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $categories,
-            'categories', // param base name
+            $colours,
+            'colours', // param base name
             'string', // openApiType
             'form', // style
             true, // explode

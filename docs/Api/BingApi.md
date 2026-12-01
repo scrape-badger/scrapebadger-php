@@ -536,7 +536,7 @@ bingWebSearch($query, $market, $count, $offset, $safe_search, $prefer, $x_callba
 
 Web search
 
-Bing web SERP — organic results, ads, related searches and total count.
+Bing web SERP — organic results, ads, related searches and total count.  Each ad carries its `block` on the page (top, middle, bottom or right). `total_results` is null when Bing shows no result count.
 
 ### Example
 

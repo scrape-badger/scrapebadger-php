@@ -187,7 +187,7 @@ instagramGetActiveStories($username, $prefer, $x_callback_url, $idempotency_key,
 
 Get active stories
 
-Active stories (account pool only).
+Active stories.
 
 ### Example
 
@@ -415,7 +415,7 @@ instagramGetFollowers($username, $amount, $cursor, $order, $prefer, $x_callback_
 
 Get followers
 
-Followers list, paginated (account pool).
+Followers list, paginated.
 
 ### Example
 
@@ -1373,6 +1373,8 @@ instagramRecentHashtagPosts($tag, $amount, $cursor, $prefer, $x_callback_url, $i
 
 Recent hashtag posts
 
+Recent posts for a hashtag. An unbilled 503 means they can't be read right now; retry later.
+
 ### Example
 
 ```php
@@ -1672,6 +1674,8 @@ instagramTopHashtagPosts($tag, $amount, $cursor, $prefer, $x_callback_url, $idem
 ```
 
 Top hashtag posts
+
+Top posts for a hashtag. An unbilled 503 means they can't be read right now; retry later.
 
 ### Example
 

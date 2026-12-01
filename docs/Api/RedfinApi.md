@@ -520,7 +520,7 @@ redfinSearchProperties($location, $page, $sort, $price_min, $price_max, $beds_mi
 
 Search properties
 
-Search Redfin for for-sale / for-rent / recently-sold properties.
+Search Redfin homes for sale: active and coming-soon listings.  There is no status filter: rentals and sold homes are not returned.
 
 ### Example
 

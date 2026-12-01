@@ -401,7 +401,7 @@ $baths_min = 56; // int
 $sqft_min = 56; // int | US only
 $sqft_max = 56; // int | US only
 $property_type = 'property_type_example'; // string | US only, CSV of property types
-$sort = 'relevant'; // string | relevant | newest | price_low | price_high | photo_count
+$sort = 'relevant'; // string | relevant | newest | price_low | price_high | photo_count | open_house. US sold searches default to (and `newest` means) most recently sold first.
 $page = 1; // int
 $limit = 56; // int
 $lat_min = 3.4; // float | CA bbox south
@@ -438,7 +438,7 @@ try {
 | **sqft_min** | **int**| US only | [optional] |
 | **sqft_max** | **int**| US only | [optional] |
 | **property_type** | **string**| US only, CSV of property types | [optional] |
-| **sort** | **string**| relevant | newest | price_low | price_high | photo_count | [optional] [default to &#39;relevant&#39;] |
+| **sort** | **string**| relevant | newest | price_low | price_high | photo_count | open_house. US sold searches default to (and &#x60;newest&#x60; means) most recently sold first. | [optional] [default to &#39;relevant&#39;] |
 | **page** | **int**|  | [optional] [default to 1] |
 | **limit** | **int**|  | [optional] |
 | **lat_min** | **float**| CA bbox south | [optional] |

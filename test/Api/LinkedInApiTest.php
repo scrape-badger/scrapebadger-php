@@ -134,7 +134,7 @@ class LinkedInApiTest extends TestCase
     /**
      * Test case for linkedinGetFullProfileThroughTheAuthenticatedProjection
      *
-     * Get full profile through the authenticated projection.
+     * Get full profile.
      *
      */
     public function testLinkedinGetFullProfileThroughTheAuthenticatedProjection()

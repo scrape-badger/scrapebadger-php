@@ -72,6 +72,354 @@ class NaverApiTest extends TestCase
     }
 
     /**
+     * Test case for naverCafeSearch
+     *
+     * Cafe search.
+     *
+     */
+    public function testNaverCafeSearch()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for naverClipSearch
+     *
+     * Clip search.
+     *
+     */
+    public function testNaverClipSearch()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for naverGetGroupReviewSummary
+     *
+     * Get group review summary.
+     *
+     */
+    public function testNaverGetGroupReviewSummary()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for naverGetLiveBroadcast
+     *
+     * Get live broadcast.
+     *
+     */
+    public function testNaverGetLiveBroadcast()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for naverGetLiveBroadcastCounts
+     *
+     * Get live broadcast counts.
+     *
+     */
+    public function testNaverGetLiveBroadcastCounts()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for naverGetLiveChannel
+     *
+     * Get live channel.
+     *
+     */
+    public function testNaverGetLiveChannel()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for naverGetLiveShortclip
+     *
+     * Get live shortclip.
+     *
+     */
+    public function testNaverGetLiveShortclip()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for naverGetPlacePhotos
+     *
+     * Get place photos.
+     *
+     */
+    public function testNaverGetPlacePhotos()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for naverGetProductDetail
+     *
+     * Get product detail.
+     *
+     */
+    public function testNaverGetProductDetail()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for naverGetProductGroup
+     *
+     * Get product group.
+     *
+     */
+    public function testNaverGetProductGroup()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for naverGetProductReviewSummary
+     *
+     * Get product review summary.
+     *
+     */
+    public function testNaverGetProductReviewSummary()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for naverGetReviewDetail
+     *
+     * Get review detail.
+     *
+     */
+    public function testNaverGetReviewDetail()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for naverGetReviewPageData
+     *
+     * Get review page data.
+     *
+     */
+    public function testNaverGetReviewPageData()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for naverGetReviewVideoKey
+     *
+     * Get review video key.
+     *
+     */
+    public function testNaverGetReviewVideoKey()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for naverGetStoreBestsellers
+     *
+     * Get store bestsellers.
+     *
+     */
+    public function testNaverGetStoreBestsellers()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for naverGetStoreCategories
+     *
+     * Get store categories.
+     *
+     */
+    public function testNaverGetStoreCategories()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for naverGetStoreProducts
+     *
+     * Get store products.
+     *
+     */
+    public function testNaverGetStoreProducts()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for naverGetStoreProfile
+     *
+     * Get store profile.
+     *
+     */
+    public function testNaverGetStoreProfile()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for naverImageSearch
+     *
+     * Image search.
+     *
+     */
+    public function testNaverImageSearch()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for naverKnowledgeInSearch
+     *
+     * Knowledge iN search.
+     *
+     */
+    public function testNaverKnowledgeInSearch()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for naverListLiveBroadcastProductCategories
+     *
+     * List live broadcast product categories.
+     *
+     */
+    public function testNaverListLiveBroadcastProductCategories()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for naverListLiveBroadcastProducts
+     *
+     * List live broadcast products.
+     *
+     */
+    public function testNaverListLiveBroadcastProducts()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for naverListLiveChannelBroadcasts
+     *
+     * List live channel broadcasts.
+     *
+     */
+    public function testNaverListLiveChannelBroadcasts()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for naverListLiveChannelProducts
+     *
+     * List live channel products.
+     *
+     */
+    public function testNaverListLiveChannelProducts()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for naverListLiveChannelShortclips
+     *
+     * List live channel shortclips.
+     *
+     */
+    public function testNaverListLiveChannelShortclips()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for naverListLiveReplayProducts
+     *
+     * List live replay products.
+     *
+     */
+    public function testNaverListLiveReplayProducts()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for naverListLiveShortclipProducts
+     *
+     * List live shortclip products.
+     *
+     */
+    public function testNaverListLiveShortclipProducts()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for naverListProductQA
+     *
+     * List product Q&A.
+     *
+     */
+    public function testNaverListProductQA()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for naverListProductReviews
+     *
+     * List product reviews.
+     *
+     */
+    public function testNaverListProductReviews()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for naverNaverBlogSearch
      *
      * Naver blog search.
@@ -222,6 +570,186 @@ class NaverApiTest extends TestCase
      *
      */
     public function testNaverSearchSuggestions()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for naverShoppingBrandCategories
+     *
+     * Shopping brand categories.
+     *
+     */
+    public function testNaverShoppingBrandCategories()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for naverShoppingBrandRankings
+     *
+     * Shopping brand rankings.
+     *
+     */
+    public function testNaverShoppingBrandRankings()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for naverShoppingCatalogSearch
+     *
+     * Shopping catalog search.
+     *
+     */
+    public function testNaverShoppingCatalogSearch()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for naverShoppingCategoryTree
+     *
+     * Shopping category tree.
+     *
+     */
+    public function testNaverShoppingCategoryTree()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for naverShoppingDeals
+     *
+     * Shopping deals.
+     *
+     */
+    public function testNaverShoppingDeals()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for naverShoppingFilteredSearch
+     *
+     * Shopping filtered search.
+     *
+     */
+    public function testNaverShoppingFilteredSearch()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for naverShoppingItItems
+     *
+     * Shopping IT items.
+     *
+     */
+    public function testNaverShoppingItItems()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for naverShoppingKeywordPeriods
+     *
+     * Shopping keyword periods.
+     *
+     */
+    public function testNaverShoppingKeywordPeriods()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for naverShoppingLiveKeywordRankings
+     *
+     * Shopping Live keyword rankings.
+     *
+     */
+    public function testNaverShoppingLiveKeywordRankings()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for naverShoppingPriceCompare
+     *
+     * Shopping price compare.
+     *
+     */
+    public function testNaverShoppingPriceCompare()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for naverShoppingProductSearch
+     *
+     * Shopping product search.
+     *
+     */
+    public function testNaverShoppingProductSearch()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for naverShoppingSearchFilters
+     *
+     * Shopping search filters.
+     *
+     */
+    public function testNaverShoppingSearchFilters()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for naverShoppingVertical
+     *
+     * Shopping vertical.
+     *
+     */
+    public function testNaverShoppingVertical()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for naverVideoSearch
+     *
+     * Video search.
+     *
+     */
+    public function testNaverVideoSearch()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for naverWebVerticalSearch
+     *
+     * Web vertical search.
+     *
+     */
+    public function testNaverWebVerticalSearch()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

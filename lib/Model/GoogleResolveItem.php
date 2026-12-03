@@ -314,7 +314,7 @@ class GoogleResolveItem implements ModelInterface, ArrayAccess, \JsonSerializabl
     /**
      * Sets link_token
      *
-     * @param string $link_token The `link_token` of an organic result, from a Google Search or Light Search response or from an earlier resolve response.
+     * @param string $link_token The `link_token` of an organic result, from a Google Search response or from an earlier resolve response.
      *
      * @return self
      */

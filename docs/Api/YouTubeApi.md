@@ -1953,7 +1953,7 @@ $apiInstance = new ScrapeBadger\Api\YouTubeApi(
 );
 $query = 'query_example'; // string | Search keywords
 $type = 'type_example'; // string | video|channel|playlist|movie|all
-$sort_by = 'sort_by_example'; // string | relevance|date|views|rating
+$sort_by = 'sort_by_example'; // string | relevance|views (YouTube's Popularity order). YouTube no longer sorts search by upload date or rating: date and rating return the relevance order; use upload_date for recent uploads
 $upload_date = 'upload_date_example'; // string | hour|today|week|month|year
 $duration = 'duration_example'; // string | short|medium|long
 $features = 'features_example'; // string | hd,4k,360,vr180,3d,hdr,cc,subtitles,live
@@ -1982,7 +1982,7 @@ try {
 | ------------- | ------------- | ------------- | ------------- |
 | **query** | **string**| Search keywords | |
 | **type** | **string**| video|channel|playlist|movie|all | [optional] |
-| **sort_by** | **string**| relevance|date|views|rating | [optional] |
+| **sort_by** | **string**| relevance|views (YouTube&#39;s Popularity order). YouTube no longer sorts search by upload date or rating: date and rating return the relevance order; use upload_date for recent uploads | [optional] |
 | **upload_date** | **string**| hour|today|week|month|year | [optional] |
 | **duration** | **string**| short|medium|long | [optional] |
 | **features** | **string**| hd,4k,360,vr180,3d,hdr,cc,subtitles,live | [optional] |

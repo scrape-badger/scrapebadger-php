@@ -12529,7 +12529,7 @@ class YouTubeApi
      *
      * @param  string $query Search keywords (required)
      * @param  string $type video|channel|playlist|movie|all (optional)
-     * @param  string $sort_by relevance|date|views|rating (optional)
+     * @param  string $sort_by relevance|views (YouTube&#39;s Popularity order). YouTube no longer sorts search by upload date or rating: date and rating return the relevance order; use upload_date for recent uploads (optional)
      * @param  string $upload_date hour|today|week|month|year (optional)
      * @param  string $duration short|medium|long (optional)
      * @param  string $features hd,4k,360,vr180,3d,hdr,cc,subtitles,live (optional)
@@ -12562,7 +12562,7 @@ class YouTubeApi
      *
      * @param  string $query Search keywords (required)
      * @param  string $type video|channel|playlist|movie|all (optional)
-     * @param  string $sort_by relevance|date|views|rating (optional)
+     * @param  string $sort_by relevance|views (YouTube&#39;s Popularity order). YouTube no longer sorts search by upload date or rating: date and rating return the relevance order; use upload_date for recent uploads (optional)
      * @param  string $upload_date hour|today|week|month|year (optional)
      * @param  string $duration short|medium|long (optional)
      * @param  string $features hd,4k,360,vr180,3d,hdr,cc,subtitles,live (optional)
@@ -12772,7 +12772,7 @@ class YouTubeApi
      *
      * @param  string $query Search keywords (required)
      * @param  string $type video|channel|playlist|movie|all (optional)
-     * @param  string $sort_by relevance|date|views|rating (optional)
+     * @param  string $sort_by relevance|views (YouTube&#39;s Popularity order). YouTube no longer sorts search by upload date or rating: date and rating return the relevance order; use upload_date for recent uploads (optional)
      * @param  string $upload_date hour|today|week|month|year (optional)
      * @param  string $duration short|medium|long (optional)
      * @param  string $features hd,4k,360,vr180,3d,hdr,cc,subtitles,live (optional)
@@ -12808,7 +12808,7 @@ class YouTubeApi
      *
      * @param  string $query Search keywords (required)
      * @param  string $type video|channel|playlist|movie|all (optional)
-     * @param  string $sort_by relevance|date|views|rating (optional)
+     * @param  string $sort_by relevance|views (YouTube&#39;s Popularity order). YouTube no longer sorts search by upload date or rating: date and rating return the relevance order; use upload_date for recent uploads (optional)
      * @param  string $upload_date hour|today|week|month|year (optional)
      * @param  string $duration short|medium|long (optional)
      * @param  string $features hd,4k,360,vr180,3d,hdr,cc,subtitles,live (optional)
@@ -12873,7 +12873,7 @@ class YouTubeApi
      *
      * @param  string $query Search keywords (required)
      * @param  string $type video|channel|playlist|movie|all (optional)
-     * @param  string $sort_by relevance|date|views|rating (optional)
+     * @param  string $sort_by relevance|views (YouTube&#39;s Popularity order). YouTube no longer sorts search by upload date or rating: date and rating return the relevance order; use upload_date for recent uploads (optional)
      * @param  string $upload_date hour|today|week|month|year (optional)
      * @param  string $duration short|medium|long (optional)
      * @param  string $features hd,4k,360,vr180,3d,hdr,cc,subtitles,live (optional)

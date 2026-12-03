@@ -7685,7 +7685,7 @@ class GoogleApi
      * @param  string $safe Safe search: off or active (optional, default to 'off')
      * @param  int $filter filter (optional)
      * @param  int $nfpr Disable auto-correction (optional, default to 0)
-     * @param  bool $require_resolved_links Require direct organic result URLs: Google redirect links are resolved before the response is sent. JSON only. Returns HTTP 503 (not billed) when the links cannot all be resolved in time; retry, or leave it off and resolve them later with &#x60;POST /v1/google/resolve&#x60;. (optional, default to false)
+     * @param  bool $require_resolved_links Accepted for compatibility with &#x60;GET /v1/google/search&#x60;. It changes nothing here: Light links are always the result&#39;s own URL. (optional, default to false)
      * @param  string $output output (optional, default to 'json')
      * @param  string $oq Original query sent to Google. Defaults to q; an empty string omits it. (optional)
      * @param  string $sourceid Google source identifier. Defaults to chrome; an empty string omits it. (optional)
@@ -7695,8 +7695,8 @@ class GoogleApi
      * @param  float $lon Longitude; supply together with lat. (optional)
      * @param  float $radius Location accuracy in meters; requires lat/lon or a named city with a known center. (optional)
      * @param  string $color_scheme Google color scheme. (optional)
-     * @param  string $tbm Google search type. Use output&#x3D;html for verticals; dedicated APIs provide parsed vertical results. (optional)
-     * @param  string $udm Google result filter: web or 14 for web, 18 for forums. Other verticals require output&#x3D;html. (optional)
+     * @param  string $tbm Not supported on Light: any value answers 422. Light returns web results only; use &#x60;GET /v1/google/search&#x60; or a dedicated API for other search types. (optional)
+     * @param  string $udm Only 14 or web (web results) is accepted; any other value answers 422. (optional)
      * @param  bool $no_cache Ignored: responses are never cached. (optional, default to false)
      * @param  string $as_dt Site restriction mode: i includes, e excludes as_sitesearch. (optional)
      * @param  string $as_epq Exact phrase. (optional)
@@ -7709,15 +7709,15 @@ class GoogleApi
      * @param  string $as_qdr Time range, such as d, w, m or y1. (optional)
      * @param  string $as_rq Related URL; availability depends on Google. (optional)
      * @param  string $as_sitesearch Restrict results to a site. (optional)
-     * @param  string $device Device target. (optional)
-     * @param  string $user_agent Custom User-Agent. (optional)
+     * @param  string $device Accepted and echoed in &#x60;search_metadata.requested_device&#x60;. Does not change Light results. (optional)
+     * @param  string $user_agent Accepted; &#x60;search_metadata.custom_user_agent&#x60; says whether it was sent. Does not change Light results. (optional)
      * @param  string $cr Country restrict. (optional)
-     * @param  string $ludocid Place CID. (optional)
-     * @param  string $lsig Map view ID. (optional)
-     * @param  string $kgmid Knowledge Graph entity ID. (optional)
+     * @param  string $ludocid Place CID. Not supported on Light: answers 422. (optional)
+     * @param  string $lsig Map view ID. Not supported on Light: answers 422. (optional)
+     * @param  string $kgmid Knowledge Graph entity ID. Not supported on Light: answers 422. (optional)
      * @param  string $si Cached Google parameters. (optional)
-     * @param  string $ibp Layout control. (optional)
-     * @param  string $uds Google filter string. (optional)
+     * @param  string $ibp Layout control. Not supported on Light: answers 422. (optional)
+     * @param  string $uds Google filter string. Not supported on Light: answers 422. (optional)
      * @param  string $prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)
      * @param  string $x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. (optional)
      * @param  string $idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;. (optional)
@@ -7755,7 +7755,7 @@ class GoogleApi
      * @param  string $safe Safe search: off or active (optional, default to 'off')
      * @param  int $filter (optional)
      * @param  int $nfpr Disable auto-correction (optional, default to 0)
-     * @param  bool $require_resolved_links Require direct organic result URLs: Google redirect links are resolved before the response is sent. JSON only. Returns HTTP 503 (not billed) when the links cannot all be resolved in time; retry, or leave it off and resolve them later with &#x60;POST /v1/google/resolve&#x60;. (optional, default to false)
+     * @param  bool $require_resolved_links Accepted for compatibility with &#x60;GET /v1/google/search&#x60;. It changes nothing here: Light links are always the result&#39;s own URL. (optional, default to false)
      * @param  string $output (optional, default to 'json')
      * @param  string $oq Original query sent to Google. Defaults to q; an empty string omits it. (optional)
      * @param  string $sourceid Google source identifier. Defaults to chrome; an empty string omits it. (optional)
@@ -7765,8 +7765,8 @@ class GoogleApi
      * @param  float $lon Longitude; supply together with lat. (optional)
      * @param  float $radius Location accuracy in meters; requires lat/lon or a named city with a known center. (optional)
      * @param  string $color_scheme Google color scheme. (optional)
-     * @param  string $tbm Google search type. Use output&#x3D;html for verticals; dedicated APIs provide parsed vertical results. (optional)
-     * @param  string $udm Google result filter: web or 14 for web, 18 for forums. Other verticals require output&#x3D;html. (optional)
+     * @param  string $tbm Not supported on Light: any value answers 422. Light returns web results only; use &#x60;GET /v1/google/search&#x60; or a dedicated API for other search types. (optional)
+     * @param  string $udm Only 14 or web (web results) is accepted; any other value answers 422. (optional)
      * @param  bool $no_cache Ignored: responses are never cached. (optional, default to false)
      * @param  string $as_dt Site restriction mode: i includes, e excludes as_sitesearch. (optional)
      * @param  string $as_epq Exact phrase. (optional)
@@ -7779,15 +7779,15 @@ class GoogleApi
      * @param  string $as_qdr Time range, such as d, w, m or y1. (optional)
      * @param  string $as_rq Related URL; availability depends on Google. (optional)
      * @param  string $as_sitesearch Restrict results to a site. (optional)
-     * @param  string $device Device target. (optional)
-     * @param  string $user_agent Custom User-Agent. (optional)
+     * @param  string $device Accepted and echoed in &#x60;search_metadata.requested_device&#x60;. Does not change Light results. (optional)
+     * @param  string $user_agent Accepted; &#x60;search_metadata.custom_user_agent&#x60; says whether it was sent. Does not change Light results. (optional)
      * @param  string $cr Country restrict. (optional)
-     * @param  string $ludocid Place CID. (optional)
-     * @param  string $lsig Map view ID. (optional)
-     * @param  string $kgmid Knowledge Graph entity ID. (optional)
+     * @param  string $ludocid Place CID. Not supported on Light: answers 422. (optional)
+     * @param  string $lsig Map view ID. Not supported on Light: answers 422. (optional)
+     * @param  string $kgmid Knowledge Graph entity ID. Not supported on Light: answers 422. (optional)
      * @param  string $si Cached Google parameters. (optional)
-     * @param  string $ibp Layout control. (optional)
-     * @param  string $uds Google filter string. (optional)
+     * @param  string $ibp Layout control. Not supported on Light: answers 422. (optional)
+     * @param  string $uds Google filter string. Not supported on Light: answers 422. (optional)
      * @param  string $prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)
      * @param  string $x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. (optional)
      * @param  string $idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;. (optional)
@@ -8002,7 +8002,7 @@ class GoogleApi
      * @param  string $safe Safe search: off or active (optional, default to 'off')
      * @param  int $filter (optional)
      * @param  int $nfpr Disable auto-correction (optional, default to 0)
-     * @param  bool $require_resolved_links Require direct organic result URLs: Google redirect links are resolved before the response is sent. JSON only. Returns HTTP 503 (not billed) when the links cannot all be resolved in time; retry, or leave it off and resolve them later with &#x60;POST /v1/google/resolve&#x60;. (optional, default to false)
+     * @param  bool $require_resolved_links Accepted for compatibility with &#x60;GET /v1/google/search&#x60;. It changes nothing here: Light links are always the result&#39;s own URL. (optional, default to false)
      * @param  string $output (optional, default to 'json')
      * @param  string $oq Original query sent to Google. Defaults to q; an empty string omits it. (optional)
      * @param  string $sourceid Google source identifier. Defaults to chrome; an empty string omits it. (optional)
@@ -8012,8 +8012,8 @@ class GoogleApi
      * @param  float $lon Longitude; supply together with lat. (optional)
      * @param  float $radius Location accuracy in meters; requires lat/lon or a named city with a known center. (optional)
      * @param  string $color_scheme Google color scheme. (optional)
-     * @param  string $tbm Google search type. Use output&#x3D;html for verticals; dedicated APIs provide parsed vertical results. (optional)
-     * @param  string $udm Google result filter: web or 14 for web, 18 for forums. Other verticals require output&#x3D;html. (optional)
+     * @param  string $tbm Not supported on Light: any value answers 422. Light returns web results only; use &#x60;GET /v1/google/search&#x60; or a dedicated API for other search types. (optional)
+     * @param  string $udm Only 14 or web (web results) is accepted; any other value answers 422. (optional)
      * @param  bool $no_cache Ignored: responses are never cached. (optional, default to false)
      * @param  string $as_dt Site restriction mode: i includes, e excludes as_sitesearch. (optional)
      * @param  string $as_epq Exact phrase. (optional)
@@ -8026,15 +8026,15 @@ class GoogleApi
      * @param  string $as_qdr Time range, such as d, w, m or y1. (optional)
      * @param  string $as_rq Related URL; availability depends on Google. (optional)
      * @param  string $as_sitesearch Restrict results to a site. (optional)
-     * @param  string $device Device target. (optional)
-     * @param  string $user_agent Custom User-Agent. (optional)
+     * @param  string $device Accepted and echoed in &#x60;search_metadata.requested_device&#x60;. Does not change Light results. (optional)
+     * @param  string $user_agent Accepted; &#x60;search_metadata.custom_user_agent&#x60; says whether it was sent. Does not change Light results. (optional)
      * @param  string $cr Country restrict. (optional)
-     * @param  string $ludocid Place CID. (optional)
-     * @param  string $lsig Map view ID. (optional)
-     * @param  string $kgmid Knowledge Graph entity ID. (optional)
+     * @param  string $ludocid Place CID. Not supported on Light: answers 422. (optional)
+     * @param  string $lsig Map view ID. Not supported on Light: answers 422. (optional)
+     * @param  string $kgmid Knowledge Graph entity ID. Not supported on Light: answers 422. (optional)
      * @param  string $si Cached Google parameters. (optional)
-     * @param  string $ibp Layout control. (optional)
-     * @param  string $uds Google filter string. (optional)
+     * @param  string $ibp Layout control. Not supported on Light: answers 422. (optional)
+     * @param  string $uds Google filter string. Not supported on Light: answers 422. (optional)
      * @param  string $prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)
      * @param  string $x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. (optional)
      * @param  string $idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;. (optional)
@@ -8075,7 +8075,7 @@ class GoogleApi
      * @param  string $safe Safe search: off or active (optional, default to 'off')
      * @param  int $filter (optional)
      * @param  int $nfpr Disable auto-correction (optional, default to 0)
-     * @param  bool $require_resolved_links Require direct organic result URLs: Google redirect links are resolved before the response is sent. JSON only. Returns HTTP 503 (not billed) when the links cannot all be resolved in time; retry, or leave it off and resolve them later with &#x60;POST /v1/google/resolve&#x60;. (optional, default to false)
+     * @param  bool $require_resolved_links Accepted for compatibility with &#x60;GET /v1/google/search&#x60;. It changes nothing here: Light links are always the result&#39;s own URL. (optional, default to false)
      * @param  string $output (optional, default to 'json')
      * @param  string $oq Original query sent to Google. Defaults to q; an empty string omits it. (optional)
      * @param  string $sourceid Google source identifier. Defaults to chrome; an empty string omits it. (optional)
@@ -8085,8 +8085,8 @@ class GoogleApi
      * @param  float $lon Longitude; supply together with lat. (optional)
      * @param  float $radius Location accuracy in meters; requires lat/lon or a named city with a known center. (optional)
      * @param  string $color_scheme Google color scheme. (optional)
-     * @param  string $tbm Google search type. Use output&#x3D;html for verticals; dedicated APIs provide parsed vertical results. (optional)
-     * @param  string $udm Google result filter: web or 14 for web, 18 for forums. Other verticals require output&#x3D;html. (optional)
+     * @param  string $tbm Not supported on Light: any value answers 422. Light returns web results only; use &#x60;GET /v1/google/search&#x60; or a dedicated API for other search types. (optional)
+     * @param  string $udm Only 14 or web (web results) is accepted; any other value answers 422. (optional)
      * @param  bool $no_cache Ignored: responses are never cached. (optional, default to false)
      * @param  string $as_dt Site restriction mode: i includes, e excludes as_sitesearch. (optional)
      * @param  string $as_epq Exact phrase. (optional)
@@ -8099,15 +8099,15 @@ class GoogleApi
      * @param  string $as_qdr Time range, such as d, w, m or y1. (optional)
      * @param  string $as_rq Related URL; availability depends on Google. (optional)
      * @param  string $as_sitesearch Restrict results to a site. (optional)
-     * @param  string $device Device target. (optional)
-     * @param  string $user_agent Custom User-Agent. (optional)
+     * @param  string $device Accepted and echoed in &#x60;search_metadata.requested_device&#x60;. Does not change Light results. (optional)
+     * @param  string $user_agent Accepted; &#x60;search_metadata.custom_user_agent&#x60; says whether it was sent. Does not change Light results. (optional)
      * @param  string $cr Country restrict. (optional)
-     * @param  string $ludocid Place CID. (optional)
-     * @param  string $lsig Map view ID. (optional)
-     * @param  string $kgmid Knowledge Graph entity ID. (optional)
+     * @param  string $ludocid Place CID. Not supported on Light: answers 422. (optional)
+     * @param  string $lsig Map view ID. Not supported on Light: answers 422. (optional)
+     * @param  string $kgmid Knowledge Graph entity ID. Not supported on Light: answers 422. (optional)
      * @param  string $si Cached Google parameters. (optional)
-     * @param  string $ibp Layout control. (optional)
-     * @param  string $uds Google filter string. (optional)
+     * @param  string $ibp Layout control. Not supported on Light: answers 422. (optional)
+     * @param  string $uds Google filter string. Not supported on Light: answers 422. (optional)
      * @param  string $prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)
      * @param  string $x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. (optional)
      * @param  string $idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;. (optional)
@@ -8177,7 +8177,7 @@ class GoogleApi
      * @param  string $safe Safe search: off or active (optional, default to 'off')
      * @param  int $filter (optional)
      * @param  int $nfpr Disable auto-correction (optional, default to 0)
-     * @param  bool $require_resolved_links Require direct organic result URLs: Google redirect links are resolved before the response is sent. JSON only. Returns HTTP 503 (not billed) when the links cannot all be resolved in time; retry, or leave it off and resolve them later with &#x60;POST /v1/google/resolve&#x60;. (optional, default to false)
+     * @param  bool $require_resolved_links Accepted for compatibility with &#x60;GET /v1/google/search&#x60;. It changes nothing here: Light links are always the result&#39;s own URL. (optional, default to false)
      * @param  string $output (optional, default to 'json')
      * @param  string $oq Original query sent to Google. Defaults to q; an empty string omits it. (optional)
      * @param  string $sourceid Google source identifier. Defaults to chrome; an empty string omits it. (optional)
@@ -8187,8 +8187,8 @@ class GoogleApi
      * @param  float $lon Longitude; supply together with lat. (optional)
      * @param  float $radius Location accuracy in meters; requires lat/lon or a named city with a known center. (optional)
      * @param  string $color_scheme Google color scheme. (optional)
-     * @param  string $tbm Google search type. Use output&#x3D;html for verticals; dedicated APIs provide parsed vertical results. (optional)
-     * @param  string $udm Google result filter: web or 14 for web, 18 for forums. Other verticals require output&#x3D;html. (optional)
+     * @param  string $tbm Not supported on Light: any value answers 422. Light returns web results only; use &#x60;GET /v1/google/search&#x60; or a dedicated API for other search types. (optional)
+     * @param  string $udm Only 14 or web (web results) is accepted; any other value answers 422. (optional)
      * @param  bool $no_cache Ignored: responses are never cached. (optional, default to false)
      * @param  string $as_dt Site restriction mode: i includes, e excludes as_sitesearch. (optional)
      * @param  string $as_epq Exact phrase. (optional)
@@ -8201,15 +8201,15 @@ class GoogleApi
      * @param  string $as_qdr Time range, such as d, w, m or y1. (optional)
      * @param  string $as_rq Related URL; availability depends on Google. (optional)
      * @param  string $as_sitesearch Restrict results to a site. (optional)
-     * @param  string $device Device target. (optional)
-     * @param  string $user_agent Custom User-Agent. (optional)
+     * @param  string $device Accepted and echoed in &#x60;search_metadata.requested_device&#x60;. Does not change Light results. (optional)
+     * @param  string $user_agent Accepted; &#x60;search_metadata.custom_user_agent&#x60; says whether it was sent. Does not change Light results. (optional)
      * @param  string $cr Country restrict. (optional)
-     * @param  string $ludocid Place CID. (optional)
-     * @param  string $lsig Map view ID. (optional)
-     * @param  string $kgmid Knowledge Graph entity ID. (optional)
+     * @param  string $ludocid Place CID. Not supported on Light: answers 422. (optional)
+     * @param  string $lsig Map view ID. Not supported on Light: answers 422. (optional)
+     * @param  string $kgmid Knowledge Graph entity ID. Not supported on Light: answers 422. (optional)
      * @param  string $si Cached Google parameters. (optional)
-     * @param  string $ibp Layout control. (optional)
-     * @param  string $uds Google filter string. (optional)
+     * @param  string $ibp Layout control. Not supported on Light: answers 422. (optional)
+     * @param  string $uds Google filter string. Not supported on Light: answers 422. (optional)
      * @param  string $prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)
      * @param  string $x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. (optional)
      * @param  string $idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;. (optional)
@@ -11808,7 +11808,7 @@ class GoogleApi
      * @param  string $check_in YYYY-MM-DD (required)
      * @param  string $check_out YYYY-MM-DD (required)
      * @param  int $adults adults (optional, default to 2)
-     * @param  string $currency Accepted; rates are returned as Google shows them (no conversion) (optional, default to 'USD')
+     * @param  string $currency ISO 4217 code the rates are given in, any currency Google Hotels offers (USD, EUR, GBP, JPY, ...); another code is a 422 (optional, default to 'USD')
      * @param  string $gl gl (optional, default to 'us')
      * @param  string $hl Language code (optional, default to 'en')
      * @param  string $prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)
@@ -11839,7 +11839,7 @@ class GoogleApi
      * @param  string $check_in YYYY-MM-DD (required)
      * @param  string $check_out YYYY-MM-DD (required)
      * @param  int $adults (optional, default to 2)
-     * @param  string $currency Accepted; rates are returned as Google shows them (no conversion) (optional, default to 'USD')
+     * @param  string $currency ISO 4217 code the rates are given in, any currency Google Hotels offers (USD, EUR, GBP, JPY, ...); another code is a 422 (optional, default to 'USD')
      * @param  string $gl (optional, default to 'us')
      * @param  string $hl Language code (optional, default to 'en')
      * @param  string $prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)
@@ -12047,7 +12047,7 @@ class GoogleApi
      * @param  string $check_in YYYY-MM-DD (required)
      * @param  string $check_out YYYY-MM-DD (required)
      * @param  int $adults (optional, default to 2)
-     * @param  string $currency Accepted; rates are returned as Google shows them (no conversion) (optional, default to 'USD')
+     * @param  string $currency ISO 4217 code the rates are given in, any currency Google Hotels offers (USD, EUR, GBP, JPY, ...); another code is a 422 (optional, default to 'USD')
      * @param  string $gl (optional, default to 'us')
      * @param  string $hl Language code (optional, default to 'en')
      * @param  string $prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)
@@ -12081,7 +12081,7 @@ class GoogleApi
      * @param  string $check_in YYYY-MM-DD (required)
      * @param  string $check_out YYYY-MM-DD (required)
      * @param  int $adults (optional, default to 2)
-     * @param  string $currency Accepted; rates are returned as Google shows them (no conversion) (optional, default to 'USD')
+     * @param  string $currency ISO 4217 code the rates are given in, any currency Google Hotels offers (USD, EUR, GBP, JPY, ...); another code is a 422 (optional, default to 'USD')
      * @param  string $gl (optional, default to 'us')
      * @param  string $hl Language code (optional, default to 'en')
      * @param  string $prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)
@@ -12144,7 +12144,7 @@ class GoogleApi
      * @param  string $check_in YYYY-MM-DD (required)
      * @param  string $check_out YYYY-MM-DD (required)
      * @param  int $adults (optional, default to 2)
-     * @param  string $currency Accepted; rates are returned as Google shows them (no conversion) (optional, default to 'USD')
+     * @param  string $currency ISO 4217 code the rates are given in, any currency Google Hotels offers (USD, EUR, GBP, JPY, ...); another code is a 422 (optional, default to 'USD')
      * @param  string $gl (optional, default to 'us')
      * @param  string $hl Language code (optional, default to 'en')
      * @param  string $prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)
@@ -17811,6 +17811,7 @@ class GoogleApi
      * @param  string $gl gl (optional, default to 'us')
      * @param  string $hl hl (optional, default to 'en')
      * @param  int $start start (optional, default to 0)
+     * @param  int $page 1-based page of 20 places (page 2 is start&#x3D;20); wins over start. pagination.next is the next page&#39;s number, null on the last page. (optional)
      * @param  string $prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)
      * @param  string $x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. (optional)
      * @param  string $idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;. (optional)
@@ -17824,9 +17825,9 @@ class GoogleApi
      * @throws \InvalidArgumentException
      * @return mixed|\ScrapeBadger\Model\HTTPValidationError|\ScrapeBadger\Model\AsyncAccepted
      */
-    public function googleSearchGoogleMapsPlaces($q, $ll = null, $gl = 'us', $hl = 'en', $start = 0, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['googleSearchGoogleMapsPlaces'][0])
+    public function googleSearchGoogleMapsPlaces($q, $ll = null, $gl = 'us', $hl = 'en', $start = 0, $page = null, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['googleSearchGoogleMapsPlaces'][0])
     {
-        list($response) = $this->googleSearchGoogleMapsPlacesWithHttpInfo($q, $ll, $gl, $hl, $start, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
+        list($response) = $this->googleSearchGoogleMapsPlacesWithHttpInfo($q, $ll, $gl, $hl, $start, $page, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
         return $response;
     }
 
@@ -17840,6 +17841,7 @@ class GoogleApi
      * @param  string $gl (optional, default to 'us')
      * @param  string $hl (optional, default to 'en')
      * @param  int $start (optional, default to 0)
+     * @param  int $page 1-based page of 20 places (page 2 is start&#x3D;20); wins over start. pagination.next is the next page&#39;s number, null on the last page. (optional)
      * @param  string $prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)
      * @param  string $x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. (optional)
      * @param  string $idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;. (optional)
@@ -17853,9 +17855,9 @@ class GoogleApi
      * @throws \InvalidArgumentException
      * @return array of mixed|\ScrapeBadger\Model\HTTPValidationError|\ScrapeBadger\Model\AsyncAccepted, HTTP status code, HTTP response headers (array of strings)
      */
-    public function googleSearchGoogleMapsPlacesWithHttpInfo($q, $ll = null, $gl = 'us', $hl = 'en', $start = 0, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['googleSearchGoogleMapsPlaces'][0])
+    public function googleSearchGoogleMapsPlacesWithHttpInfo($q, $ll = null, $gl = 'us', $hl = 'en', $start = 0, $page = null, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['googleSearchGoogleMapsPlaces'][0])
     {
-        $request = $this->googleSearchGoogleMapsPlacesRequest($q, $ll, $gl, $hl, $start, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
+        $request = $this->googleSearchGoogleMapsPlacesRequest($q, $ll, $gl, $hl, $start, $page, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -18046,6 +18048,7 @@ class GoogleApi
      * @param  string $gl (optional, default to 'us')
      * @param  string $hl (optional, default to 'en')
      * @param  int $start (optional, default to 0)
+     * @param  int $page 1-based page of 20 places (page 2 is start&#x3D;20); wins over start. pagination.next is the next page&#39;s number, null on the last page. (optional)
      * @param  string $prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)
      * @param  string $x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. (optional)
      * @param  string $idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;. (optional)
@@ -18058,9 +18061,9 @@ class GoogleApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function googleSearchGoogleMapsPlacesAsync($q, $ll = null, $gl = 'us', $hl = 'en', $start = 0, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['googleSearchGoogleMapsPlaces'][0])
+    public function googleSearchGoogleMapsPlacesAsync($q, $ll = null, $gl = 'us', $hl = 'en', $start = 0, $page = null, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['googleSearchGoogleMapsPlaces'][0])
     {
-        return $this->googleSearchGoogleMapsPlacesAsyncWithHttpInfo($q, $ll, $gl, $hl, $start, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType)
+        return $this->googleSearchGoogleMapsPlacesAsyncWithHttpInfo($q, $ll, $gl, $hl, $start, $page, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -18078,6 +18081,7 @@ class GoogleApi
      * @param  string $gl (optional, default to 'us')
      * @param  string $hl (optional, default to 'en')
      * @param  int $start (optional, default to 0)
+     * @param  int $page 1-based page of 20 places (page 2 is start&#x3D;20); wins over start. pagination.next is the next page&#39;s number, null on the last page. (optional)
      * @param  string $prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)
      * @param  string $x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. (optional)
      * @param  string $idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;. (optional)
@@ -18090,10 +18094,10 @@ class GoogleApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function googleSearchGoogleMapsPlacesAsyncWithHttpInfo($q, $ll = null, $gl = 'us', $hl = 'en', $start = 0, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['googleSearchGoogleMapsPlaces'][0])
+    public function googleSearchGoogleMapsPlacesAsyncWithHttpInfo($q, $ll = null, $gl = 'us', $hl = 'en', $start = 0, $page = null, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['googleSearchGoogleMapsPlaces'][0])
     {
         $returnType = 'mixed';
-        $request = $this->googleSearchGoogleMapsPlacesRequest($q, $ll, $gl, $hl, $start, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
+        $request = $this->googleSearchGoogleMapsPlacesRequest($q, $ll, $gl, $hl, $start, $page, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -18139,6 +18143,7 @@ class GoogleApi
      * @param  string $gl (optional, default to 'us')
      * @param  string $hl (optional, default to 'en')
      * @param  int $start (optional, default to 0)
+     * @param  int $page 1-based page of 20 places (page 2 is start&#x3D;20); wins over start. pagination.next is the next page&#39;s number, null on the last page. (optional)
      * @param  string $prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)
      * @param  string $x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. (optional)
      * @param  string $idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;. (optional)
@@ -18151,7 +18156,7 @@ class GoogleApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function googleSearchGoogleMapsPlacesRequest($q, $ll = null, $gl = 'us', $hl = 'en', $start = 0, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['googleSearchGoogleMapsPlaces'][0])
+    public function googleSearchGoogleMapsPlacesRequest($q, $ll = null, $gl = 'us', $hl = 'en', $start = 0, $page = null, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['googleSearchGoogleMapsPlaces'][0])
     {
 
         // verify the required parameter 'q' is set
@@ -18166,6 +18171,10 @@ class GoogleApi
 
         if ($start !== null && $start < 0) {
             throw new \InvalidArgumentException('invalid value for "$start" when calling GoogleApi.googleSearchGoogleMapsPlaces, must be bigger than or equal to 0.');
+        }
+        
+        if ($page !== null && $page < 1) {
+            throw new \InvalidArgumentException('invalid value for "$page" when calling GoogleApi.googleSearchGoogleMapsPlaces, must be bigger than or equal to 1.');
         }
         
 
@@ -18238,6 +18247,15 @@ class GoogleApi
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $start,
             'start', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $page,
+            'page', // param base name
             'integer', // openApiType
             'form', // style
             true, // explode
@@ -20058,9 +20076,13 @@ class GoogleApi
      * @param  string $check_out YYYY-MM-DD (required)
      * @param  int $adults adults (optional, default to 2)
      * @param  int $children children (optional, default to 0)
-     * @param  string $currency currency (optional, default to 'USD')
+     * @param  string $currency ISO 4217 code the rates are given in, any currency Google Hotels offers (USD, EUR, GBP, JPY, ...); another code is a 422 (optional, default to 'USD')
      * @param  string $gl gl (optional, default to 'us')
      * @param  string $hl Language code (optional, default to 'en')
+     * @param  string $sort_by Order of the results, as Google Hotels&#39; Sort by menu: relevance (default), lowest price, highest rating, most reviewed (optional)
+     * @param  int $min_price Lowest nightly rate to keep, in whole units of &#x60;currency&#x60; (optional)
+     * @param  int $max_price Highest nightly rate to keep, in whole units of &#x60;currency&#x60;; not below min_price (optional)
+     * @param  string $hotel_class Star classes to keep, 2 to 5: one (&#x60;4&#x60;) or a comma-separated list (&#x60;4,5&#x60;) (optional)
      * @param  string $prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)
      * @param  string $x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. (optional)
      * @param  string $idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;. (optional)
@@ -20074,9 +20096,9 @@ class GoogleApi
      * @throws \InvalidArgumentException
      * @return mixed|\ScrapeBadger\Model\HTTPValidationError|\ScrapeBadger\Model\AsyncAccepted
      */
-    public function googleSearchHotels($q, $check_in, $check_out, $adults = 2, $children = 0, $currency = 'USD', $gl = 'us', $hl = 'en', $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['googleSearchHotels'][0])
+    public function googleSearchHotels($q, $check_in, $check_out, $adults = 2, $children = 0, $currency = 'USD', $gl = 'us', $hl = 'en', $sort_by = null, $min_price = null, $max_price = null, $hotel_class = null, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['googleSearchHotels'][0])
     {
-        list($response) = $this->googleSearchHotelsWithHttpInfo($q, $check_in, $check_out, $adults, $children, $currency, $gl, $hl, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
+        list($response) = $this->googleSearchHotelsWithHttpInfo($q, $check_in, $check_out, $adults, $children, $currency, $gl, $hl, $sort_by, $min_price, $max_price, $hotel_class, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
         return $response;
     }
 
@@ -20090,9 +20112,13 @@ class GoogleApi
      * @param  string $check_out YYYY-MM-DD (required)
      * @param  int $adults (optional, default to 2)
      * @param  int $children (optional, default to 0)
-     * @param  string $currency (optional, default to 'USD')
+     * @param  string $currency ISO 4217 code the rates are given in, any currency Google Hotels offers (USD, EUR, GBP, JPY, ...); another code is a 422 (optional, default to 'USD')
      * @param  string $gl (optional, default to 'us')
      * @param  string $hl Language code (optional, default to 'en')
+     * @param  string $sort_by Order of the results, as Google Hotels&#39; Sort by menu: relevance (default), lowest price, highest rating, most reviewed (optional)
+     * @param  int $min_price Lowest nightly rate to keep, in whole units of &#x60;currency&#x60; (optional)
+     * @param  int $max_price Highest nightly rate to keep, in whole units of &#x60;currency&#x60;; not below min_price (optional)
+     * @param  string $hotel_class Star classes to keep, 2 to 5: one (&#x60;4&#x60;) or a comma-separated list (&#x60;4,5&#x60;) (optional)
      * @param  string $prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)
      * @param  string $x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. (optional)
      * @param  string $idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;. (optional)
@@ -20106,9 +20132,9 @@ class GoogleApi
      * @throws \InvalidArgumentException
      * @return array of mixed|\ScrapeBadger\Model\HTTPValidationError|\ScrapeBadger\Model\AsyncAccepted, HTTP status code, HTTP response headers (array of strings)
      */
-    public function googleSearchHotelsWithHttpInfo($q, $check_in, $check_out, $adults = 2, $children = 0, $currency = 'USD', $gl = 'us', $hl = 'en', $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['googleSearchHotels'][0])
+    public function googleSearchHotelsWithHttpInfo($q, $check_in, $check_out, $adults = 2, $children = 0, $currency = 'USD', $gl = 'us', $hl = 'en', $sort_by = null, $min_price = null, $max_price = null, $hotel_class = null, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['googleSearchHotels'][0])
     {
-        $request = $this->googleSearchHotelsRequest($q, $check_in, $check_out, $adults, $children, $currency, $gl, $hl, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
+        $request = $this->googleSearchHotelsRequest($q, $check_in, $check_out, $adults, $children, $currency, $gl, $hl, $sort_by, $min_price, $max_price, $hotel_class, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -20299,9 +20325,13 @@ class GoogleApi
      * @param  string $check_out YYYY-MM-DD (required)
      * @param  int $adults (optional, default to 2)
      * @param  int $children (optional, default to 0)
-     * @param  string $currency (optional, default to 'USD')
+     * @param  string $currency ISO 4217 code the rates are given in, any currency Google Hotels offers (USD, EUR, GBP, JPY, ...); another code is a 422 (optional, default to 'USD')
      * @param  string $gl (optional, default to 'us')
      * @param  string $hl Language code (optional, default to 'en')
+     * @param  string $sort_by Order of the results, as Google Hotels&#39; Sort by menu: relevance (default), lowest price, highest rating, most reviewed (optional)
+     * @param  int $min_price Lowest nightly rate to keep, in whole units of &#x60;currency&#x60; (optional)
+     * @param  int $max_price Highest nightly rate to keep, in whole units of &#x60;currency&#x60;; not below min_price (optional)
+     * @param  string $hotel_class Star classes to keep, 2 to 5: one (&#x60;4&#x60;) or a comma-separated list (&#x60;4,5&#x60;) (optional)
      * @param  string $prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)
      * @param  string $x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. (optional)
      * @param  string $idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;. (optional)
@@ -20314,9 +20344,9 @@ class GoogleApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function googleSearchHotelsAsync($q, $check_in, $check_out, $adults = 2, $children = 0, $currency = 'USD', $gl = 'us', $hl = 'en', $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['googleSearchHotels'][0])
+    public function googleSearchHotelsAsync($q, $check_in, $check_out, $adults = 2, $children = 0, $currency = 'USD', $gl = 'us', $hl = 'en', $sort_by = null, $min_price = null, $max_price = null, $hotel_class = null, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['googleSearchHotels'][0])
     {
-        return $this->googleSearchHotelsAsyncWithHttpInfo($q, $check_in, $check_out, $adults, $children, $currency, $gl, $hl, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType)
+        return $this->googleSearchHotelsAsyncWithHttpInfo($q, $check_in, $check_out, $adults, $children, $currency, $gl, $hl, $sort_by, $min_price, $max_price, $hotel_class, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -20334,9 +20364,13 @@ class GoogleApi
      * @param  string $check_out YYYY-MM-DD (required)
      * @param  int $adults (optional, default to 2)
      * @param  int $children (optional, default to 0)
-     * @param  string $currency (optional, default to 'USD')
+     * @param  string $currency ISO 4217 code the rates are given in, any currency Google Hotels offers (USD, EUR, GBP, JPY, ...); another code is a 422 (optional, default to 'USD')
      * @param  string $gl (optional, default to 'us')
      * @param  string $hl Language code (optional, default to 'en')
+     * @param  string $sort_by Order of the results, as Google Hotels&#39; Sort by menu: relevance (default), lowest price, highest rating, most reviewed (optional)
+     * @param  int $min_price Lowest nightly rate to keep, in whole units of &#x60;currency&#x60; (optional)
+     * @param  int $max_price Highest nightly rate to keep, in whole units of &#x60;currency&#x60;; not below min_price (optional)
+     * @param  string $hotel_class Star classes to keep, 2 to 5: one (&#x60;4&#x60;) or a comma-separated list (&#x60;4,5&#x60;) (optional)
      * @param  string $prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)
      * @param  string $x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. (optional)
      * @param  string $idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;. (optional)
@@ -20349,10 +20383,10 @@ class GoogleApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function googleSearchHotelsAsyncWithHttpInfo($q, $check_in, $check_out, $adults = 2, $children = 0, $currency = 'USD', $gl = 'us', $hl = 'en', $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['googleSearchHotels'][0])
+    public function googleSearchHotelsAsyncWithHttpInfo($q, $check_in, $check_out, $adults = 2, $children = 0, $currency = 'USD', $gl = 'us', $hl = 'en', $sort_by = null, $min_price = null, $max_price = null, $hotel_class = null, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['googleSearchHotels'][0])
     {
         $returnType = 'mixed';
-        $request = $this->googleSearchHotelsRequest($q, $check_in, $check_out, $adults, $children, $currency, $gl, $hl, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
+        $request = $this->googleSearchHotelsRequest($q, $check_in, $check_out, $adults, $children, $currency, $gl, $hl, $sort_by, $min_price, $max_price, $hotel_class, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -20398,9 +20432,13 @@ class GoogleApi
      * @param  string $check_out YYYY-MM-DD (required)
      * @param  int $adults (optional, default to 2)
      * @param  int $children (optional, default to 0)
-     * @param  string $currency (optional, default to 'USD')
+     * @param  string $currency ISO 4217 code the rates are given in, any currency Google Hotels offers (USD, EUR, GBP, JPY, ...); another code is a 422 (optional, default to 'USD')
      * @param  string $gl (optional, default to 'us')
      * @param  string $hl Language code (optional, default to 'en')
+     * @param  string $sort_by Order of the results, as Google Hotels&#39; Sort by menu: relevance (default), lowest price, highest rating, most reviewed (optional)
+     * @param  int $min_price Lowest nightly rate to keep, in whole units of &#x60;currency&#x60; (optional)
+     * @param  int $max_price Highest nightly rate to keep, in whole units of &#x60;currency&#x60;; not below min_price (optional)
+     * @param  string $hotel_class Star classes to keep, 2 to 5: one (&#x60;4&#x60;) or a comma-separated list (&#x60;4,5&#x60;) (optional)
      * @param  string $prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)
      * @param  string $x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. (optional)
      * @param  string $idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;. (optional)
@@ -20413,7 +20451,7 @@ class GoogleApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function googleSearchHotelsRequest($q, $check_in, $check_out, $adults = 2, $children = 0, $currency = 'USD', $gl = 'us', $hl = 'en', $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['googleSearchHotels'][0])
+    public function googleSearchHotelsRequest($q, $check_in, $check_out, $adults = 2, $children = 0, $currency = 'USD', $gl = 'us', $hl = 'en', $sort_by = null, $min_price = null, $max_price = null, $hotel_class = null, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['googleSearchHotels'][0])
     {
 
         // verify the required parameter 'q' is set
@@ -20454,6 +20492,25 @@ class GoogleApi
 
 
 
+
+        if ($min_price !== null && $min_price > 100000000) {
+            throw new \InvalidArgumentException('invalid value for "$min_price" when calling GoogleApi.googleSearchHotels, must be smaller than or equal to 100000000.');
+        }
+        if ($min_price !== null && $min_price < 0) {
+            throw new \InvalidArgumentException('invalid value for "$min_price" when calling GoogleApi.googleSearchHotels, must be bigger than or equal to 0.');
+        }
+        
+        if ($max_price !== null && $max_price > 100000000) {
+            throw new \InvalidArgumentException('invalid value for "$max_price" when calling GoogleApi.googleSearchHotels, must be smaller than or equal to 100000000.');
+        }
+        if ($max_price !== null && $max_price < 0) {
+            throw new \InvalidArgumentException('invalid value for "$max_price" when calling GoogleApi.googleSearchHotels, must be bigger than or equal to 0.');
+        }
+        
+        if ($hotel_class !== null && !preg_match("/^[2-5](,[2-5])*$/", $hotel_class)) {
+            throw new \InvalidArgumentException("invalid value for \"hotel_class\" when calling GoogleApi.googleSearchHotels, must conform to the pattern /^[2-5](,[2-5])*$/.");
+        }
+        
 
 
         if ($idempotency_key !== null && strlen($idempotency_key) > 200) {
@@ -20551,6 +20608,42 @@ class GoogleApi
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $hl,
             'hl', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $sort_by,
+            'sort_by', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $min_price,
+            'min_price', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $max_price,
+            'max_price', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $hotel_class,
+            'hotel_class', // param base name
             'string', // openApiType
             'form', // style
             true, // explode

@@ -64,7 +64,7 @@ class BraveResult implements ModelInterface, ArrayAccess, \JsonSerializable
         'description' => '\ScrapeBadger\Model\Description',
         'display_url' => '\ScrapeBadger\Model\DisplayUrl',
         'site_name' => '\ScrapeBadger\Model\SiteName',
-        'language' => '\ScrapeBadger\Model\Language',
+        'language' => '\ScrapeBadger\Model\Language1',
         'type' => '\ScrapeBadger\Model\Type',
         'subtype' => '\ScrapeBadger\Model\Subtype',
         'is_live' => '\ScrapeBadger\Model\IsLive',
@@ -82,12 +82,12 @@ class BraveResult implements ModelInterface, ArrayAccess, \JsonSerializable
         'article' => '\ScrapeBadger\Model\Article',
         'book' => '\ScrapeBadger\Model\Book',
         'organization' => '\ScrapeBadger\Model\Organization',
-        'location' => '\ScrapeBadger\Model\Location',
+        'location' => '\ScrapeBadger\Model\Location1',
         'product' => '\ScrapeBadger\Model\Product1',
         'product_cluster' => '\ScrapeBadger\Model\ProductCluster',
         'rating' => '\ScrapeBadger\Model\Rating',
         'recipe' => '\ScrapeBadger\Model\Recipe',
-        'review' => '\ScrapeBadger\Model\Review',
+        'review' => '\ScrapeBadger\Model\Review1',
         'software' => '\ScrapeBadger\Model\Software',
         'faq' => '\ScrapeBadger\Model\Faq',
         'qa' => '\ScrapeBadger\Model\Qa',
@@ -784,7 +784,7 @@ class BraveResult implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets language
      *
-     * @return \ScrapeBadger\Model\Language|null
+     * @return \ScrapeBadger\Model\Language1|null
      */
     public function getLanguage()
     {
@@ -794,7 +794,7 @@ class BraveResult implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets language
      *
-     * @param \ScrapeBadger\Model\Language|null $language language
+     * @param \ScrapeBadger\Model\Language1|null $language language
      *
      * @return self
      */
@@ -1270,7 +1270,7 @@ class BraveResult implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets location
      *
-     * @return \ScrapeBadger\Model\Location|null
+     * @return \ScrapeBadger\Model\Location1|null
      */
     public function getLocation()
     {
@@ -1280,7 +1280,7 @@ class BraveResult implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets location
      *
-     * @param \ScrapeBadger\Model\Location|null $location location
+     * @param \ScrapeBadger\Model\Location1|null $location location
      *
      * @return self
      */
@@ -1405,7 +1405,7 @@ class BraveResult implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets review
      *
-     * @return \ScrapeBadger\Model\Review|null
+     * @return \ScrapeBadger\Model\Review1|null
      */
     public function getReview()
     {
@@ -1415,7 +1415,7 @@ class BraveResult implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets review
      *
-     * @param \ScrapeBadger\Model\Review|null $review review
+     * @param \ScrapeBadger\Model\Review1|null $review review
      *
      * @return self
      */

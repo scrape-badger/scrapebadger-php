@@ -57,7 +57,9 @@ class Language implements ModelInterface, ArrayAccess, \JsonSerializable
       * @var string[]
       */
     protected static $openAPITypes = [
-        
+        'code' => 'string',
+        'name' => 'string',
+        'review_count' => 'int'
     ];
 
     /**
@@ -68,7 +70,9 @@ class Language implements ModelInterface, ArrayAccess, \JsonSerializable
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
-        
+        'code' => null,
+        'name' => null,
+        'review_count' => null
     ];
 
     /**
@@ -77,7 +81,9 @@ class Language implements ModelInterface, ArrayAccess, \JsonSerializable
       * @var boolean[]
       */
     protected static array $openAPINullables = [
-        
+        'code' => false,
+        'name' => false,
+        'review_count' => false
     ];
 
     /**
@@ -166,7 +172,9 @@ class Language implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $attributeMap = [
-        
+        'code' => 'code',
+        'name' => 'name',
+        'review_count' => 'review_count'
     ];
 
     /**
@@ -175,7 +183,9 @@ class Language implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $setters = [
-        
+        'code' => 'setCode',
+        'name' => 'setName',
+        'review_count' => 'setReviewCount'
     ];
 
     /**
@@ -184,7 +194,9 @@ class Language implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $getters = [
-        
+        'code' => 'getCode',
+        'name' => 'getName',
+        'review_count' => 'getReviewCount'
     ];
 
     /**
@@ -244,6 +256,9 @@ class Language implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     public function __construct(array $data = null)
     {
+        $this->setIfExists('code', $data ?? [], null);
+        $this->setIfExists('name', $data ?? [], null);
+        $this->setIfExists('review_count', $data ?? [], null);
     }
 
     /**
@@ -273,6 +288,15 @@ class Language implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         $invalidProperties = [];
 
+        if ($this->container['code'] === null) {
+            $invalidProperties[] = "'code' can't be null";
+        }
+        if ($this->container['name'] === null) {
+            $invalidProperties[] = "'name' can't be null";
+        }
+        if ($this->container['review_count'] === null) {
+            $invalidProperties[] = "'review_count' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -287,6 +311,87 @@ class Language implements ModelInterface, ArrayAccess, \JsonSerializable
         return count($this->listInvalidProperties()) === 0;
     }
 
+
+    /**
+     * Gets code
+     *
+     * @return string
+     */
+    public function getCode()
+    {
+        return $this->container['code'];
+    }
+
+    /**
+     * Sets code
+     *
+     * @param string $code code
+     *
+     * @return self
+     */
+    public function setCode($code)
+    {
+        if (is_null($code)) {
+            throw new \InvalidArgumentException('non-nullable code cannot be null');
+        }
+        $this->container['code'] = $code;
+
+        return $this;
+    }
+
+    /**
+     * Gets name
+     *
+     * @return string
+     */
+    public function getName()
+    {
+        return $this->container['name'];
+    }
+
+    /**
+     * Sets name
+     *
+     * @param string $name name
+     *
+     * @return self
+     */
+    public function setName($name)
+    {
+        if (is_null($name)) {
+            throw new \InvalidArgumentException('non-nullable name cannot be null');
+        }
+        $this->container['name'] = $name;
+
+        return $this;
+    }
+
+    /**
+     * Gets review_count
+     *
+     * @return int
+     */
+    public function getReviewCount()
+    {
+        return $this->container['review_count'];
+    }
+
+    /**
+     * Sets review_count
+     *
+     * @param int $review_count review_count
+     *
+     * @return self
+     */
+    public function setReviewCount($review_count)
+    {
+        if (is_null($review_count)) {
+            throw new \InvalidArgumentException('non-nullable review_count cannot be null');
+        }
+        $this->container['review_count'] = $review_count;
+
+        return $this;
+    }
     /**
      * Returns true if offset exists. False otherwise.
      *

@@ -57,7 +57,22 @@ class Review implements ModelInterface, ArrayAccess, \JsonSerializable
       * @var string[]
       */
     protected static $openAPITypes = [
-        
+        'id' => 'string',
+        'url' => 'string',
+        'title' => 'string',
+        'text' => 'string',
+        'rating' => 'int',
+        'language' => 'string',
+        'published_at' => 'string',
+        'experienced_at' => 'string',
+        'updated_at' => 'string',
+        'likes' => 'int',
+        'source' => 'string',
+        'is_verified' => 'bool',
+        'verification_level' => 'string',
+        'verification_source' => 'string',
+        'consumer' => '\ScrapeBadger\Model\Consumer',
+        'reply' => '\ScrapeBadger\Model\Reply'
     ];
 
     /**
@@ -68,7 +83,22 @@ class Review implements ModelInterface, ArrayAccess, \JsonSerializable
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
-        
+        'id' => null,
+        'url' => null,
+        'title' => null,
+        'text' => null,
+        'rating' => null,
+        'language' => null,
+        'published_at' => null,
+        'experienced_at' => null,
+        'updated_at' => null,
+        'likes' => null,
+        'source' => null,
+        'is_verified' => null,
+        'verification_level' => null,
+        'verification_source' => null,
+        'consumer' => null,
+        'reply' => null
     ];
 
     /**
@@ -77,7 +107,22 @@ class Review implements ModelInterface, ArrayAccess, \JsonSerializable
       * @var boolean[]
       */
     protected static array $openAPINullables = [
-        
+        'id' => false,
+        'url' => false,
+        'title' => true,
+        'text' => false,
+        'rating' => false,
+        'language' => true,
+        'published_at' => true,
+        'experienced_at' => true,
+        'updated_at' => true,
+        'likes' => false,
+        'source' => true,
+        'is_verified' => false,
+        'verification_level' => true,
+        'verification_source' => true,
+        'consumer' => false,
+        'reply' => true
     ];
 
     /**
@@ -166,7 +211,22 @@ class Review implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $attributeMap = [
-        
+        'id' => 'id',
+        'url' => 'url',
+        'title' => 'title',
+        'text' => 'text',
+        'rating' => 'rating',
+        'language' => 'language',
+        'published_at' => 'published_at',
+        'experienced_at' => 'experienced_at',
+        'updated_at' => 'updated_at',
+        'likes' => 'likes',
+        'source' => 'source',
+        'is_verified' => 'is_verified',
+        'verification_level' => 'verification_level',
+        'verification_source' => 'verification_source',
+        'consumer' => 'consumer',
+        'reply' => 'reply'
     ];
 
     /**
@@ -175,7 +235,22 @@ class Review implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $setters = [
-        
+        'id' => 'setId',
+        'url' => 'setUrl',
+        'title' => 'setTitle',
+        'text' => 'setText',
+        'rating' => 'setRating',
+        'language' => 'setLanguage',
+        'published_at' => 'setPublishedAt',
+        'experienced_at' => 'setExperiencedAt',
+        'updated_at' => 'setUpdatedAt',
+        'likes' => 'setLikes',
+        'source' => 'setSource',
+        'is_verified' => 'setIsVerified',
+        'verification_level' => 'setVerificationLevel',
+        'verification_source' => 'setVerificationSource',
+        'consumer' => 'setConsumer',
+        'reply' => 'setReply'
     ];
 
     /**
@@ -184,7 +259,22 @@ class Review implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $getters = [
-        
+        'id' => 'getId',
+        'url' => 'getUrl',
+        'title' => 'getTitle',
+        'text' => 'getText',
+        'rating' => 'getRating',
+        'language' => 'getLanguage',
+        'published_at' => 'getPublishedAt',
+        'experienced_at' => 'getExperiencedAt',
+        'updated_at' => 'getUpdatedAt',
+        'likes' => 'getLikes',
+        'source' => 'getSource',
+        'is_verified' => 'getIsVerified',
+        'verification_level' => 'getVerificationLevel',
+        'verification_source' => 'getVerificationSource',
+        'consumer' => 'getConsumer',
+        'reply' => 'getReply'
     ];
 
     /**
@@ -244,6 +334,22 @@ class Review implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     public function __construct(array $data = null)
     {
+        $this->setIfExists('id', $data ?? [], null);
+        $this->setIfExists('url', $data ?? [], null);
+        $this->setIfExists('title', $data ?? [], null);
+        $this->setIfExists('text', $data ?? [], null);
+        $this->setIfExists('rating', $data ?? [], null);
+        $this->setIfExists('language', $data ?? [], null);
+        $this->setIfExists('published_at', $data ?? [], null);
+        $this->setIfExists('experienced_at', $data ?? [], null);
+        $this->setIfExists('updated_at', $data ?? [], null);
+        $this->setIfExists('likes', $data ?? [], null);
+        $this->setIfExists('source', $data ?? [], null);
+        $this->setIfExists('is_verified', $data ?? [], null);
+        $this->setIfExists('verification_level', $data ?? [], null);
+        $this->setIfExists('verification_source', $data ?? [], null);
+        $this->setIfExists('consumer', $data ?? [], null);
+        $this->setIfExists('reply', $data ?? [], null);
     }
 
     /**
@@ -273,6 +379,35 @@ class Review implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         $invalidProperties = [];
 
+        if ($this->container['id'] === null) {
+            $invalidProperties[] = "'id' can't be null";
+        }
+        if ($this->container['url'] === null) {
+            $invalidProperties[] = "'url' can't be null";
+        }
+        if ($this->container['text'] === null) {
+            $invalidProperties[] = "'text' can't be null";
+        }
+        if ($this->container['rating'] === null) {
+            $invalidProperties[] = "'rating' can't be null";
+        }
+        if (($this->container['rating'] > 5)) {
+            $invalidProperties[] = "invalid value for 'rating', must be smaller than or equal to 5.";
+        }
+
+        if (($this->container['rating'] < 1)) {
+            $invalidProperties[] = "invalid value for 'rating', must be bigger than or equal to 1.";
+        }
+
+        if ($this->container['likes'] === null) {
+            $invalidProperties[] = "'likes' can't be null";
+        }
+        if ($this->container['is_verified'] === null) {
+            $invalidProperties[] = "'is_verified' can't be null";
+        }
+        if ($this->container['consumer'] === null) {
+            $invalidProperties[] = "'consumer' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -287,6 +422,509 @@ class Review implements ModelInterface, ArrayAccess, \JsonSerializable
         return count($this->listInvalidProperties()) === 0;
     }
 
+
+    /**
+     * Gets id
+     *
+     * @return string
+     */
+    public function getId()
+    {
+        return $this->container['id'];
+    }
+
+    /**
+     * Sets id
+     *
+     * @param string $id id
+     *
+     * @return self
+     */
+    public function setId($id)
+    {
+        if (is_null($id)) {
+            throw new \InvalidArgumentException('non-nullable id cannot be null');
+        }
+        $this->container['id'] = $id;
+
+        return $this;
+    }
+
+    /**
+     * Gets url
+     *
+     * @return string
+     */
+    public function getUrl()
+    {
+        return $this->container['url'];
+    }
+
+    /**
+     * Sets url
+     *
+     * @param string $url url
+     *
+     * @return self
+     */
+    public function setUrl($url)
+    {
+        if (is_null($url)) {
+            throw new \InvalidArgumentException('non-nullable url cannot be null');
+        }
+        $this->container['url'] = $url;
+
+        return $this;
+    }
+
+    /**
+     * Gets title
+     *
+     * @return string|null
+     */
+    public function getTitle()
+    {
+        return $this->container['title'];
+    }
+
+    /**
+     * Sets title
+     *
+     * @param string|null $title title
+     *
+     * @return self
+     */
+    public function setTitle($title)
+    {
+        if (is_null($title)) {
+            array_push($this->openAPINullablesSetToNull, 'title');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('title', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['title'] = $title;
+
+        return $this;
+    }
+
+    /**
+     * Gets text
+     *
+     * @return string
+     */
+    public function getText()
+    {
+        return $this->container['text'];
+    }
+
+    /**
+     * Sets text
+     *
+     * @param string $text text
+     *
+     * @return self
+     */
+    public function setText($text)
+    {
+        if (is_null($text)) {
+            throw new \InvalidArgumentException('non-nullable text cannot be null');
+        }
+        $this->container['text'] = $text;
+
+        return $this;
+    }
+
+    /**
+     * Gets rating
+     *
+     * @return int
+     */
+    public function getRating()
+    {
+        return $this->container['rating'];
+    }
+
+    /**
+     * Sets rating
+     *
+     * @param int $rating rating
+     *
+     * @return self
+     */
+    public function setRating($rating)
+    {
+        if (is_null($rating)) {
+            throw new \InvalidArgumentException('non-nullable rating cannot be null');
+        }
+
+        if (($rating > 5)) {
+            throw new \InvalidArgumentException('invalid value for $rating when calling Review., must be smaller than or equal to 5.');
+        }
+        if (($rating < 1)) {
+            throw new \InvalidArgumentException('invalid value for $rating when calling Review., must be bigger than or equal to 1.');
+        }
+
+        $this->container['rating'] = $rating;
+
+        return $this;
+    }
+
+    /**
+     * Gets language
+     *
+     * @return string|null
+     */
+    public function getLanguage()
+    {
+        return $this->container['language'];
+    }
+
+    /**
+     * Sets language
+     *
+     * @param string|null $language language
+     *
+     * @return self
+     */
+    public function setLanguage($language)
+    {
+        if (is_null($language)) {
+            array_push($this->openAPINullablesSetToNull, 'language');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('language', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['language'] = $language;
+
+        return $this;
+    }
+
+    /**
+     * Gets published_at
+     *
+     * @return string|null
+     */
+    public function getPublishedAt()
+    {
+        return $this->container['published_at'];
+    }
+
+    /**
+     * Sets published_at
+     *
+     * @param string|null $published_at published_at
+     *
+     * @return self
+     */
+    public function setPublishedAt($published_at)
+    {
+        if (is_null($published_at)) {
+            array_push($this->openAPINullablesSetToNull, 'published_at');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('published_at', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['published_at'] = $published_at;
+
+        return $this;
+    }
+
+    /**
+     * Gets experienced_at
+     *
+     * @return string|null
+     */
+    public function getExperiencedAt()
+    {
+        return $this->container['experienced_at'];
+    }
+
+    /**
+     * Sets experienced_at
+     *
+     * @param string|null $experienced_at experienced_at
+     *
+     * @return self
+     */
+    public function setExperiencedAt($experienced_at)
+    {
+        if (is_null($experienced_at)) {
+            array_push($this->openAPINullablesSetToNull, 'experienced_at');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('experienced_at', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['experienced_at'] = $experienced_at;
+
+        return $this;
+    }
+
+    /**
+     * Gets updated_at
+     *
+     * @return string|null
+     */
+    public function getUpdatedAt()
+    {
+        return $this->container['updated_at'];
+    }
+
+    /**
+     * Sets updated_at
+     *
+     * @param string|null $updated_at updated_at
+     *
+     * @return self
+     */
+    public function setUpdatedAt($updated_at)
+    {
+        if (is_null($updated_at)) {
+            array_push($this->openAPINullablesSetToNull, 'updated_at');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('updated_at', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['updated_at'] = $updated_at;
+
+        return $this;
+    }
+
+    /**
+     * Gets likes
+     *
+     * @return int
+     */
+    public function getLikes()
+    {
+        return $this->container['likes'];
+    }
+
+    /**
+     * Sets likes
+     *
+     * @param int $likes likes
+     *
+     * @return self
+     */
+    public function setLikes($likes)
+    {
+        if (is_null($likes)) {
+            throw new \InvalidArgumentException('non-nullable likes cannot be null');
+        }
+        $this->container['likes'] = $likes;
+
+        return $this;
+    }
+
+    /**
+     * Gets source
+     *
+     * @return string|null
+     */
+    public function getSource()
+    {
+        return $this->container['source'];
+    }
+
+    /**
+     * Sets source
+     *
+     * @param string|null $source source
+     *
+     * @return self
+     */
+    public function setSource($source)
+    {
+        if (is_null($source)) {
+            array_push($this->openAPINullablesSetToNull, 'source');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('source', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['source'] = $source;
+
+        return $this;
+    }
+
+    /**
+     * Gets is_verified
+     *
+     * @return bool
+     */
+    public function getIsVerified()
+    {
+        return $this->container['is_verified'];
+    }
+
+    /**
+     * Sets is_verified
+     *
+     * @param bool $is_verified is_verified
+     *
+     * @return self
+     */
+    public function setIsVerified($is_verified)
+    {
+        if (is_null($is_verified)) {
+            throw new \InvalidArgumentException('non-nullable is_verified cannot be null');
+        }
+        $this->container['is_verified'] = $is_verified;
+
+        return $this;
+    }
+
+    /**
+     * Gets verification_level
+     *
+     * @return string|null
+     */
+    public function getVerificationLevel()
+    {
+        return $this->container['verification_level'];
+    }
+
+    /**
+     * Sets verification_level
+     *
+     * @param string|null $verification_level verification_level
+     *
+     * @return self
+     */
+    public function setVerificationLevel($verification_level)
+    {
+        if (is_null($verification_level)) {
+            array_push($this->openAPINullablesSetToNull, 'verification_level');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('verification_level', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['verification_level'] = $verification_level;
+
+        return $this;
+    }
+
+    /**
+     * Gets verification_source
+     *
+     * @return string|null
+     */
+    public function getVerificationSource()
+    {
+        return $this->container['verification_source'];
+    }
+
+    /**
+     * Sets verification_source
+     *
+     * @param string|null $verification_source verification_source
+     *
+     * @return self
+     */
+    public function setVerificationSource($verification_source)
+    {
+        if (is_null($verification_source)) {
+            array_push($this->openAPINullablesSetToNull, 'verification_source');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('verification_source', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['verification_source'] = $verification_source;
+
+        return $this;
+    }
+
+    /**
+     * Gets consumer
+     *
+     * @return \ScrapeBadger\Model\Consumer
+     */
+    public function getConsumer()
+    {
+        return $this->container['consumer'];
+    }
+
+    /**
+     * Sets consumer
+     *
+     * @param \ScrapeBadger\Model\Consumer $consumer consumer
+     *
+     * @return self
+     */
+    public function setConsumer($consumer)
+    {
+        if (is_null($consumer)) {
+            throw new \InvalidArgumentException('non-nullable consumer cannot be null');
+        }
+        $this->container['consumer'] = $consumer;
+
+        return $this;
+    }
+
+    /**
+     * Gets reply
+     *
+     * @return \ScrapeBadger\Model\Reply|null
+     */
+    public function getReply()
+    {
+        return $this->container['reply'];
+    }
+
+    /**
+     * Sets reply
+     *
+     * @param \ScrapeBadger\Model\Reply|null $reply reply
+     *
+     * @return self
+     */
+    public function setReply($reply)
+    {
+        if (is_null($reply)) {
+            array_push($this->openAPINullablesSetToNull, 'reply');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('reply', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['reply'] = $reply;
+
+        return $this;
+    }
     /**
      * Returns true if offset exists. False otherwise.
      *

@@ -57,6 +57,13 @@ class AllegroRating implements ModelInterface, ArrayAccess, \JsonSerializable
       * @var string[]
       */
     protected static $openAPITypes = [
+        'translated_comment' => 'string',
+        'translation_language' => 'string',
+        'seller_reply' => '\ScrapeBadger\Model\AllegroSellerReply',
+        'edited_at' => 'string',
+        'edited_utc' => 'float',
+        'exclusion_code' => 'string',
+        'exclusion_description' => 'string',
         'id' => 'string',
         'recommended' => 'bool',
         'comment' => 'string',
@@ -79,6 +86,13 @@ class AllegroRating implements ModelInterface, ArrayAccess, \JsonSerializable
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
+        'translated_comment' => null,
+        'translation_language' => null,
+        'seller_reply' => null,
+        'edited_at' => null,
+        'edited_utc' => null,
+        'exclusion_code' => null,
+        'exclusion_description' => null,
         'id' => null,
         'recommended' => null,
         'comment' => null,
@@ -99,6 +113,13 @@ class AllegroRating implements ModelInterface, ArrayAccess, \JsonSerializable
       * @var boolean[]
       */
     protected static array $openAPINullables = [
+        'translated_comment' => false,
+        'translation_language' => false,
+        'seller_reply' => true,
+        'edited_at' => true,
+        'edited_utc' => true,
+        'exclusion_code' => false,
+        'exclusion_description' => false,
         'id' => false,
         'recommended' => false,
         'comment' => false,
@@ -199,6 +220,13 @@ class AllegroRating implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $attributeMap = [
+        'translated_comment' => 'translated_comment',
+        'translation_language' => 'translation_language',
+        'seller_reply' => 'seller_reply',
+        'edited_at' => 'edited_at',
+        'edited_utc' => 'edited_utc',
+        'exclusion_code' => 'exclusion_code',
+        'exclusion_description' => 'exclusion_description',
         'id' => 'id',
         'recommended' => 'recommended',
         'comment' => 'comment',
@@ -219,6 +247,13 @@ class AllegroRating implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $setters = [
+        'translated_comment' => 'setTranslatedComment',
+        'translation_language' => 'setTranslationLanguage',
+        'seller_reply' => 'setSellerReply',
+        'edited_at' => 'setEditedAt',
+        'edited_utc' => 'setEditedUtc',
+        'exclusion_code' => 'setExclusionCode',
+        'exclusion_description' => 'setExclusionDescription',
         'id' => 'setId',
         'recommended' => 'setRecommended',
         'comment' => 'setComment',
@@ -239,6 +274,13 @@ class AllegroRating implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $getters = [
+        'translated_comment' => 'getTranslatedComment',
+        'translation_language' => 'getTranslationLanguage',
+        'seller_reply' => 'getSellerReply',
+        'edited_at' => 'getEditedAt',
+        'edited_utc' => 'getEditedUtc',
+        'exclusion_code' => 'getExclusionCode',
+        'exclusion_description' => 'getExclusionDescription',
         'id' => 'getId',
         'recommended' => 'getRecommended',
         'comment' => 'getComment',
@@ -310,6 +352,13 @@ class AllegroRating implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     public function __construct(array $data = null)
     {
+        $this->setIfExists('translated_comment', $data ?? [], '');
+        $this->setIfExists('translation_language', $data ?? [], '');
+        $this->setIfExists('seller_reply', $data ?? [], null);
+        $this->setIfExists('edited_at', $data ?? [], null);
+        $this->setIfExists('edited_utc', $data ?? [], null);
+        $this->setIfExists('exclusion_code', $data ?? [], '');
+        $this->setIfExists('exclusion_description', $data ?? [], '');
         $this->setIfExists('id', $data ?? [], null);
         $this->setIfExists('recommended', $data ?? [], null);
         $this->setIfExists('comment', $data ?? [], null);
@@ -401,6 +450,216 @@ class AllegroRating implements ModelInterface, ArrayAccess, \JsonSerializable
         return count($this->listInvalidProperties()) === 0;
     }
 
+
+    /**
+     * Gets translated_comment
+     *
+     * @return string|null
+     */
+    public function getTranslatedComment()
+    {
+        return $this->container['translated_comment'];
+    }
+
+    /**
+     * Sets translated_comment
+     *
+     * @param string|null $translated_comment translated_comment
+     *
+     * @return self
+     */
+    public function setTranslatedComment($translated_comment)
+    {
+        if (is_null($translated_comment)) {
+            throw new \InvalidArgumentException('non-nullable translated_comment cannot be null');
+        }
+        $this->container['translated_comment'] = $translated_comment;
+
+        return $this;
+    }
+
+    /**
+     * Gets translation_language
+     *
+     * @return string|null
+     */
+    public function getTranslationLanguage()
+    {
+        return $this->container['translation_language'];
+    }
+
+    /**
+     * Sets translation_language
+     *
+     * @param string|null $translation_language translation_language
+     *
+     * @return self
+     */
+    public function setTranslationLanguage($translation_language)
+    {
+        if (is_null($translation_language)) {
+            throw new \InvalidArgumentException('non-nullable translation_language cannot be null');
+        }
+        $this->container['translation_language'] = $translation_language;
+
+        return $this;
+    }
+
+    /**
+     * Gets seller_reply
+     *
+     * @return \ScrapeBadger\Model\AllegroSellerReply|null
+     */
+    public function getSellerReply()
+    {
+        return $this->container['seller_reply'];
+    }
+
+    /**
+     * Sets seller_reply
+     *
+     * @param \ScrapeBadger\Model\AllegroSellerReply|null $seller_reply seller_reply
+     *
+     * @return self
+     */
+    public function setSellerReply($seller_reply)
+    {
+        if (is_null($seller_reply)) {
+            array_push($this->openAPINullablesSetToNull, 'seller_reply');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('seller_reply', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['seller_reply'] = $seller_reply;
+
+        return $this;
+    }
+
+    /**
+     * Gets edited_at
+     *
+     * @return string|null
+     */
+    public function getEditedAt()
+    {
+        return $this->container['edited_at'];
+    }
+
+    /**
+     * Sets edited_at
+     *
+     * @param string|null $edited_at edited_at
+     *
+     * @return self
+     */
+    public function setEditedAt($edited_at)
+    {
+        if (is_null($edited_at)) {
+            array_push($this->openAPINullablesSetToNull, 'edited_at');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('edited_at', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['edited_at'] = $edited_at;
+
+        return $this;
+    }
+
+    /**
+     * Gets edited_utc
+     *
+     * @return float|null
+     */
+    public function getEditedUtc()
+    {
+        return $this->container['edited_utc'];
+    }
+
+    /**
+     * Sets edited_utc
+     *
+     * @param float|null $edited_utc edited_utc
+     *
+     * @return self
+     */
+    public function setEditedUtc($edited_utc)
+    {
+        if (is_null($edited_utc)) {
+            array_push($this->openAPINullablesSetToNull, 'edited_utc');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('edited_utc', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['edited_utc'] = $edited_utc;
+
+        return $this;
+    }
+
+    /**
+     * Gets exclusion_code
+     *
+     * @return string|null
+     */
+    public function getExclusionCode()
+    {
+        return $this->container['exclusion_code'];
+    }
+
+    /**
+     * Sets exclusion_code
+     *
+     * @param string|null $exclusion_code exclusion_code
+     *
+     * @return self
+     */
+    public function setExclusionCode($exclusion_code)
+    {
+        if (is_null($exclusion_code)) {
+            throw new \InvalidArgumentException('non-nullable exclusion_code cannot be null');
+        }
+        $this->container['exclusion_code'] = $exclusion_code;
+
+        return $this;
+    }
+
+    /**
+     * Gets exclusion_description
+     *
+     * @return string|null
+     */
+    public function getExclusionDescription()
+    {
+        return $this->container['exclusion_description'];
+    }
+
+    /**
+     * Sets exclusion_description
+     *
+     * @param string|null $exclusion_description exclusion_description
+     *
+     * @return self
+     */
+    public function setExclusionDescription($exclusion_description)
+    {
+        if (is_null($exclusion_description)) {
+            throw new \InvalidArgumentException('non-nullable exclusion_description cannot be null');
+        }
+        $this->container['exclusion_description'] = $exclusion_description;
+
+        return $this;
+    }
 
     /**
      * Gets id

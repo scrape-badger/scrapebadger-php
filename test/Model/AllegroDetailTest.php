@@ -188,6 +188,267 @@ class AllegroDetailTest extends TestCase
     }
 
     /**
+     * Test attribute "offer_status"
+     */
+    public function testPropertyOfferStatus()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "original_title"
+     */
+    public function testPropertyOriginalTitle()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "buy_now"
+     */
+    public function testPropertyBuyNow()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "buyer_count"
+     */
+    public function testPropertyBuyerCount()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "offer_count"
+     */
+    public function testPropertyOfferCount()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "product_offers_url"
+     */
+    public function testPropertyProductOffersUrl()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "dispatch_country"
+     */
+    public function testPropertyDispatchCountry()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "dispatch_country_name"
+     */
+    public function testPropertyDispatchCountryName()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "foreign_dispatch"
+     */
+    public function testPropertyForeignDispatch()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "handling_time_label"
+     */
+    public function testPropertyHandlingTimeLabel()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "cheapest_delivery_price"
+     */
+    public function testPropertyCheapestDeliveryPrice()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "price_with_delivery_label"
+     */
+    public function testPropertyPriceWithDeliveryLabel()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "warranty_period_label"
+     */
+    public function testPropertyWarrantyPeriodLabel()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "warranty_type_label"
+     */
+    public function testPropertyWarrantyTypeLabel()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "implied_warranty_period_label"
+     */
+    public function testPropertyImpliedWarrantyPeriodLabel()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "business_implied_warranty_period_label"
+     */
+    public function testPropertyBusinessImpliedWarrantyPeriodLabel()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "withdrawal_period_label"
+     */
+    public function testPropertyWithdrawalPeriodLabel()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "return_cost_label"
+     */
+    public function testPropertyReturnCostLabel()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "seller_company_verified"
+     */
+    public function testPropertySellerCompanyVerified()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "seller_positive_count_last_year"
+     */
+    public function testPropertySellerPositiveCountLastYear()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "seller_negative_count_last_year"
+     */
+    public function testPropertySellerNegativeCountLastYear()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "seller_positive_percent_last_year"
+     */
+    public function testPropertySellerPositivePercentLastYear()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "seller_negative_percent_last_year"
+     */
+    public function testPropertySellerNegativePercentLastYear()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "started_at"
+     */
+    public function testPropertyStartedAt()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "started_utc"
+     */
+    public function testPropertyStartedUtc()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "ending_at"
+     */
+    public function testPropertyEndingAt()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "ending_utc"
+     */
+    public function testPropertyEndingUtc()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "ended_at"
+     */
+    public function testPropertyEndedAt()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "ended_utc"
+     */
+    public function testPropertyEndedUtc()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "product_name"
      */
     public function testPropertyProductName()

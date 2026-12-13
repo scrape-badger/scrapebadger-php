@@ -4,6 +4,13 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**translated_comment** | **string** |  | [optional] [default to '']
+**translation_language** | **string** |  | [optional] [default to '']
+**seller_reply** | [**\ScrapeBadger\Model\AllegroSellerReply**](AllegroSellerReply.md) |  | [optional]
+**edited_at** | **string** |  | [optional]
+**edited_utc** | **float** |  | [optional]
+**exclusion_code** | **string** |  | [optional] [default to '']
+**exclusion_description** | **string** |  | [optional] [default to '']
 **id** | **string** |  |
 **recommended** | **bool** |  |
 **comment** | **string** |  |

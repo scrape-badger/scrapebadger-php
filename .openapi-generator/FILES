@@ -85,6 +85,7 @@ docs/Model/AllegroRatings.md
 docs/Model/AllegroRepresentativeOffer.md
 docs/Model/AllegroReview.md
 docs/Model/AllegroReviews.md
+docs/Model/AllegroSellerReply.md
 docs/Model/AllegroSellerSummary.md
 docs/Model/AllegroShippingOption.md
 docs/Model/AllegroShop.md
@@ -391,6 +392,7 @@ lib/Model/AllegroRatings.php
 lib/Model/AllegroRepresentativeOffer.php
 lib/Model/AllegroReview.php
 lib/Model/AllegroReviews.php
+lib/Model/AllegroSellerReply.php
 lib/Model/AllegroSellerSummary.php
 lib/Model/AllegroShippingOption.php
 lib/Model/AllegroShop.php
@@ -696,6 +698,7 @@ test/Model/AllegroRatingsTest.php
 test/Model/AllegroRepresentativeOfferTest.php
 test/Model/AllegroReviewTest.php
 test/Model/AllegroReviewsTest.php
+test/Model/AllegroSellerReplyTest.php
 test/Model/AllegroSellerSummaryTest.php
 test/Model/AllegroShippingOptionTest.php
 test/Model/AllegroShopTabTest.php

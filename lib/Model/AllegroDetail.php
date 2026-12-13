@@ -69,6 +69,35 @@ class AllegroDetail implements ModelInterface, ArrayAccess, \JsonSerializable
         'rating' => 'float',
         'rating_count' => 'int',
         'parameters' => 'array<string,string[]>',
+        'offer_status' => 'string',
+        'original_title' => 'string',
+        'buy_now' => 'bool',
+        'buyer_count' => 'int',
+        'offer_count' => 'int',
+        'product_offers_url' => 'string',
+        'dispatch_country' => 'string',
+        'dispatch_country_name' => 'string',
+        'foreign_dispatch' => 'bool',
+        'handling_time_label' => 'string',
+        'cheapest_delivery_price' => 'string',
+        'price_with_delivery_label' => 'string',
+        'warranty_period_label' => 'string',
+        'warranty_type_label' => 'string',
+        'implied_warranty_period_label' => 'string',
+        'business_implied_warranty_period_label' => 'string',
+        'withdrawal_period_label' => 'string',
+        'return_cost_label' => 'string',
+        'seller_company_verified' => 'bool',
+        'seller_positive_count_last_year' => 'int',
+        'seller_negative_count_last_year' => 'int',
+        'seller_positive_percent_last_year' => 'float',
+        'seller_negative_percent_last_year' => 'float',
+        'started_at' => 'string',
+        'started_utc' => 'float',
+        'ending_at' => 'string',
+        'ending_utc' => 'float',
+        'ended_at' => 'string',
+        'ended_utc' => 'float',
         'product_name' => 'string',
         'seller_logo' => 'string',
         'pharmacy' => 'bool',
@@ -130,6 +159,35 @@ class AllegroDetail implements ModelInterface, ArrayAccess, \JsonSerializable
         'rating' => null,
         'rating_count' => null,
         'parameters' => null,
+        'offer_status' => null,
+        'original_title' => null,
+        'buy_now' => null,
+        'buyer_count' => null,
+        'offer_count' => null,
+        'product_offers_url' => null,
+        'dispatch_country' => null,
+        'dispatch_country_name' => null,
+        'foreign_dispatch' => null,
+        'handling_time_label' => null,
+        'cheapest_delivery_price' => null,
+        'price_with_delivery_label' => null,
+        'warranty_period_label' => null,
+        'warranty_type_label' => null,
+        'implied_warranty_period_label' => null,
+        'business_implied_warranty_period_label' => null,
+        'withdrawal_period_label' => null,
+        'return_cost_label' => null,
+        'seller_company_verified' => null,
+        'seller_positive_count_last_year' => null,
+        'seller_negative_count_last_year' => null,
+        'seller_positive_percent_last_year' => null,
+        'seller_negative_percent_last_year' => null,
+        'started_at' => null,
+        'started_utc' => null,
+        'ending_at' => null,
+        'ending_utc' => null,
+        'ended_at' => null,
+        'ended_utc' => null,
         'product_name' => null,
         'seller_logo' => null,
         'pharmacy' => null,
@@ -189,6 +247,35 @@ class AllegroDetail implements ModelInterface, ArrayAccess, \JsonSerializable
         'rating' => true,
         'rating_count' => true,
         'parameters' => false,
+        'offer_status' => false,
+        'original_title' => false,
+        'buy_now' => true,
+        'buyer_count' => true,
+        'offer_count' => true,
+        'product_offers_url' => false,
+        'dispatch_country' => false,
+        'dispatch_country_name' => false,
+        'foreign_dispatch' => true,
+        'handling_time_label' => false,
+        'cheapest_delivery_price' => true,
+        'price_with_delivery_label' => false,
+        'warranty_period_label' => false,
+        'warranty_type_label' => false,
+        'implied_warranty_period_label' => false,
+        'business_implied_warranty_period_label' => false,
+        'withdrawal_period_label' => false,
+        'return_cost_label' => false,
+        'seller_company_verified' => true,
+        'seller_positive_count_last_year' => true,
+        'seller_negative_count_last_year' => true,
+        'seller_positive_percent_last_year' => true,
+        'seller_negative_percent_last_year' => true,
+        'started_at' => true,
+        'started_utc' => true,
+        'ending_at' => true,
+        'ending_utc' => true,
+        'ended_at' => true,
+        'ended_utc' => true,
         'product_name' => false,
         'seller_logo' => false,
         'pharmacy' => true,
@@ -328,6 +415,35 @@ class AllegroDetail implements ModelInterface, ArrayAccess, \JsonSerializable
         'rating' => 'rating',
         'rating_count' => 'rating_count',
         'parameters' => 'parameters',
+        'offer_status' => 'offer_status',
+        'original_title' => 'original_title',
+        'buy_now' => 'buy_now',
+        'buyer_count' => 'buyer_count',
+        'offer_count' => 'offer_count',
+        'product_offers_url' => 'product_offers_url',
+        'dispatch_country' => 'dispatch_country',
+        'dispatch_country_name' => 'dispatch_country_name',
+        'foreign_dispatch' => 'foreign_dispatch',
+        'handling_time_label' => 'handling_time_label',
+        'cheapest_delivery_price' => 'cheapest_delivery_price',
+        'price_with_delivery_label' => 'price_with_delivery_label',
+        'warranty_period_label' => 'warranty_period_label',
+        'warranty_type_label' => 'warranty_type_label',
+        'implied_warranty_period_label' => 'implied_warranty_period_label',
+        'business_implied_warranty_period_label' => 'business_implied_warranty_period_label',
+        'withdrawal_period_label' => 'withdrawal_period_label',
+        'return_cost_label' => 'return_cost_label',
+        'seller_company_verified' => 'seller_company_verified',
+        'seller_positive_count_last_year' => 'seller_positive_count_last_year',
+        'seller_negative_count_last_year' => 'seller_negative_count_last_year',
+        'seller_positive_percent_last_year' => 'seller_positive_percent_last_year',
+        'seller_negative_percent_last_year' => 'seller_negative_percent_last_year',
+        'started_at' => 'started_at',
+        'started_utc' => 'started_utc',
+        'ending_at' => 'ending_at',
+        'ending_utc' => 'ending_utc',
+        'ended_at' => 'ended_at',
+        'ended_utc' => 'ended_utc',
         'product_name' => 'product_name',
         'seller_logo' => 'seller_logo',
         'pharmacy' => 'pharmacy',
@@ -387,6 +503,35 @@ class AllegroDetail implements ModelInterface, ArrayAccess, \JsonSerializable
         'rating' => 'setRating',
         'rating_count' => 'setRatingCount',
         'parameters' => 'setParameters',
+        'offer_status' => 'setOfferStatus',
+        'original_title' => 'setOriginalTitle',
+        'buy_now' => 'setBuyNow',
+        'buyer_count' => 'setBuyerCount',
+        'offer_count' => 'setOfferCount',
+        'product_offers_url' => 'setProductOffersUrl',
+        'dispatch_country' => 'setDispatchCountry',
+        'dispatch_country_name' => 'setDispatchCountryName',
+        'foreign_dispatch' => 'setForeignDispatch',
+        'handling_time_label' => 'setHandlingTimeLabel',
+        'cheapest_delivery_price' => 'setCheapestDeliveryPrice',
+        'price_with_delivery_label' => 'setPriceWithDeliveryLabel',
+        'warranty_period_label' => 'setWarrantyPeriodLabel',
+        'warranty_type_label' => 'setWarrantyTypeLabel',
+        'implied_warranty_period_label' => 'setImpliedWarrantyPeriodLabel',
+        'business_implied_warranty_period_label' => 'setBusinessImpliedWarrantyPeriodLabel',
+        'withdrawal_period_label' => 'setWithdrawalPeriodLabel',
+        'return_cost_label' => 'setReturnCostLabel',
+        'seller_company_verified' => 'setSellerCompanyVerified',
+        'seller_positive_count_last_year' => 'setSellerPositiveCountLastYear',
+        'seller_negative_count_last_year' => 'setSellerNegativeCountLastYear',
+        'seller_positive_percent_last_year' => 'setSellerPositivePercentLastYear',
+        'seller_negative_percent_last_year' => 'setSellerNegativePercentLastYear',
+        'started_at' => 'setStartedAt',
+        'started_utc' => 'setStartedUtc',
+        'ending_at' => 'setEndingAt',
+        'ending_utc' => 'setEndingUtc',
+        'ended_at' => 'setEndedAt',
+        'ended_utc' => 'setEndedUtc',
         'product_name' => 'setProductName',
         'seller_logo' => 'setSellerLogo',
         'pharmacy' => 'setPharmacy',
@@ -446,6 +591,35 @@ class AllegroDetail implements ModelInterface, ArrayAccess, \JsonSerializable
         'rating' => 'getRating',
         'rating_count' => 'getRatingCount',
         'parameters' => 'getParameters',
+        'offer_status' => 'getOfferStatus',
+        'original_title' => 'getOriginalTitle',
+        'buy_now' => 'getBuyNow',
+        'buyer_count' => 'getBuyerCount',
+        'offer_count' => 'getOfferCount',
+        'product_offers_url' => 'getProductOffersUrl',
+        'dispatch_country' => 'getDispatchCountry',
+        'dispatch_country_name' => 'getDispatchCountryName',
+        'foreign_dispatch' => 'getForeignDispatch',
+        'handling_time_label' => 'getHandlingTimeLabel',
+        'cheapest_delivery_price' => 'getCheapestDeliveryPrice',
+        'price_with_delivery_label' => 'getPriceWithDeliveryLabel',
+        'warranty_period_label' => 'getWarrantyPeriodLabel',
+        'warranty_type_label' => 'getWarrantyTypeLabel',
+        'implied_warranty_period_label' => 'getImpliedWarrantyPeriodLabel',
+        'business_implied_warranty_period_label' => 'getBusinessImpliedWarrantyPeriodLabel',
+        'withdrawal_period_label' => 'getWithdrawalPeriodLabel',
+        'return_cost_label' => 'getReturnCostLabel',
+        'seller_company_verified' => 'getSellerCompanyVerified',
+        'seller_positive_count_last_year' => 'getSellerPositiveCountLastYear',
+        'seller_negative_count_last_year' => 'getSellerNegativeCountLastYear',
+        'seller_positive_percent_last_year' => 'getSellerPositivePercentLastYear',
+        'seller_negative_percent_last_year' => 'getSellerNegativePercentLastYear',
+        'started_at' => 'getStartedAt',
+        'started_utc' => 'getStartedUtc',
+        'ending_at' => 'getEndingAt',
+        'ending_utc' => 'getEndingUtc',
+        'ended_at' => 'getEndedAt',
+        'ended_utc' => 'getEndedUtc',
         'product_name' => 'getProductName',
         'seller_logo' => 'getSellerLogo',
         'pharmacy' => 'getPharmacy',
@@ -556,6 +730,35 @@ class AllegroDetail implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('rating', $data ?? [], null);
         $this->setIfExists('rating_count', $data ?? [], null);
         $this->setIfExists('parameters', $data ?? [], null);
+        $this->setIfExists('offer_status', $data ?? [], '');
+        $this->setIfExists('original_title', $data ?? [], '');
+        $this->setIfExists('buy_now', $data ?? [], null);
+        $this->setIfExists('buyer_count', $data ?? [], null);
+        $this->setIfExists('offer_count', $data ?? [], null);
+        $this->setIfExists('product_offers_url', $data ?? [], '');
+        $this->setIfExists('dispatch_country', $data ?? [], '');
+        $this->setIfExists('dispatch_country_name', $data ?? [], '');
+        $this->setIfExists('foreign_dispatch', $data ?? [], null);
+        $this->setIfExists('handling_time_label', $data ?? [], '');
+        $this->setIfExists('cheapest_delivery_price', $data ?? [], null);
+        $this->setIfExists('price_with_delivery_label', $data ?? [], '');
+        $this->setIfExists('warranty_period_label', $data ?? [], '');
+        $this->setIfExists('warranty_type_label', $data ?? [], '');
+        $this->setIfExists('implied_warranty_period_label', $data ?? [], '');
+        $this->setIfExists('business_implied_warranty_period_label', $data ?? [], '');
+        $this->setIfExists('withdrawal_period_label', $data ?? [], '');
+        $this->setIfExists('return_cost_label', $data ?? [], '');
+        $this->setIfExists('seller_company_verified', $data ?? [], null);
+        $this->setIfExists('seller_positive_count_last_year', $data ?? [], null);
+        $this->setIfExists('seller_negative_count_last_year', $data ?? [], null);
+        $this->setIfExists('seller_positive_percent_last_year', $data ?? [], null);
+        $this->setIfExists('seller_negative_percent_last_year', $data ?? [], null);
+        $this->setIfExists('started_at', $data ?? [], null);
+        $this->setIfExists('started_utc', $data ?? [], null);
+        $this->setIfExists('ending_at', $data ?? [], null);
+        $this->setIfExists('ending_utc', $data ?? [], null);
+        $this->setIfExists('ended_at', $data ?? [], null);
+        $this->setIfExists('ended_utc', $data ?? [], null);
         $this->setIfExists('product_name', $data ?? [], '');
         $this->setIfExists('seller_logo', $data ?? [], '');
         $this->setIfExists('pharmacy', $data ?? [], null);
@@ -1109,6 +1312,901 @@ class AllegroDetail implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable parameters cannot be null');
         }
         $this->container['parameters'] = $parameters;
+
+        return $this;
+    }
+
+    /**
+     * Gets offer_status
+     *
+     * @return string|null
+     */
+    public function getOfferStatus()
+    {
+        return $this->container['offer_status'];
+    }
+
+    /**
+     * Sets offer_status
+     *
+     * @param string|null $offer_status offer_status
+     *
+     * @return self
+     */
+    public function setOfferStatus($offer_status)
+    {
+        if (is_null($offer_status)) {
+            throw new \InvalidArgumentException('non-nullable offer_status cannot be null');
+        }
+        $this->container['offer_status'] = $offer_status;
+
+        return $this;
+    }
+
+    /**
+     * Gets original_title
+     *
+     * @return string|null
+     */
+    public function getOriginalTitle()
+    {
+        return $this->container['original_title'];
+    }
+
+    /**
+     * Sets original_title
+     *
+     * @param string|null $original_title original_title
+     *
+     * @return self
+     */
+    public function setOriginalTitle($original_title)
+    {
+        if (is_null($original_title)) {
+            throw new \InvalidArgumentException('non-nullable original_title cannot be null');
+        }
+        $this->container['original_title'] = $original_title;
+
+        return $this;
+    }
+
+    /**
+     * Gets buy_now
+     *
+     * @return bool|null
+     */
+    public function getBuyNow()
+    {
+        return $this->container['buy_now'];
+    }
+
+    /**
+     * Sets buy_now
+     *
+     * @param bool|null $buy_now buy_now
+     *
+     * @return self
+     */
+    public function setBuyNow($buy_now)
+    {
+        if (is_null($buy_now)) {
+            array_push($this->openAPINullablesSetToNull, 'buy_now');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('buy_now', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['buy_now'] = $buy_now;
+
+        return $this;
+    }
+
+    /**
+     * Gets buyer_count
+     *
+     * @return int|null
+     */
+    public function getBuyerCount()
+    {
+        return $this->container['buyer_count'];
+    }
+
+    /**
+     * Sets buyer_count
+     *
+     * @param int|null $buyer_count buyer_count
+     *
+     * @return self
+     */
+    public function setBuyerCount($buyer_count)
+    {
+        if (is_null($buyer_count)) {
+            array_push($this->openAPINullablesSetToNull, 'buyer_count');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('buyer_count', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['buyer_count'] = $buyer_count;
+
+        return $this;
+    }
+
+    /**
+     * Gets offer_count
+     *
+     * @return int|null
+     */
+    public function getOfferCount()
+    {
+        return $this->container['offer_count'];
+    }
+
+    /**
+     * Sets offer_count
+     *
+     * @param int|null $offer_count offer_count
+     *
+     * @return self
+     */
+    public function setOfferCount($offer_count)
+    {
+        if (is_null($offer_count)) {
+            array_push($this->openAPINullablesSetToNull, 'offer_count');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('offer_count', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['offer_count'] = $offer_count;
+
+        return $this;
+    }
+
+    /**
+     * Gets product_offers_url
+     *
+     * @return string|null
+     */
+    public function getProductOffersUrl()
+    {
+        return $this->container['product_offers_url'];
+    }
+
+    /**
+     * Sets product_offers_url
+     *
+     * @param string|null $product_offers_url product_offers_url
+     *
+     * @return self
+     */
+    public function setProductOffersUrl($product_offers_url)
+    {
+        if (is_null($product_offers_url)) {
+            throw new \InvalidArgumentException('non-nullable product_offers_url cannot be null');
+        }
+        $this->container['product_offers_url'] = $product_offers_url;
+
+        return $this;
+    }
+
+    /**
+     * Gets dispatch_country
+     *
+     * @return string|null
+     */
+    public function getDispatchCountry()
+    {
+        return $this->container['dispatch_country'];
+    }
+
+    /**
+     * Sets dispatch_country
+     *
+     * @param string|null $dispatch_country dispatch_country
+     *
+     * @return self
+     */
+    public function setDispatchCountry($dispatch_country)
+    {
+        if (is_null($dispatch_country)) {
+            throw new \InvalidArgumentException('non-nullable dispatch_country cannot be null');
+        }
+        $this->container['dispatch_country'] = $dispatch_country;
+
+        return $this;
+    }
+
+    /**
+     * Gets dispatch_country_name
+     *
+     * @return string|null
+     */
+    public function getDispatchCountryName()
+    {
+        return $this->container['dispatch_country_name'];
+    }
+
+    /**
+     * Sets dispatch_country_name
+     *
+     * @param string|null $dispatch_country_name dispatch_country_name
+     *
+     * @return self
+     */
+    public function setDispatchCountryName($dispatch_country_name)
+    {
+        if (is_null($dispatch_country_name)) {
+            throw new \InvalidArgumentException('non-nullable dispatch_country_name cannot be null');
+        }
+        $this->container['dispatch_country_name'] = $dispatch_country_name;
+
+        return $this;
+    }
+
+    /**
+     * Gets foreign_dispatch
+     *
+     * @return bool|null
+     */
+    public function getForeignDispatch()
+    {
+        return $this->container['foreign_dispatch'];
+    }
+
+    /**
+     * Sets foreign_dispatch
+     *
+     * @param bool|null $foreign_dispatch foreign_dispatch
+     *
+     * @return self
+     */
+    public function setForeignDispatch($foreign_dispatch)
+    {
+        if (is_null($foreign_dispatch)) {
+            array_push($this->openAPINullablesSetToNull, 'foreign_dispatch');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('foreign_dispatch', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['foreign_dispatch'] = $foreign_dispatch;
+
+        return $this;
+    }
+
+    /**
+     * Gets handling_time_label
+     *
+     * @return string|null
+     */
+    public function getHandlingTimeLabel()
+    {
+        return $this->container['handling_time_label'];
+    }
+
+    /**
+     * Sets handling_time_label
+     *
+     * @param string|null $handling_time_label handling_time_label
+     *
+     * @return self
+     */
+    public function setHandlingTimeLabel($handling_time_label)
+    {
+        if (is_null($handling_time_label)) {
+            throw new \InvalidArgumentException('non-nullable handling_time_label cannot be null');
+        }
+        $this->container['handling_time_label'] = $handling_time_label;
+
+        return $this;
+    }
+
+    /**
+     * Gets cheapest_delivery_price
+     *
+     * @return string|null
+     */
+    public function getCheapestDeliveryPrice()
+    {
+        return $this->container['cheapest_delivery_price'];
+    }
+
+    /**
+     * Sets cheapest_delivery_price
+     *
+     * @param string|null $cheapest_delivery_price cheapest_delivery_price
+     *
+     * @return self
+     */
+    public function setCheapestDeliveryPrice($cheapest_delivery_price)
+    {
+        if (is_null($cheapest_delivery_price)) {
+            array_push($this->openAPINullablesSetToNull, 'cheapest_delivery_price');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('cheapest_delivery_price', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['cheapest_delivery_price'] = $cheapest_delivery_price;
+
+        return $this;
+    }
+
+    /**
+     * Gets price_with_delivery_label
+     *
+     * @return string|null
+     */
+    public function getPriceWithDeliveryLabel()
+    {
+        return $this->container['price_with_delivery_label'];
+    }
+
+    /**
+     * Sets price_with_delivery_label
+     *
+     * @param string|null $price_with_delivery_label price_with_delivery_label
+     *
+     * @return self
+     */
+    public function setPriceWithDeliveryLabel($price_with_delivery_label)
+    {
+        if (is_null($price_with_delivery_label)) {
+            throw new \InvalidArgumentException('non-nullable price_with_delivery_label cannot be null');
+        }
+        $this->container['price_with_delivery_label'] = $price_with_delivery_label;
+
+        return $this;
+    }
+
+    /**
+     * Gets warranty_period_label
+     *
+     * @return string|null
+     */
+    public function getWarrantyPeriodLabel()
+    {
+        return $this->container['warranty_period_label'];
+    }
+
+    /**
+     * Sets warranty_period_label
+     *
+     * @param string|null $warranty_period_label warranty_period_label
+     *
+     * @return self
+     */
+    public function setWarrantyPeriodLabel($warranty_period_label)
+    {
+        if (is_null($warranty_period_label)) {
+            throw new \InvalidArgumentException('non-nullable warranty_period_label cannot be null');
+        }
+        $this->container['warranty_period_label'] = $warranty_period_label;
+
+        return $this;
+    }
+
+    /**
+     * Gets warranty_type_label
+     *
+     * @return string|null
+     */
+    public function getWarrantyTypeLabel()
+    {
+        return $this->container['warranty_type_label'];
+    }
+
+    /**
+     * Sets warranty_type_label
+     *
+     * @param string|null $warranty_type_label warranty_type_label
+     *
+     * @return self
+     */
+    public function setWarrantyTypeLabel($warranty_type_label)
+    {
+        if (is_null($warranty_type_label)) {
+            throw new \InvalidArgumentException('non-nullable warranty_type_label cannot be null');
+        }
+        $this->container['warranty_type_label'] = $warranty_type_label;
+
+        return $this;
+    }
+
+    /**
+     * Gets implied_warranty_period_label
+     *
+     * @return string|null
+     */
+    public function getImpliedWarrantyPeriodLabel()
+    {
+        return $this->container['implied_warranty_period_label'];
+    }
+
+    /**
+     * Sets implied_warranty_period_label
+     *
+     * @param string|null $implied_warranty_period_label implied_warranty_period_label
+     *
+     * @return self
+     */
+    public function setImpliedWarrantyPeriodLabel($implied_warranty_period_label)
+    {
+        if (is_null($implied_warranty_period_label)) {
+            throw new \InvalidArgumentException('non-nullable implied_warranty_period_label cannot be null');
+        }
+        $this->container['implied_warranty_period_label'] = $implied_warranty_period_label;
+
+        return $this;
+    }
+
+    /**
+     * Gets business_implied_warranty_period_label
+     *
+     * @return string|null
+     */
+    public function getBusinessImpliedWarrantyPeriodLabel()
+    {
+        return $this->container['business_implied_warranty_period_label'];
+    }
+
+    /**
+     * Sets business_implied_warranty_period_label
+     *
+     * @param string|null $business_implied_warranty_period_label business_implied_warranty_period_label
+     *
+     * @return self
+     */
+    public function setBusinessImpliedWarrantyPeriodLabel($business_implied_warranty_period_label)
+    {
+        if (is_null($business_implied_warranty_period_label)) {
+            throw new \InvalidArgumentException('non-nullable business_implied_warranty_period_label cannot be null');
+        }
+        $this->container['business_implied_warranty_period_label'] = $business_implied_warranty_period_label;
+
+        return $this;
+    }
+
+    /**
+     * Gets withdrawal_period_label
+     *
+     * @return string|null
+     */
+    public function getWithdrawalPeriodLabel()
+    {
+        return $this->container['withdrawal_period_label'];
+    }
+
+    /**
+     * Sets withdrawal_period_label
+     *
+     * @param string|null $withdrawal_period_label withdrawal_period_label
+     *
+     * @return self
+     */
+    public function setWithdrawalPeriodLabel($withdrawal_period_label)
+    {
+        if (is_null($withdrawal_period_label)) {
+            throw new \InvalidArgumentException('non-nullable withdrawal_period_label cannot be null');
+        }
+        $this->container['withdrawal_period_label'] = $withdrawal_period_label;
+
+        return $this;
+    }
+
+    /**
+     * Gets return_cost_label
+     *
+     * @return string|null
+     */
+    public function getReturnCostLabel()
+    {
+        return $this->container['return_cost_label'];
+    }
+
+    /**
+     * Sets return_cost_label
+     *
+     * @param string|null $return_cost_label return_cost_label
+     *
+     * @return self
+     */
+    public function setReturnCostLabel($return_cost_label)
+    {
+        if (is_null($return_cost_label)) {
+            throw new \InvalidArgumentException('non-nullable return_cost_label cannot be null');
+        }
+        $this->container['return_cost_label'] = $return_cost_label;
+
+        return $this;
+    }
+
+    /**
+     * Gets seller_company_verified
+     *
+     * @return bool|null
+     */
+    public function getSellerCompanyVerified()
+    {
+        return $this->container['seller_company_verified'];
+    }
+
+    /**
+     * Sets seller_company_verified
+     *
+     * @param bool|null $seller_company_verified seller_company_verified
+     *
+     * @return self
+     */
+    public function setSellerCompanyVerified($seller_company_verified)
+    {
+        if (is_null($seller_company_verified)) {
+            array_push($this->openAPINullablesSetToNull, 'seller_company_verified');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('seller_company_verified', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['seller_company_verified'] = $seller_company_verified;
+
+        return $this;
+    }
+
+    /**
+     * Gets seller_positive_count_last_year
+     *
+     * @return int|null
+     */
+    public function getSellerPositiveCountLastYear()
+    {
+        return $this->container['seller_positive_count_last_year'];
+    }
+
+    /**
+     * Sets seller_positive_count_last_year
+     *
+     * @param int|null $seller_positive_count_last_year seller_positive_count_last_year
+     *
+     * @return self
+     */
+    public function setSellerPositiveCountLastYear($seller_positive_count_last_year)
+    {
+        if (is_null($seller_positive_count_last_year)) {
+            array_push($this->openAPINullablesSetToNull, 'seller_positive_count_last_year');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('seller_positive_count_last_year', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['seller_positive_count_last_year'] = $seller_positive_count_last_year;
+
+        return $this;
+    }
+
+    /**
+     * Gets seller_negative_count_last_year
+     *
+     * @return int|null
+     */
+    public function getSellerNegativeCountLastYear()
+    {
+        return $this->container['seller_negative_count_last_year'];
+    }
+
+    /**
+     * Sets seller_negative_count_last_year
+     *
+     * @param int|null $seller_negative_count_last_year seller_negative_count_last_year
+     *
+     * @return self
+     */
+    public function setSellerNegativeCountLastYear($seller_negative_count_last_year)
+    {
+        if (is_null($seller_negative_count_last_year)) {
+            array_push($this->openAPINullablesSetToNull, 'seller_negative_count_last_year');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('seller_negative_count_last_year', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['seller_negative_count_last_year'] = $seller_negative_count_last_year;
+
+        return $this;
+    }
+
+    /**
+     * Gets seller_positive_percent_last_year
+     *
+     * @return float|null
+     */
+    public function getSellerPositivePercentLastYear()
+    {
+        return $this->container['seller_positive_percent_last_year'];
+    }
+
+    /**
+     * Sets seller_positive_percent_last_year
+     *
+     * @param float|null $seller_positive_percent_last_year seller_positive_percent_last_year
+     *
+     * @return self
+     */
+    public function setSellerPositivePercentLastYear($seller_positive_percent_last_year)
+    {
+        if (is_null($seller_positive_percent_last_year)) {
+            array_push($this->openAPINullablesSetToNull, 'seller_positive_percent_last_year');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('seller_positive_percent_last_year', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['seller_positive_percent_last_year'] = $seller_positive_percent_last_year;
+
+        return $this;
+    }
+
+    /**
+     * Gets seller_negative_percent_last_year
+     *
+     * @return float|null
+     */
+    public function getSellerNegativePercentLastYear()
+    {
+        return $this->container['seller_negative_percent_last_year'];
+    }
+
+    /**
+     * Sets seller_negative_percent_last_year
+     *
+     * @param float|null $seller_negative_percent_last_year seller_negative_percent_last_year
+     *
+     * @return self
+     */
+    public function setSellerNegativePercentLastYear($seller_negative_percent_last_year)
+    {
+        if (is_null($seller_negative_percent_last_year)) {
+            array_push($this->openAPINullablesSetToNull, 'seller_negative_percent_last_year');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('seller_negative_percent_last_year', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['seller_negative_percent_last_year'] = $seller_negative_percent_last_year;
+
+        return $this;
+    }
+
+    /**
+     * Gets started_at
+     *
+     * @return string|null
+     */
+    public function getStartedAt()
+    {
+        return $this->container['started_at'];
+    }
+
+    /**
+     * Sets started_at
+     *
+     * @param string|null $started_at started_at
+     *
+     * @return self
+     */
+    public function setStartedAt($started_at)
+    {
+        if (is_null($started_at)) {
+            array_push($this->openAPINullablesSetToNull, 'started_at');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('started_at', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['started_at'] = $started_at;
+
+        return $this;
+    }
+
+    /**
+     * Gets started_utc
+     *
+     * @return float|null
+     */
+    public function getStartedUtc()
+    {
+        return $this->container['started_utc'];
+    }
+
+    /**
+     * Sets started_utc
+     *
+     * @param float|null $started_utc started_utc
+     *
+     * @return self
+     */
+    public function setStartedUtc($started_utc)
+    {
+        if (is_null($started_utc)) {
+            array_push($this->openAPINullablesSetToNull, 'started_utc');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('started_utc', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['started_utc'] = $started_utc;
+
+        return $this;
+    }
+
+    /**
+     * Gets ending_at
+     *
+     * @return string|null
+     */
+    public function getEndingAt()
+    {
+        return $this->container['ending_at'];
+    }
+
+    /**
+     * Sets ending_at
+     *
+     * @param string|null $ending_at ending_at
+     *
+     * @return self
+     */
+    public function setEndingAt($ending_at)
+    {
+        if (is_null($ending_at)) {
+            array_push($this->openAPINullablesSetToNull, 'ending_at');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('ending_at', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['ending_at'] = $ending_at;
+
+        return $this;
+    }
+
+    /**
+     * Gets ending_utc
+     *
+     * @return float|null
+     */
+    public function getEndingUtc()
+    {
+        return $this->container['ending_utc'];
+    }
+
+    /**
+     * Sets ending_utc
+     *
+     * @param float|null $ending_utc ending_utc
+     *
+     * @return self
+     */
+    public function setEndingUtc($ending_utc)
+    {
+        if (is_null($ending_utc)) {
+            array_push($this->openAPINullablesSetToNull, 'ending_utc');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('ending_utc', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['ending_utc'] = $ending_utc;
+
+        return $this;
+    }
+
+    /**
+     * Gets ended_at
+     *
+     * @return string|null
+     */
+    public function getEndedAt()
+    {
+        return $this->container['ended_at'];
+    }
+
+    /**
+     * Sets ended_at
+     *
+     * @param string|null $ended_at ended_at
+     *
+     * @return self
+     */
+    public function setEndedAt($ended_at)
+    {
+        if (is_null($ended_at)) {
+            array_push($this->openAPINullablesSetToNull, 'ended_at');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('ended_at', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['ended_at'] = $ended_at;
+
+        return $this;
+    }
+
+    /**
+     * Gets ended_utc
+     *
+     * @return float|null
+     */
+    public function getEndedUtc()
+    {
+        return $this->container['ended_utc'];
+    }
+
+    /**
+     * Sets ended_utc
+     *
+     * @param float|null $ended_utc ended_utc
+     *
+     * @return self
+     */
+    public function setEndedUtc($ended_utc)
+    {
+        if (is_null($ended_utc)) {
+            array_push($this->openAPINullablesSetToNull, 'ended_utc');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('ended_utc', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['ended_utc'] = $ended_utc;
 
         return $this;
     }

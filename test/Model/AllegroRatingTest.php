@@ -80,6 +80,69 @@ class AllegroRatingTest extends TestCase
     }
 
     /**
+     * Test attribute "translated_comment"
+     */
+    public function testPropertyTranslatedComment()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "translation_language"
+     */
+    public function testPropertyTranslationLanguage()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "seller_reply"
+     */
+    public function testPropertySellerReply()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "edited_at"
+     */
+    public function testPropertyEditedAt()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "edited_utc"
+     */
+    public function testPropertyEditedUtc()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "exclusion_code"
+     */
+    public function testPropertyExclusionCode()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "exclusion_description"
+     */
+    public function testPropertyExclusionDescription()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "id"
      */
     public function testPropertyId()

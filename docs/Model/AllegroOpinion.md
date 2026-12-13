@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **body** | **string** |  |
 **published_at** | **string** |  |
 **published_utc** | **float** |  |
+**feature_mentions** | [**\ScrapeBadger\Model\AllegroFeatureMention[]**](AllegroFeatureMention.md) |  | [optional]
 **helpful_percent** | **float** |  | [optional]
 **unhelpful_percent** | **float** |  | [optional]
 **flags** | **string[]** |  |

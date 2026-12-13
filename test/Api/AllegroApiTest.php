@@ -120,6 +120,18 @@ class AllegroApiTest extends TestCase
     }
 
     /**
+     * Test case for allegroGetRepresentativeOffer
+     *
+     * Get representative offer.
+     *
+     */
+    public function testAllegroGetRepresentativeOffer()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for allegroGetSellerOffers
      *
      * Get seller offers.

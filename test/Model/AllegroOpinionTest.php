@@ -116,6 +116,15 @@ class AllegroOpinionTest extends TestCase
     }
 
     /**
+     * Test attribute "feature_mentions"
+     */
+    public function testPropertyFeatureMentions()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "helpful_percent"
      */
     public function testPropertyHelpfulPercent()

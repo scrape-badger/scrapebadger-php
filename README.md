@@ -176,6 +176,7 @@ Class | Method | HTTP request | Description
 *AllegroApi* | [**allegroGetOffer**](docs/Api/AllegroApi.md#allegrogetoffer) | **GET** /v1/allegro/offers/{offer_id} | Get offer
 *AllegroApi* | [**allegroGetProductOffers**](docs/Api/AllegroApi.md#allegrogetproductoffers) | **GET** /v1/allegro/products/{product}/offers | Get product offers
 *AllegroApi* | [**allegroGetProductReviews**](docs/Api/AllegroApi.md#allegrogetproductreviews) | **GET** /v1/allegro/offers/{offer_id}/reviews | Get product reviews
+*AllegroApi* | [**allegroGetRepresentativeOffer**](docs/Api/AllegroApi.md#allegrogetrepresentativeoffer) | **GET** /v1/allegro/products/{product_id}/representative-offer | Get representative offer
 *AllegroApi* | [**allegroGetSellerOffers**](docs/Api/AllegroApi.md#allegrogetselleroffers) | **GET** /v1/allegro/sellers/{login}/offers | Get seller offers
 *AllegroApi* | [**allegroGetSellerShop**](docs/Api/AllegroApi.md#allegrogetsellershop) | **GET** /v1/allegro/sellers/{login}/shop | Get seller shop
 *AllegroApi* | [**allegroGetSellerSummary**](docs/Api/AllegroApi.md#allegrogetsellersummary) | **GET** /v1/allegro/sellers/{login}/summary | Get seller summary
@@ -831,6 +832,7 @@ Class | Method | HTTP request | Description
 - [AllegroCategoryNode](docs/Model/AllegroCategoryNode.md)
 - [AllegroDetail](docs/Model/AllegroDetail.md)
 - [AllegroFeature](docs/Model/AllegroFeature.md)
+- [AllegroFeatureMention](docs/Model/AllegroFeatureMention.md)
 - [AllegroGalleryImage](docs/Model/AllegroGalleryImage.md)
 - [AllegroItem](docs/Model/AllegroItem.md)
 - [AllegroOpinion](docs/Model/AllegroOpinion.md)
@@ -840,6 +842,7 @@ Class | Method | HTTP request | Description
 - [AllegroRating](docs/Model/AllegroRating.md)
 - [AllegroRatingBucket](docs/Model/AllegroRatingBucket.md)
 - [AllegroRatings](docs/Model/AllegroRatings.md)
+- [AllegroRepresentativeOffer](docs/Model/AllegroRepresentativeOffer.md)
 - [AllegroReview](docs/Model/AllegroReview.md)
 - [AllegroReviews](docs/Model/AllegroReviews.md)
 - [AllegroSellerSummary](docs/Model/AllegroSellerSummary.md)

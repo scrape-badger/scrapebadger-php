@@ -61,6 +61,7 @@ class AllegroOpinion implements ModelInterface, ArrayAccess, \JsonSerializable
         'body' => 'string',
         'published_at' => 'string',
         'published_utc' => 'float',
+        'feature_mentions' => '\ScrapeBadger\Model\AllegroFeatureMention[]',
         'helpful_percent' => 'float',
         'unhelpful_percent' => 'float',
         'flags' => 'string[]',
@@ -90,6 +91,7 @@ class AllegroOpinion implements ModelInterface, ArrayAccess, \JsonSerializable
         'body' => null,
         'published_at' => null,
         'published_utc' => null,
+        'feature_mentions' => null,
         'helpful_percent' => null,
         'unhelpful_percent' => null,
         'flags' => null,
@@ -117,6 +119,7 @@ class AllegroOpinion implements ModelInterface, ArrayAccess, \JsonSerializable
         'body' => false,
         'published_at' => false,
         'published_utc' => false,
+        'feature_mentions' => false,
         'helpful_percent' => true,
         'unhelpful_percent' => true,
         'flags' => false,
@@ -224,6 +227,7 @@ class AllegroOpinion implements ModelInterface, ArrayAccess, \JsonSerializable
         'body' => 'body',
         'published_at' => 'published_at',
         'published_utc' => 'published_utc',
+        'feature_mentions' => 'feature_mentions',
         'helpful_percent' => 'helpful_percent',
         'unhelpful_percent' => 'unhelpful_percent',
         'flags' => 'flags',
@@ -251,6 +255,7 @@ class AllegroOpinion implements ModelInterface, ArrayAccess, \JsonSerializable
         'body' => 'setBody',
         'published_at' => 'setPublishedAt',
         'published_utc' => 'setPublishedUtc',
+        'feature_mentions' => 'setFeatureMentions',
         'helpful_percent' => 'setHelpfulPercent',
         'unhelpful_percent' => 'setUnhelpfulPercent',
         'flags' => 'setFlags',
@@ -278,6 +283,7 @@ class AllegroOpinion implements ModelInterface, ArrayAccess, \JsonSerializable
         'body' => 'getBody',
         'published_at' => 'getPublishedAt',
         'published_utc' => 'getPublishedUtc',
+        'feature_mentions' => 'getFeatureMentions',
         'helpful_percent' => 'getHelpfulPercent',
         'unhelpful_percent' => 'getUnhelpfulPercent',
         'flags' => 'getFlags',
@@ -356,6 +362,7 @@ class AllegroOpinion implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('body', $data ?? [], null);
         $this->setIfExists('published_at', $data ?? [], null);
         $this->setIfExists('published_utc', $data ?? [], null);
+        $this->setIfExists('feature_mentions', $data ?? [], null);
         $this->setIfExists('helpful_percent', $data ?? [], null);
         $this->setIfExists('unhelpful_percent', $data ?? [], null);
         $this->setIfExists('flags', $data ?? [], null);
@@ -570,6 +577,33 @@ class AllegroOpinion implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable published_utc cannot be null');
         }
         $this->container['published_utc'] = $published_utc;
+
+        return $this;
+    }
+
+    /**
+     * Gets feature_mentions
+     *
+     * @return \ScrapeBadger\Model\AllegroFeatureMention[]|null
+     */
+    public function getFeatureMentions()
+    {
+        return $this->container['feature_mentions'];
+    }
+
+    /**
+     * Sets feature_mentions
+     *
+     * @param \ScrapeBadger\Model\AllegroFeatureMention[]|null $feature_mentions feature_mentions
+     *
+     * @return self
+     */
+    public function setFeatureMentions($feature_mentions)
+    {
+        if (is_null($feature_mentions)) {
+            throw new \InvalidArgumentException('non-nullable feature_mentions cannot be null');
+        }
+        $this->container['feature_mentions'] = $feature_mentions;
 
         return $this;
     }

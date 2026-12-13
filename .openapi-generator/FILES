@@ -72,6 +72,7 @@ docs/Model/AllegroBreadcrumb.md
 docs/Model/AllegroCategoryNode.md
 docs/Model/AllegroDetail.md
 docs/Model/AllegroFeature.md
+docs/Model/AllegroFeatureMention.md
 docs/Model/AllegroGalleryImage.md
 docs/Model/AllegroItem.md
 docs/Model/AllegroOpinion.md
@@ -81,6 +82,7 @@ docs/Model/AllegroRatedOffer.md
 docs/Model/AllegroRating.md
 docs/Model/AllegroRatingBucket.md
 docs/Model/AllegroRatings.md
+docs/Model/AllegroRepresentativeOffer.md
 docs/Model/AllegroReview.md
 docs/Model/AllegroReviews.md
 docs/Model/AllegroSellerSummary.md
@@ -376,6 +378,7 @@ lib/Model/AllegroBreadcrumb.php
 lib/Model/AllegroCategoryNode.php
 lib/Model/AllegroDetail.php
 lib/Model/AllegroFeature.php
+lib/Model/AllegroFeatureMention.php
 lib/Model/AllegroGalleryImage.php
 lib/Model/AllegroItem.php
 lib/Model/AllegroOpinion.php
@@ -385,6 +388,7 @@ lib/Model/AllegroRatedOffer.php
 lib/Model/AllegroRating.php
 lib/Model/AllegroRatingBucket.php
 lib/Model/AllegroRatings.php
+lib/Model/AllegroRepresentativeOffer.php
 lib/Model/AllegroReview.php
 lib/Model/AllegroReviews.php
 lib/Model/AllegroSellerSummary.php
@@ -678,6 +682,7 @@ test/Model/AgentTrialInfoTest.php
 test/Model/AllegroBreadcrumbTest.php
 test/Model/AllegroCategoryNodeTest.php
 test/Model/AllegroDetailTest.php
+test/Model/AllegroFeatureMentionTest.php
 test/Model/AllegroFeatureTest.php
 test/Model/AllegroGalleryImageTest.php
 test/Model/AllegroItemTest.php
@@ -688,6 +693,7 @@ test/Model/AllegroRatedOfferTest.php
 test/Model/AllegroRatingBucketTest.php
 test/Model/AllegroRatingTest.php
 test/Model/AllegroRatingsTest.php
+test/Model/AllegroRepresentativeOfferTest.php
 test/Model/AllegroReviewTest.php
 test/Model/AllegroReviewsTest.php
 test/Model/AllegroSellerSummaryTest.php

@@ -69,6 +69,14 @@ class AllegroDetail implements ModelInterface, ArrayAccess, \JsonSerializable
         'rating' => 'float',
         'rating_count' => 'int',
         'parameters' => 'array<string,string[]>',
+        'product_name' => 'string',
+        'seller_logo' => 'string',
+        'pharmacy' => 'bool',
+        'auction' => 'bool',
+        'category_id' => 'string',
+        'category_name' => 'string',
+        'shipping_country' => 'string',
+        'gallery' => '\ScrapeBadger\Model\AllegroGalleryImage[]',
         'shipping_options' => '\ScrapeBadger\Model\AllegroShippingOption[]',
         'return_policy_url' => 'string',
         'return_policy_category' => 'string',
@@ -122,6 +130,14 @@ class AllegroDetail implements ModelInterface, ArrayAccess, \JsonSerializable
         'rating' => null,
         'rating_count' => null,
         'parameters' => null,
+        'product_name' => null,
+        'seller_logo' => null,
+        'pharmacy' => null,
+        'auction' => null,
+        'category_id' => null,
+        'category_name' => null,
+        'shipping_country' => null,
+        'gallery' => null,
         'shipping_options' => null,
         'return_policy_url' => null,
         'return_policy_category' => null,
@@ -173,6 +189,14 @@ class AllegroDetail implements ModelInterface, ArrayAccess, \JsonSerializable
         'rating' => true,
         'rating_count' => true,
         'parameters' => false,
+        'product_name' => false,
+        'seller_logo' => false,
+        'pharmacy' => true,
+        'auction' => true,
+        'category_id' => false,
+        'category_name' => false,
+        'shipping_country' => false,
+        'gallery' => false,
         'shipping_options' => false,
         'return_policy_url' => false,
         'return_policy_category' => false,
@@ -304,6 +328,14 @@ class AllegroDetail implements ModelInterface, ArrayAccess, \JsonSerializable
         'rating' => 'rating',
         'rating_count' => 'rating_count',
         'parameters' => 'parameters',
+        'product_name' => 'product_name',
+        'seller_logo' => 'seller_logo',
+        'pharmacy' => 'pharmacy',
+        'auction' => 'auction',
+        'category_id' => 'category_id',
+        'category_name' => 'category_name',
+        'shipping_country' => 'shipping_country',
+        'gallery' => 'gallery',
         'shipping_options' => 'shipping_options',
         'return_policy_url' => 'return_policy_url',
         'return_policy_category' => 'return_policy_category',
@@ -355,6 +387,14 @@ class AllegroDetail implements ModelInterface, ArrayAccess, \JsonSerializable
         'rating' => 'setRating',
         'rating_count' => 'setRatingCount',
         'parameters' => 'setParameters',
+        'product_name' => 'setProductName',
+        'seller_logo' => 'setSellerLogo',
+        'pharmacy' => 'setPharmacy',
+        'auction' => 'setAuction',
+        'category_id' => 'setCategoryId',
+        'category_name' => 'setCategoryName',
+        'shipping_country' => 'setShippingCountry',
+        'gallery' => 'setGallery',
         'shipping_options' => 'setShippingOptions',
         'return_policy_url' => 'setReturnPolicyUrl',
         'return_policy_category' => 'setReturnPolicyCategory',
@@ -406,6 +446,14 @@ class AllegroDetail implements ModelInterface, ArrayAccess, \JsonSerializable
         'rating' => 'getRating',
         'rating_count' => 'getRatingCount',
         'parameters' => 'getParameters',
+        'product_name' => 'getProductName',
+        'seller_logo' => 'getSellerLogo',
+        'pharmacy' => 'getPharmacy',
+        'auction' => 'getAuction',
+        'category_id' => 'getCategoryId',
+        'category_name' => 'getCategoryName',
+        'shipping_country' => 'getShippingCountry',
+        'gallery' => 'getGallery',
         'shipping_options' => 'getShippingOptions',
         'return_policy_url' => 'getReturnPolicyUrl',
         'return_policy_category' => 'getReturnPolicyCategory',
@@ -508,6 +556,14 @@ class AllegroDetail implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('rating', $data ?? [], null);
         $this->setIfExists('rating_count', $data ?? [], null);
         $this->setIfExists('parameters', $data ?? [], null);
+        $this->setIfExists('product_name', $data ?? [], '');
+        $this->setIfExists('seller_logo', $data ?? [], '');
+        $this->setIfExists('pharmacy', $data ?? [], null);
+        $this->setIfExists('auction', $data ?? [], null);
+        $this->setIfExists('category_id', $data ?? [], '');
+        $this->setIfExists('category_name', $data ?? [], '');
+        $this->setIfExists('shipping_country', $data ?? [], '');
+        $this->setIfExists('gallery', $data ?? [], null);
         $this->setIfExists('shipping_options', $data ?? [], null);
         $this->setIfExists('return_policy_url', $data ?? [], null);
         $this->setIfExists('return_policy_category', $data ?? [], null);
@@ -1053,6 +1109,236 @@ class AllegroDetail implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable parameters cannot be null');
         }
         $this->container['parameters'] = $parameters;
+
+        return $this;
+    }
+
+    /**
+     * Gets product_name
+     *
+     * @return string|null
+     */
+    public function getProductName()
+    {
+        return $this->container['product_name'];
+    }
+
+    /**
+     * Sets product_name
+     *
+     * @param string|null $product_name product_name
+     *
+     * @return self
+     */
+    public function setProductName($product_name)
+    {
+        if (is_null($product_name)) {
+            throw new \InvalidArgumentException('non-nullable product_name cannot be null');
+        }
+        $this->container['product_name'] = $product_name;
+
+        return $this;
+    }
+
+    /**
+     * Gets seller_logo
+     *
+     * @return string|null
+     */
+    public function getSellerLogo()
+    {
+        return $this->container['seller_logo'];
+    }
+
+    /**
+     * Sets seller_logo
+     *
+     * @param string|null $seller_logo seller_logo
+     *
+     * @return self
+     */
+    public function setSellerLogo($seller_logo)
+    {
+        if (is_null($seller_logo)) {
+            throw new \InvalidArgumentException('non-nullable seller_logo cannot be null');
+        }
+        $this->container['seller_logo'] = $seller_logo;
+
+        return $this;
+    }
+
+    /**
+     * Gets pharmacy
+     *
+     * @return bool|null
+     */
+    public function getPharmacy()
+    {
+        return $this->container['pharmacy'];
+    }
+
+    /**
+     * Sets pharmacy
+     *
+     * @param bool|null $pharmacy pharmacy
+     *
+     * @return self
+     */
+    public function setPharmacy($pharmacy)
+    {
+        if (is_null($pharmacy)) {
+            array_push($this->openAPINullablesSetToNull, 'pharmacy');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('pharmacy', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['pharmacy'] = $pharmacy;
+
+        return $this;
+    }
+
+    /**
+     * Gets auction
+     *
+     * @return bool|null
+     */
+    public function getAuction()
+    {
+        return $this->container['auction'];
+    }
+
+    /**
+     * Sets auction
+     *
+     * @param bool|null $auction auction
+     *
+     * @return self
+     */
+    public function setAuction($auction)
+    {
+        if (is_null($auction)) {
+            array_push($this->openAPINullablesSetToNull, 'auction');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('auction', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['auction'] = $auction;
+
+        return $this;
+    }
+
+    /**
+     * Gets category_id
+     *
+     * @return string|null
+     */
+    public function getCategoryId()
+    {
+        return $this->container['category_id'];
+    }
+
+    /**
+     * Sets category_id
+     *
+     * @param string|null $category_id category_id
+     *
+     * @return self
+     */
+    public function setCategoryId($category_id)
+    {
+        if (is_null($category_id)) {
+            throw new \InvalidArgumentException('non-nullable category_id cannot be null');
+        }
+        $this->container['category_id'] = $category_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets category_name
+     *
+     * @return string|null
+     */
+    public function getCategoryName()
+    {
+        return $this->container['category_name'];
+    }
+
+    /**
+     * Sets category_name
+     *
+     * @param string|null $category_name category_name
+     *
+     * @return self
+     */
+    public function setCategoryName($category_name)
+    {
+        if (is_null($category_name)) {
+            throw new \InvalidArgumentException('non-nullable category_name cannot be null');
+        }
+        $this->container['category_name'] = $category_name;
+
+        return $this;
+    }
+
+    /**
+     * Gets shipping_country
+     *
+     * @return string|null
+     */
+    public function getShippingCountry()
+    {
+        return $this->container['shipping_country'];
+    }
+
+    /**
+     * Sets shipping_country
+     *
+     * @param string|null $shipping_country shipping_country
+     *
+     * @return self
+     */
+    public function setShippingCountry($shipping_country)
+    {
+        if (is_null($shipping_country)) {
+            throw new \InvalidArgumentException('non-nullable shipping_country cannot be null');
+        }
+        $this->container['shipping_country'] = $shipping_country;
+
+        return $this;
+    }
+
+    /**
+     * Gets gallery
+     *
+     * @return \ScrapeBadger\Model\AllegroGalleryImage[]|null
+     */
+    public function getGallery()
+    {
+        return $this->container['gallery'];
+    }
+
+    /**
+     * Sets gallery
+     *
+     * @param \ScrapeBadger\Model\AllegroGalleryImage[]|null $gallery gallery
+     *
+     * @return self
+     */
+    public function setGallery($gallery)
+    {
+        if (is_null($gallery)) {
+            throw new \InvalidArgumentException('non-nullable gallery cannot be null');
+        }
+        $this->container['gallery'] = $gallery;
 
         return $this;
     }

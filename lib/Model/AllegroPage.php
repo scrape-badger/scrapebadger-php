@@ -57,6 +57,7 @@ class AllegroPage implements ModelInterface, ArrayAccess, \JsonSerializable
       * @var string[]
       */
     protected static $openAPITypes = [
+        'suggested_category_path' => '\ScrapeBadger\Model\AllegroCategoryNode[]',
         'search_phrase' => 'string',
         'order' => 'string',
         'available_count' => 'int',
@@ -80,6 +81,7 @@ class AllegroPage implements ModelInterface, ArrayAccess, \JsonSerializable
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
+        'suggested_category_path' => null,
         'search_phrase' => null,
         'order' => null,
         'available_count' => null,
@@ -101,6 +103,7 @@ class AllegroPage implements ModelInterface, ArrayAccess, \JsonSerializable
       * @var boolean[]
       */
     protected static array $openAPINullables = [
+        'suggested_category_path' => false,
         'search_phrase' => false,
         'order' => false,
         'available_count' => true,
@@ -202,6 +205,7 @@ class AllegroPage implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $attributeMap = [
+        'suggested_category_path' => 'suggested_category_path',
         'search_phrase' => 'search_phrase',
         'order' => 'order',
         'available_count' => 'available_count',
@@ -223,6 +227,7 @@ class AllegroPage implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $setters = [
+        'suggested_category_path' => 'setSuggestedCategoryPath',
         'search_phrase' => 'setSearchPhrase',
         'order' => 'setOrder',
         'available_count' => 'setAvailableCount',
@@ -244,6 +249,7 @@ class AllegroPage implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $getters = [
+        'suggested_category_path' => 'getSuggestedCategoryPath',
         'search_phrase' => 'getSearchPhrase',
         'order' => 'getOrder',
         'available_count' => 'getAvailableCount',
@@ -316,6 +322,7 @@ class AllegroPage implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     public function __construct(array $data = null)
     {
+        $this->setIfExists('suggested_category_path', $data ?? [], null);
         $this->setIfExists('search_phrase', $data ?? [], null);
         $this->setIfExists('order', $data ?? [], null);
         $this->setIfExists('available_count', $data ?? [], null);
@@ -411,6 +418,33 @@ class AllegroPage implements ModelInterface, ArrayAccess, \JsonSerializable
         return count($this->listInvalidProperties()) === 0;
     }
 
+
+    /**
+     * Gets suggested_category_path
+     *
+     * @return \ScrapeBadger\Model\AllegroCategoryNode[]|null
+     */
+    public function getSuggestedCategoryPath()
+    {
+        return $this->container['suggested_category_path'];
+    }
+
+    /**
+     * Sets suggested_category_path
+     *
+     * @param \ScrapeBadger\Model\AllegroCategoryNode[]|null $suggested_category_path Localized suggested category hierarchy, from root to leaf.
+     *
+     * @return self
+     */
+    public function setSuggestedCategoryPath($suggested_category_path)
+    {
+        if (is_null($suggested_category_path)) {
+            throw new \InvalidArgumentException('non-nullable suggested_category_path cannot be null');
+        }
+        $this->container['suggested_category_path'] = $suggested_category_path;
+
+        return $this;
+    }
 
     /**
      * Gets search_phrase

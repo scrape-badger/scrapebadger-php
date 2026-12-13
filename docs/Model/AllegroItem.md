@@ -16,6 +16,13 @@ Name | Type | Description | Notes
 **rating** | **float** |  |
 **rating_count** | **int** |  |
 **parameters** | **array<string,string[]>** |  |
+**large_image** | **string** |  | [optional] [default to '']
+**bundle_label** | **string** |  | [optional] [default to '']
+**variants_label** | **string** |  | [optional] [default to '']
+**dispatch_labels** | **string[]** |  | [optional]
+**smart_labels** | **string[]** |  | [optional]
+**energy_label_icon** | **string** |  | [optional] [default to '']
+**promotion_emphasized** | **bool** |  | [optional]
 **product_name** | **string** |  |
 **representative_offer_id** | **string** |  |
 **product_url** | **string** |  |

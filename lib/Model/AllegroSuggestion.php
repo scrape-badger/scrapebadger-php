@@ -57,6 +57,9 @@ class AllegroSuggestion implements ModelInterface, ArrayAccess, \JsonSerializabl
       * @var string[]
       */
     protected static $openAPITypes = [
+        'completion_text' => 'string',
+        'image_size' => 'string',
+        'image_aspect' => 'float',
         'group_type' => 'string',
         'display_type' => 'string',
         'query' => 'string',
@@ -74,6 +77,9 @@ class AllegroSuggestion implements ModelInterface, ArrayAccess, \JsonSerializabl
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
+        'completion_text' => null,
+        'image_size' => null,
+        'image_aspect' => null,
         'group_type' => null,
         'display_type' => null,
         'query' => null,
@@ -89,6 +95,9 @@ class AllegroSuggestion implements ModelInterface, ArrayAccess, \JsonSerializabl
       * @var boolean[]
       */
     protected static array $openAPINullables = [
+        'completion_text' => false,
+        'image_size' => false,
+        'image_aspect' => true,
         'group_type' => false,
         'display_type' => false,
         'query' => false,
@@ -184,6 +193,9 @@ class AllegroSuggestion implements ModelInterface, ArrayAccess, \JsonSerializabl
      * @var string[]
      */
     protected static $attributeMap = [
+        'completion_text' => 'completion_text',
+        'image_size' => 'image_size',
+        'image_aspect' => 'image_aspect',
         'group_type' => 'group_type',
         'display_type' => 'display_type',
         'query' => 'query',
@@ -199,6 +211,9 @@ class AllegroSuggestion implements ModelInterface, ArrayAccess, \JsonSerializabl
      * @var string[]
      */
     protected static $setters = [
+        'completion_text' => 'setCompletionText',
+        'image_size' => 'setImageSize',
+        'image_aspect' => 'setImageAspect',
         'group_type' => 'setGroupType',
         'display_type' => 'setDisplayType',
         'query' => 'setQuery',
@@ -214,6 +229,9 @@ class AllegroSuggestion implements ModelInterface, ArrayAccess, \JsonSerializabl
      * @var string[]
      */
     protected static $getters = [
+        'completion_text' => 'getCompletionText',
+        'image_size' => 'getImageSize',
+        'image_aspect' => 'getImageAspect',
         'group_type' => 'getGroupType',
         'display_type' => 'getDisplayType',
         'query' => 'getQuery',
@@ -280,6 +298,9 @@ class AllegroSuggestion implements ModelInterface, ArrayAccess, \JsonSerializabl
      */
     public function __construct(array $data = null)
     {
+        $this->setIfExists('completion_text', $data ?? [], '');
+        $this->setIfExists('image_size', $data ?? [], '');
+        $this->setIfExists('image_aspect', $data ?? [], null);
         $this->setIfExists('group_type', $data ?? [], null);
         $this->setIfExists('display_type', $data ?? [], null);
         $this->setIfExists('query', $data ?? [], null);
@@ -351,6 +372,94 @@ class AllegroSuggestion implements ModelInterface, ArrayAccess, \JsonSerializabl
         return count($this->listInvalidProperties()) === 0;
     }
 
+
+    /**
+     * Gets completion_text
+     *
+     * @return string|null
+     */
+    public function getCompletionText()
+    {
+        return $this->container['completion_text'];
+    }
+
+    /**
+     * Sets completion_text
+     *
+     * @param string|null $completion_text completion_text
+     *
+     * @return self
+     */
+    public function setCompletionText($completion_text)
+    {
+        if (is_null($completion_text)) {
+            throw new \InvalidArgumentException('non-nullable completion_text cannot be null');
+        }
+        $this->container['completion_text'] = $completion_text;
+
+        return $this;
+    }
+
+    /**
+     * Gets image_size
+     *
+     * @return string|null
+     */
+    public function getImageSize()
+    {
+        return $this->container['image_size'];
+    }
+
+    /**
+     * Sets image_size
+     *
+     * @param string|null $image_size image_size
+     *
+     * @return self
+     */
+    public function setImageSize($image_size)
+    {
+        if (is_null($image_size)) {
+            throw new \InvalidArgumentException('non-nullable image_size cannot be null');
+        }
+        $this->container['image_size'] = $image_size;
+
+        return $this;
+    }
+
+    /**
+     * Gets image_aspect
+     *
+     * @return float|null
+     */
+    public function getImageAspect()
+    {
+        return $this->container['image_aspect'];
+    }
+
+    /**
+     * Sets image_aspect
+     *
+     * @param float|null $image_aspect image_aspect
+     *
+     * @return self
+     */
+    public function setImageAspect($image_aspect)
+    {
+        if (is_null($image_aspect)) {
+            array_push($this->openAPINullablesSetToNull, 'image_aspect');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('image_aspect', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['image_aspect'] = $image_aspect;
+
+        return $this;
+    }
 
     /**
      * Gets group_type

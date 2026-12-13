@@ -188,6 +188,69 @@ class AllegroItemTest extends TestCase
     }
 
     /**
+     * Test attribute "large_image"
+     */
+    public function testPropertyLargeImage()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "bundle_label"
+     */
+    public function testPropertyBundleLabel()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "variants_label"
+     */
+    public function testPropertyVariantsLabel()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "dispatch_labels"
+     */
+    public function testPropertyDispatchLabels()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "smart_labels"
+     */
+    public function testPropertySmartLabels()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "energy_label_icon"
+     */
+    public function testPropertyEnergyLabelIcon()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "promotion_emphasized"
+     */
+    public function testPropertyPromotionEmphasized()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "product_name"
      */
     public function testPropertyProductName()

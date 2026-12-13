@@ -80,6 +80,15 @@ class AllegroPageTest extends TestCase
     }
 
     /**
+     * Test attribute "suggested_category_path"
+     */
+    public function testPropertySuggestedCategoryPath()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "search_phrase"
      */
     public function testPropertySearchPhrase()

@@ -4,6 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**completion_text** | **string** |  | [optional] [default to '']
+**image_size** | **string** |  | [optional] [default to '']
+**image_aspect** | **float** |  | [optional]
 **group_type** | **string** |  |
 **display_type** | **string** |  |
 **query** | **string** |  |

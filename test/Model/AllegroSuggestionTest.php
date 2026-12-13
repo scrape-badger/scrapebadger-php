@@ -80,6 +80,33 @@ class AllegroSuggestionTest extends TestCase
     }
 
     /**
+     * Test attribute "completion_text"
+     */
+    public function testPropertyCompletionText()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "image_size"
+     */
+    public function testPropertyImageSize()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "image_aspect"
+     */
+    public function testPropertyImageAspect()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "group_type"
      */
     public function testPropertyGroupType()

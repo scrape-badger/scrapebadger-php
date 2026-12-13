@@ -69,8 +69,10 @@ docs/Model/Address.md
 docs/Model/Age.md
 docs/Model/AgentTrialInfo.md
 docs/Model/AllegroBreadcrumb.md
+docs/Model/AllegroCategoryNode.md
 docs/Model/AllegroDetail.md
 docs/Model/AllegroFeature.md
+docs/Model/AllegroGalleryImage.md
 docs/Model/AllegroItem.md
 docs/Model/AllegroOpinion.md
 docs/Model/AllegroOpinions.md
@@ -371,8 +373,10 @@ lib/Model/Address.php
 lib/Model/Age.php
 lib/Model/AgentTrialInfo.php
 lib/Model/AllegroBreadcrumb.php
+lib/Model/AllegroCategoryNode.php
 lib/Model/AllegroDetail.php
 lib/Model/AllegroFeature.php
+lib/Model/AllegroGalleryImage.php
 lib/Model/AllegroItem.php
 lib/Model/AllegroOpinion.php
 lib/Model/AllegroOpinions.php
@@ -672,8 +676,10 @@ test/Model/AddressTest.php
 test/Model/AgeTest.php
 test/Model/AgentTrialInfoTest.php
 test/Model/AllegroBreadcrumbTest.php
+test/Model/AllegroCategoryNodeTest.php
 test/Model/AllegroDetailTest.php
 test/Model/AllegroFeatureTest.php
+test/Model/AllegroGalleryImageTest.php
 test/Model/AllegroItemTest.php
 test/Model/AllegroOpinionTest.php
 test/Model/AllegroOpinionsTest.php

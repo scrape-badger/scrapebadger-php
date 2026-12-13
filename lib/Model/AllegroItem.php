@@ -69,6 +69,13 @@ class AllegroItem implements ModelInterface, ArrayAccess, \JsonSerializable
         'rating' => 'float',
         'rating_count' => 'int',
         'parameters' => 'array<string,string[]>',
+        'large_image' => 'string',
+        'bundle_label' => 'string',
+        'variants_label' => 'string',
+        'dispatch_labels' => 'string[]',
+        'smart_labels' => 'string[]',
+        'energy_label_icon' => 'string',
+        'promotion_emphasized' => 'bool',
         'product_name' => 'string',
         'representative_offer_id' => 'string',
         'product_url' => 'string',
@@ -122,6 +129,13 @@ class AllegroItem implements ModelInterface, ArrayAccess, \JsonSerializable
         'rating' => null,
         'rating_count' => null,
         'parameters' => null,
+        'large_image' => null,
+        'bundle_label' => null,
+        'variants_label' => null,
+        'dispatch_labels' => null,
+        'smart_labels' => null,
+        'energy_label_icon' => null,
+        'promotion_emphasized' => null,
         'product_name' => null,
         'representative_offer_id' => null,
         'product_url' => null,
@@ -173,6 +187,13 @@ class AllegroItem implements ModelInterface, ArrayAccess, \JsonSerializable
         'rating' => true,
         'rating_count' => true,
         'parameters' => false,
+        'large_image' => false,
+        'bundle_label' => false,
+        'variants_label' => false,
+        'dispatch_labels' => false,
+        'smart_labels' => false,
+        'energy_label_icon' => false,
+        'promotion_emphasized' => true,
         'product_name' => false,
         'representative_offer_id' => false,
         'product_url' => false,
@@ -304,6 +325,13 @@ class AllegroItem implements ModelInterface, ArrayAccess, \JsonSerializable
         'rating' => 'rating',
         'rating_count' => 'rating_count',
         'parameters' => 'parameters',
+        'large_image' => 'large_image',
+        'bundle_label' => 'bundle_label',
+        'variants_label' => 'variants_label',
+        'dispatch_labels' => 'dispatch_labels',
+        'smart_labels' => 'smart_labels',
+        'energy_label_icon' => 'energy_label_icon',
+        'promotion_emphasized' => 'promotion_emphasized',
         'product_name' => 'product_name',
         'representative_offer_id' => 'representative_offer_id',
         'product_url' => 'product_url',
@@ -355,6 +383,13 @@ class AllegroItem implements ModelInterface, ArrayAccess, \JsonSerializable
         'rating' => 'setRating',
         'rating_count' => 'setRatingCount',
         'parameters' => 'setParameters',
+        'large_image' => 'setLargeImage',
+        'bundle_label' => 'setBundleLabel',
+        'variants_label' => 'setVariantsLabel',
+        'dispatch_labels' => 'setDispatchLabels',
+        'smart_labels' => 'setSmartLabels',
+        'energy_label_icon' => 'setEnergyLabelIcon',
+        'promotion_emphasized' => 'setPromotionEmphasized',
         'product_name' => 'setProductName',
         'representative_offer_id' => 'setRepresentativeOfferId',
         'product_url' => 'setProductUrl',
@@ -406,6 +441,13 @@ class AllegroItem implements ModelInterface, ArrayAccess, \JsonSerializable
         'rating' => 'getRating',
         'rating_count' => 'getRatingCount',
         'parameters' => 'getParameters',
+        'large_image' => 'getLargeImage',
+        'bundle_label' => 'getBundleLabel',
+        'variants_label' => 'getVariantsLabel',
+        'dispatch_labels' => 'getDispatchLabels',
+        'smart_labels' => 'getSmartLabels',
+        'energy_label_icon' => 'getEnergyLabelIcon',
+        'promotion_emphasized' => 'getPromotionEmphasized',
         'product_name' => 'getProductName',
         'representative_offer_id' => 'getRepresentativeOfferId',
         'product_url' => 'getProductUrl',
@@ -508,6 +550,13 @@ class AllegroItem implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('rating', $data ?? [], null);
         $this->setIfExists('rating_count', $data ?? [], null);
         $this->setIfExists('parameters', $data ?? [], null);
+        $this->setIfExists('large_image', $data ?? [], '');
+        $this->setIfExists('bundle_label', $data ?? [], '');
+        $this->setIfExists('variants_label', $data ?? [], '');
+        $this->setIfExists('dispatch_labels', $data ?? [], null);
+        $this->setIfExists('smart_labels', $data ?? [], null);
+        $this->setIfExists('energy_label_icon', $data ?? [], '');
+        $this->setIfExists('promotion_emphasized', $data ?? [], null);
         $this->setIfExists('product_name', $data ?? [], null);
         $this->setIfExists('representative_offer_id', $data ?? [], null);
         $this->setIfExists('product_url', $data ?? [], null);
@@ -1053,6 +1102,202 @@ class AllegroItem implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable parameters cannot be null');
         }
         $this->container['parameters'] = $parameters;
+
+        return $this;
+    }
+
+    /**
+     * Gets large_image
+     *
+     * @return string|null
+     */
+    public function getLargeImage()
+    {
+        return $this->container['large_image'];
+    }
+
+    /**
+     * Sets large_image
+     *
+     * @param string|null $large_image large_image
+     *
+     * @return self
+     */
+    public function setLargeImage($large_image)
+    {
+        if (is_null($large_image)) {
+            throw new \InvalidArgumentException('non-nullable large_image cannot be null');
+        }
+        $this->container['large_image'] = $large_image;
+
+        return $this;
+    }
+
+    /**
+     * Gets bundle_label
+     *
+     * @return string|null
+     */
+    public function getBundleLabel()
+    {
+        return $this->container['bundle_label'];
+    }
+
+    /**
+     * Sets bundle_label
+     *
+     * @param string|null $bundle_label bundle_label
+     *
+     * @return self
+     */
+    public function setBundleLabel($bundle_label)
+    {
+        if (is_null($bundle_label)) {
+            throw new \InvalidArgumentException('non-nullable bundle_label cannot be null');
+        }
+        $this->container['bundle_label'] = $bundle_label;
+
+        return $this;
+    }
+
+    /**
+     * Gets variants_label
+     *
+     * @return string|null
+     */
+    public function getVariantsLabel()
+    {
+        return $this->container['variants_label'];
+    }
+
+    /**
+     * Sets variants_label
+     *
+     * @param string|null $variants_label variants_label
+     *
+     * @return self
+     */
+    public function setVariantsLabel($variants_label)
+    {
+        if (is_null($variants_label)) {
+            throw new \InvalidArgumentException('non-nullable variants_label cannot be null');
+        }
+        $this->container['variants_label'] = $variants_label;
+
+        return $this;
+    }
+
+    /**
+     * Gets dispatch_labels
+     *
+     * @return string[]|null
+     */
+    public function getDispatchLabels()
+    {
+        return $this->container['dispatch_labels'];
+    }
+
+    /**
+     * Sets dispatch_labels
+     *
+     * @param string[]|null $dispatch_labels dispatch_labels
+     *
+     * @return self
+     */
+    public function setDispatchLabels($dispatch_labels)
+    {
+        if (is_null($dispatch_labels)) {
+            throw new \InvalidArgumentException('non-nullable dispatch_labels cannot be null');
+        }
+        $this->container['dispatch_labels'] = $dispatch_labels;
+
+        return $this;
+    }
+
+    /**
+     * Gets smart_labels
+     *
+     * @return string[]|null
+     */
+    public function getSmartLabels()
+    {
+        return $this->container['smart_labels'];
+    }
+
+    /**
+     * Sets smart_labels
+     *
+     * @param string[]|null $smart_labels smart_labels
+     *
+     * @return self
+     */
+    public function setSmartLabels($smart_labels)
+    {
+        if (is_null($smart_labels)) {
+            throw new \InvalidArgumentException('non-nullable smart_labels cannot be null');
+        }
+        $this->container['smart_labels'] = $smart_labels;
+
+        return $this;
+    }
+
+    /**
+     * Gets energy_label_icon
+     *
+     * @return string|null
+     */
+    public function getEnergyLabelIcon()
+    {
+        return $this->container['energy_label_icon'];
+    }
+
+    /**
+     * Sets energy_label_icon
+     *
+     * @param string|null $energy_label_icon energy_label_icon
+     *
+     * @return self
+     */
+    public function setEnergyLabelIcon($energy_label_icon)
+    {
+        if (is_null($energy_label_icon)) {
+            throw new \InvalidArgumentException('non-nullable energy_label_icon cannot be null');
+        }
+        $this->container['energy_label_icon'] = $energy_label_icon;
+
+        return $this;
+    }
+
+    /**
+     * Gets promotion_emphasized
+     *
+     * @return bool|null
+     */
+    public function getPromotionEmphasized()
+    {
+        return $this->container['promotion_emphasized'];
+    }
+
+    /**
+     * Sets promotion_emphasized
+     *
+     * @param bool|null $promotion_emphasized promotion_emphasized
+     *
+     * @return self
+     */
+    public function setPromotionEmphasized($promotion_emphasized)
+    {
+        if (is_null($promotion_emphasized)) {
+            array_push($this->openAPINullablesSetToNull, 'promotion_emphasized');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('promotion_emphasized', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['promotion_emphasized'] = $promotion_emphasized;
 
         return $this;
     }

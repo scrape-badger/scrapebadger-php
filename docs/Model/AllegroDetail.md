@@ -16,6 +16,14 @@ Name | Type | Description | Notes
 **rating** | **float** |  |
 **rating_count** | **int** |  |
 **parameters** | **array<string,string[]>** |  |
+**product_name** | **string** |  | [optional] [default to '']
+**seller_logo** | **string** |  | [optional] [default to '']
+**pharmacy** | **bool** |  | [optional]
+**auction** | **bool** |  | [optional]
+**category_id** | **string** |  | [optional] [default to '']
+**category_name** | **string** |  | [optional] [default to '']
+**shipping_country** | **string** |  | [optional] [default to '']
+**gallery** | [**\ScrapeBadger\Model\AllegroGalleryImage[]**](AllegroGalleryImage.md) |  | [optional]
 **shipping_options** | [**\ScrapeBadger\Model\AllegroShippingOption[]**](AllegroShippingOption.md) |  |
 **return_policy_url** | **string** |  |
 **return_policy_category** | **string** |  |

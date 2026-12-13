@@ -61,6 +61,8 @@ class AllegroOpinion implements ModelInterface, ArrayAccess, \JsonSerializable
         'body' => 'string',
         'published_at' => 'string',
         'published_utc' => 'float',
+        'helpful_percent' => 'float',
+        'unhelpful_percent' => 'float',
         'flags' => 'string[]',
         'translated_body' => 'string',
         'translated_pros' => 'string',
@@ -88,6 +90,8 @@ class AllegroOpinion implements ModelInterface, ArrayAccess, \JsonSerializable
         'body' => null,
         'published_at' => null,
         'published_utc' => null,
+        'helpful_percent' => null,
+        'unhelpful_percent' => null,
         'flags' => null,
         'translated_body' => null,
         'translated_pros' => null,
@@ -113,6 +117,8 @@ class AllegroOpinion implements ModelInterface, ArrayAccess, \JsonSerializable
         'body' => false,
         'published_at' => false,
         'published_utc' => false,
+        'helpful_percent' => true,
+        'unhelpful_percent' => true,
         'flags' => false,
         'translated_body' => false,
         'translated_pros' => false,
@@ -218,6 +224,8 @@ class AllegroOpinion implements ModelInterface, ArrayAccess, \JsonSerializable
         'body' => 'body',
         'published_at' => 'published_at',
         'published_utc' => 'published_utc',
+        'helpful_percent' => 'helpful_percent',
+        'unhelpful_percent' => 'unhelpful_percent',
         'flags' => 'flags',
         'translated_body' => 'translated_body',
         'translated_pros' => 'translated_pros',
@@ -243,6 +251,8 @@ class AllegroOpinion implements ModelInterface, ArrayAccess, \JsonSerializable
         'body' => 'setBody',
         'published_at' => 'setPublishedAt',
         'published_utc' => 'setPublishedUtc',
+        'helpful_percent' => 'setHelpfulPercent',
+        'unhelpful_percent' => 'setUnhelpfulPercent',
         'flags' => 'setFlags',
         'translated_body' => 'setTranslatedBody',
         'translated_pros' => 'setTranslatedPros',
@@ -268,6 +278,8 @@ class AllegroOpinion implements ModelInterface, ArrayAccess, \JsonSerializable
         'body' => 'getBody',
         'published_at' => 'getPublishedAt',
         'published_utc' => 'getPublishedUtc',
+        'helpful_percent' => 'getHelpfulPercent',
+        'unhelpful_percent' => 'getUnhelpfulPercent',
         'flags' => 'getFlags',
         'translated_body' => 'getTranslatedBody',
         'translated_pros' => 'getTranslatedPros',
@@ -344,6 +356,8 @@ class AllegroOpinion implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('body', $data ?? [], null);
         $this->setIfExists('published_at', $data ?? [], null);
         $this->setIfExists('published_utc', $data ?? [], null);
+        $this->setIfExists('helpful_percent', $data ?? [], null);
+        $this->setIfExists('unhelpful_percent', $data ?? [], null);
         $this->setIfExists('flags', $data ?? [], null);
         $this->setIfExists('translated_body', $data ?? [], null);
         $this->setIfExists('translated_pros', $data ?? [], null);
@@ -556,6 +570,74 @@ class AllegroOpinion implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable published_utc cannot be null');
         }
         $this->container['published_utc'] = $published_utc;
+
+        return $this;
+    }
+
+    /**
+     * Gets helpful_percent
+     *
+     * @return float|null
+     */
+    public function getHelpfulPercent()
+    {
+        return $this->container['helpful_percent'];
+    }
+
+    /**
+     * Sets helpful_percent
+     *
+     * @param float|null $helpful_percent helpful_percent
+     *
+     * @return self
+     */
+    public function setHelpfulPercent($helpful_percent)
+    {
+        if (is_null($helpful_percent)) {
+            array_push($this->openAPINullablesSetToNull, 'helpful_percent');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('helpful_percent', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['helpful_percent'] = $helpful_percent;
+
+        return $this;
+    }
+
+    /**
+     * Gets unhelpful_percent
+     *
+     * @return float|null
+     */
+    public function getUnhelpfulPercent()
+    {
+        return $this->container['unhelpful_percent'];
+    }
+
+    /**
+     * Sets unhelpful_percent
+     *
+     * @param float|null $unhelpful_percent unhelpful_percent
+     *
+     * @return self
+     */
+    public function setUnhelpfulPercent($unhelpful_percent)
+    {
+        if (is_null($unhelpful_percent)) {
+            array_push($this->openAPINullablesSetToNull, 'unhelpful_percent');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('unhelpful_percent', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['unhelpful_percent'] = $unhelpful_percent;
 
         return $this;
     }

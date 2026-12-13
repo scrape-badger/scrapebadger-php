@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**suggested_category_path** | [**\ScrapeBadger\Model\AllegroCategoryNode[]**](AllegroCategoryNode.md) | Localized suggested category hierarchy, from root to leaf. | [optional]
 **search_phrase** | **string** |  |
 **order** | **string** |  |
 **available_count** | **int** |  |

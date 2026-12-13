@@ -188,6 +188,78 @@ class AllegroDetailTest extends TestCase
     }
 
     /**
+     * Test attribute "product_name"
+     */
+    public function testPropertyProductName()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "seller_logo"
+     */
+    public function testPropertySellerLogo()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "pharmacy"
+     */
+    public function testPropertyPharmacy()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "auction"
+     */
+    public function testPropertyAuction()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "category_id"
+     */
+    public function testPropertyCategoryId()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "category_name"
+     */
+    public function testPropertyCategoryName()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "shipping_country"
+     */
+    public function testPropertyShippingCountry()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "gallery"
+     */
+    public function testPropertyGallery()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "shipping_options"
      */
     public function testPropertyShippingOptions()

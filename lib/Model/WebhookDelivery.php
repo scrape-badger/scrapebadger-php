@@ -431,7 +431,7 @@ class WebhookDelivery implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets endpoint
      *
-     * @param string $endpoint Path of the call, e.g. `/v1/perplexity/ask` (never its query).
+     * @param string $endpoint Path of the call, e.g. `/v1/chatgpt/ask` (never its query).
      *
      * @return self
      */

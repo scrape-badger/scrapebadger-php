@@ -41,7 +41,6 @@ docs/Api/LinkedInApi.md
 docs/Api/LoopNetApi.md
 docs/Api/MetaAiApi.md
 docs/Api/NaverApi.md
-docs/Api/PerplexityApi.md
 docs/Api/QuoteApi.md
 docs/Api/RealtorApi.md
 docs/Api/RedditApi.md
@@ -345,7 +344,6 @@ lib/Api/LinkedInApi.php
 lib/Api/LoopNetApi.php
 lib/Api/MetaAiApi.php
 lib/Api/NaverApi.php
-lib/Api/PerplexityApi.php
 lib/Api/QuoteApi.php
 lib/Api/RealtorApi.php
 lib/Api/RedditApi.php
@@ -654,7 +652,6 @@ test/Api/LinkedInApiTest.php
 test/Api/LoopNetApiTest.php
 test/Api/MetaAiApiTest.php
 test/Api/NaverApiTest.php
-test/Api/PerplexityApiTest.php
 test/Api/QuoteApiTest.php
 test/Api/RealtorApiTest.php
 test/Api/RedditApiTest.php

@@ -47,7 +47,6 @@ docs/Api/RedditApi.md
 docs/Api/RedfinApi.md
 docs/Api/RequestsApi.md
 docs/Api/ResultsApi.md
-docs/Api/RufusApi.md
 docs/Api/TargetApi.md
 docs/Api/TikTokApi.md
 docs/Api/TrustpilotApi.md
@@ -244,7 +243,6 @@ docs/Model/Review.md
 docs/Model/Review1.md
 docs/Model/ReviewResponse.md
 docs/Model/ReviewsResponse.md
-docs/Model/RufusAskRequest.md
 docs/Model/ScreenshotRequest.md
 docs/Model/SearchBusiness.md
 docs/Model/Searchterm.md
@@ -350,7 +348,6 @@ lib/Api/RedditApi.php
 lib/Api/RedfinApi.php
 lib/Api/RequestsApi.php
 lib/Api/ResultsApi.php
-lib/Api/RufusApi.php
 lib/Api/TargetApi.php
 lib/Api/TikTokApi.php
 lib/Api/TrustpilotApi.php
@@ -551,7 +548,6 @@ lib/Model/Review.php
 lib/Model/Review1.php
 lib/Model/ReviewResponse.php
 lib/Model/ReviewsResponse.php
-lib/Model/RufusAskRequest.php
 lib/Model/ScreenshotRequest.php
 lib/Model/SearchBusiness.php
 lib/Model/Searchterm.php
@@ -658,7 +654,6 @@ test/Api/RedditApiTest.php
 test/Api/RedfinApiTest.php
 test/Api/RequestsApiTest.php
 test/Api/ResultsApiTest.php
-test/Api/RufusApiTest.php
 test/Api/TargetApiTest.php
 test/Api/TikTokApiTest.php
 test/Api/TrustpilotApiTest.php
@@ -855,7 +850,6 @@ test/Model/Review1Test.php
 test/Model/ReviewResponseTest.php
 test/Model/ReviewTest.php
 test/Model/ReviewsResponseTest.php
-test/Model/RufusAskRequestTest.php
 test/Model/ScreenshotRequestTest.php
 test/Model/SearchBusinessTest.php
 test/Model/SearchtermTest.php

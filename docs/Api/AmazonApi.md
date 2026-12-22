@@ -474,7 +474,7 @@ amazonGetProductReviews($asin, $domain, $page, $sort_by, $star, $verified_only, 
 
 Get product reviews
 
-Customer reviews for an ASIN, filtered, sorted and paginated.  ``mode=public`` (the default) returns the reviews shown on the product page: a subset of the full history (``ratings_total`` reports the true total). ``pagination`` gives the filtered count and the last page, so paging past it returns an empty list. When Amazon shows a product's reviews only to signed-in visitors the answer is an unbilled 422 ``reviews_require_sign_in`` (not a temporary block: retrying will not help), never an empty 200; on amazon.com Amazon currently does this for most products. An unrecognised ``star`` or ``sort_by`` is rejected with 422 rather than silently answered with unfiltered reviews.  ``mode=full`` collects the deeper review history across Amazon's review pages until Amazon shows no new reviews; ``max_pages``, ``per_star`` and ``limit`` bound it. It is not available on every marketplace (an unsupported one answers 503). With ``woot_offer`` (amazon.com only) the reviews on that woot.com offer page are merged in, deduplicated by review id. The same filter, sort and pagination contract applies to the collected set. When no reviews could be read the answer is a 503 (not billed; retry later), never an empty 200 that reads as \"no reviews\".
+Public customer reviews for an ASIN, filtered, sorted and paginated.  Only public reviews: the reviews Amazon shows on the product page to visitors who are not signed in. That is the top reviews from the marketplace and, where Amazon shows them, top reviews from other countries (``is_global_review`` true, with ``review_country``). Every answer says so with ``public_reviews_only: true`` and a ``note``. ``rating``, ``ratings_total`` and ``rating_breakdown`` cover all of the product's ratings, so ``ratings_total`` is usually far larger than the number of reviews returned. ``star``, ``verified_only``, ``media_only``, ``sort_by`` and ``page`` apply to the public reviews; ``pagination`` gives the filtered count and the last page, so paging past it returns an empty list. When Amazon shows a product's reviews only to signed-in visitors the answer is an unbilled 422 ``reviews_require_sign_in`` (not a temporary block: retrying will not help), never an empty 200; on amazon.com Amazon currently does this for most products. An unrecognised ``star`` or ``sort_by`` is rejected with 422 rather than silently answered with unfiltered reviews.  ``mode=full``, the deeper review history, is no longer available: it answers an unbilled 422 ``mode_unavailable``. ``max_pages``, ``per_star``, ``limit`` and ``woot_offer`` belonged to it and are ignored.
 
 ### Example
 
@@ -502,11 +502,11 @@ $sort_by = 'helpful'; // string | helpful | recent
 $star = 'star_example'; // string | 1-5 | one_star..five_star | positive | critical | all_stars
 $verified_only = false; // bool
 $media_only = false; // bool
-$mode = 'public'; // string | public: the reviews shown on the product page (fast; a subset) | full: the deeper review history, collected across Amazon's review pages (slower)
-$max_pages = 10; // int | full mode: pages to walk per star sweep
-$per_star = false; // bool | full mode: sweep each star filter and merge + dedupe
-$limit = 56; // int | full mode: stop at this many distinct reviews
-$woot_offer = 'woot_offer_example'; // string | full mode, amazon.com only: URL (or slug) of a current woot.com offer page for the same product. Its reviews are merged in, deduplicated by review id.
+$mode = 'public'; // string | public: the reviews Amazon shows on the product page to visitors who are not signed in | full: no longer available (an unbilled 422 mode_unavailable)
+$max_pages = 10; // int | Ignored (belonged to mode=full, no longer available)
+$per_star = false; // bool | Ignored (belonged to mode=full, no longer available)
+$limit = 56; // int | Ignored (belonged to mode=full, no longer available)
+$woot_offer = 'woot_offer_example'; // string | Ignored (belonged to mode=full, no longer available)
 $prefer = respond-async, wait=25; // string | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait.
 $x_callback_url = 'x_callback_url_example'; // string | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`.
 $idempotency_key = 'idempotency_key_example'; // string | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`.
@@ -534,11 +534,11 @@ try {
 | **star** | **string**| 1-5 | one_star..five_star | positive | critical | all_stars | [optional] |
 | **verified_only** | **bool**|  | [optional] [default to false] |
 | **media_only** | **bool**|  | [optional] [default to false] |
-| **mode** | **string**| public: the reviews shown on the product page (fast; a subset) | full: the deeper review history, collected across Amazon&#39;s review pages (slower) | [optional] [default to &#39;public&#39;] |
-| **max_pages** | **int**| full mode: pages to walk per star sweep | [optional] [default to 10] |
-| **per_star** | **bool**| full mode: sweep each star filter and merge + dedupe | [optional] [default to false] |
-| **limit** | **int**| full mode: stop at this many distinct reviews | [optional] |
-| **woot_offer** | **string**| full mode, amazon.com only: URL (or slug) of a current woot.com offer page for the same product. Its reviews are merged in, deduplicated by review id. | [optional] |
+| **mode** | **string**| public: the reviews Amazon shows on the product page to visitors who are not signed in | full: no longer available (an unbilled 422 mode_unavailable) | [optional] [default to &#39;public&#39;] |
+| **max_pages** | **int**| Ignored (belonged to mode&#x3D;full, no longer available) | [optional] [default to 10] |
+| **per_star** | **bool**| Ignored (belonged to mode&#x3D;full, no longer available) | [optional] [default to false] |
+| **limit** | **int**| Ignored (belonged to mode&#x3D;full, no longer available) | [optional] |
+| **woot_offer** | **string**| Ignored (belonged to mode&#x3D;full, no longer available) | [optional] |
 | **prefer** | **string**| &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. | [optional] |
 | **x_callback_url** | **string**| An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. | [optional] |
 | **idempotency_key** | **string**| 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;. | [optional] |

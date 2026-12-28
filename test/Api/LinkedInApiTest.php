@@ -144,6 +144,18 @@ class LinkedInApiTest extends TestCase
     }
 
     /**
+     * Test case for linkedinGetPeopleWhoWorkAtACompany
+     *
+     * Get people who work at a company.
+     *
+     */
+    public function testLinkedinGetPeopleWhoWorkAtACompany()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for linkedinGetPublicProfile
      *
      * Get public profile.

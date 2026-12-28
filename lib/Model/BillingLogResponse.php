@@ -80,10 +80,10 @@ class BillingLogResponse implements ModelInterface, ArrayAccess, \JsonSerializab
         'monitor_id' => null,
         'monitor_name' => null,
         'billed_at' => 'date-time',
-        'num_accounts' => null,
-        'credits_deducted' => null,
+        'num_accounts' => 'int64',
+        'credits_deducted' => 'double',
         'tier_label' => null,
-        'rate_applied' => null
+        'rate_applied' => 'double'
     ];
 
     /**

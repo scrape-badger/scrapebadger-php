@@ -59,7 +59,7 @@ class BatchItem implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPITypes = [
         'method' => 'string',
         'path' => 'string',
-        'query' => 'array<string,\ScrapeBadger\Model\BatchItemQueryValue>'
+        'query' => 'array<string,mixed>'
     ];
 
     /**
@@ -403,7 +403,7 @@ class BatchItem implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets query
      *
-     * @return array<string,\ScrapeBadger\Model\BatchItemQueryValue>|null
+     * @return array<string,mixed>|null
      */
     public function getQuery()
     {
@@ -413,7 +413,7 @@ class BatchItem implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets query
      *
-     * @param array<string,\ScrapeBadger\Model\BatchItemQueryValue>|null $query query
+     * @param array<string,mixed>|null $query query
      *
      * @return self
      */

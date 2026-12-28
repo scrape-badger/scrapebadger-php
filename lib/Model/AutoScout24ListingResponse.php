@@ -74,7 +74,7 @@ class AutoScout24ListingResponse implements ModelInterface, ArrayAccess, \JsonSe
         'market' => null,
         'source_url' => null,
         'listing' => null,
-        'latency_ms' => null
+        'latency_ms' => 'int64'
     ];
 
     /**

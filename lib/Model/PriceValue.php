@@ -69,7 +69,7 @@ class PriceValue implements ModelInterface, ArrayAccess, \JsonSerializable
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
-        'value' => null,
+        'value' => 'double',
         'text' => null
     ];
 

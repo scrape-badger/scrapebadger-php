@@ -61,7 +61,7 @@ class ExtractRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'wait_for' => 'string',
         'country' => 'string',
         'proxy_tier' => 'string',
-        'extract_rules' => 'array<string,\ScrapeBadger\Model\ExtractRequestExtractRulesValue>',
+        'extract_rules' => 'array<string,mixed>',
         'ai_extract_rules' => 'array<string,string>',
         'ai_query' => 'string',
         'render_js' => 'bool'
@@ -407,7 +407,7 @@ class ExtractRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets wait_for
      *
-     * @param string|null $wait_for wait_for
+     * @param string|null $wait_for CSS selector to wait for before capturing (browser render).
      *
      * @return self
      */
@@ -441,7 +441,7 @@ class ExtractRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets country
      *
-     * @param string|null $country country
+     * @param string|null $country Proxy exit country (ISO code).
      *
      * @return self
      */
@@ -502,7 +502,7 @@ class ExtractRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets extract_rules
      *
-     * @return array<string,\ScrapeBadger\Model\ExtractRequestExtractRulesValue>|null
+     * @return array<string,mixed>|null
      */
     public function getExtractRules()
     {
@@ -512,7 +512,7 @@ class ExtractRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets extract_rules
      *
-     * @param array<string,\ScrapeBadger\Model\ExtractRequestExtractRulesValue>|null $extract_rules extract_rules
+     * @param array<string,mixed>|null $extract_rules Field -> CSS/XPath selector, e.g. {\"title\": \"h1\", \"links\": {\"selector\": \"a::attr(href)\", \"all\": true}}. A selector starting with \"/\" or \"(\" is XPath.
      *
      * @return self
      */
@@ -546,7 +546,7 @@ class ExtractRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets ai_extract_rules
      *
-     * @param array<string,string>|null $ai_extract_rules ai_extract_rules
+     * @param array<string,string>|null $ai_extract_rules Field -> description for the AI, e.g. {\"price\": \"product price\"}.
      *
      * @return self
      */
@@ -580,7 +580,7 @@ class ExtractRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets ai_query
      *
-     * @param string|null $ai_query ai_query
+     * @param string|null $ai_query Freeform question about the page.
      *
      * @return self
      */

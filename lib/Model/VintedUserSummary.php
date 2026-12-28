@@ -72,7 +72,7 @@ class VintedUserSummary implements ModelInterface, ArrayAccess, \JsonSerializabl
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
-        'id' => null,
+        'id' => 'int64',
         'login' => null,
         'photo_url' => null,
         'business' => null

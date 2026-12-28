@@ -79,7 +79,7 @@ class AllegroSuggestion implements ModelInterface, ArrayAccess, \JsonSerializabl
     protected static $openAPIFormats = [
         'completion_text' => null,
         'image_size' => null,
-        'image_aspect' => null,
+        'image_aspect' => 'double',
         'group_type' => null,
         'display_type' => null,
         'query' => null,

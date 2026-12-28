@@ -78,11 +78,11 @@ class AsyncCallbackStatus implements ModelInterface, ArrayAccess, \JsonSerializa
     protected static $openAPIFormats = [
         'request_id' => null,
         'state' => null,
-        'attempts' => null,
-        'last_status' => null,
+        'attempts' => 'int64',
+        'last_status' => 'int64',
         'last_error' => null,
-        'next_attempt_at' => null,
-        'delivered_at' => null,
+        'next_attempt_at' => 'int64',
+        'delivered_at' => 'int64',
         'callback_host' => null
     ];
 
@@ -483,7 +483,7 @@ class AsyncCallbackStatus implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets last_status
      *
-     * @param int|null $last_status last_status
+     * @param int|null $last_status HTTP status of the last attempt.
      *
      * @return self
      */
@@ -517,7 +517,7 @@ class AsyncCallbackStatus implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets last_error
      *
-     * @param string|null $last_error last_error
+     * @param string|null $last_error Short error class of the last attempt, e.g. `HTTP 503`, `timeout`.
      *
      * @return self
      */
@@ -551,7 +551,7 @@ class AsyncCallbackStatus implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets next_attempt_at
      *
-     * @param int|null $next_attempt_at next_attempt_at
+     * @param int|null $next_attempt_at Unix time of the next retry.
      *
      * @return self
      */
@@ -585,7 +585,7 @@ class AsyncCallbackStatus implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets delivered_at
      *
-     * @param int|null $delivered_at delivered_at
+     * @param int|null $delivered_at Unix time.
      *
      * @return self
      */

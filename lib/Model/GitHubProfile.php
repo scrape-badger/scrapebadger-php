@@ -104,11 +104,11 @@ class GitHubProfile implements ModelInterface, ArrayAccess, \JsonSerializable
         'is_verified' => 'bool',
         'has_organization_projects' => 'bool',
         'has_repository_projects' => 'bool',
-        'created_at' => 'string',
+        'created_at' => '\DateTime',
         'created_utc' => 'float',
-        'updated_at' => 'string',
+        'updated_at' => '\DateTime',
         'updated_utc' => 'float',
-        'archived_at' => 'string',
+        'archived_at' => '\DateTime',
         'archived_utc' => 'float'
     ];
 
@@ -123,7 +123,7 @@ class GitHubProfile implements ModelInterface, ArrayAccess, \JsonSerializable
         'login' => null,
         'link' => null,
         'is_organization' => null,
-        'id' => null,
+        'id' => 'int64',
         'node_id' => null,
         'type' => null,
         'user_view_type' => null,
@@ -134,7 +134,7 @@ class GitHubProfile implements ModelInterface, ArrayAccess, \JsonSerializable
         'description' => null,
         'pronouns' => null,
         'local_time' => null,
-        'utc_offset' => null,
+        'utc_offset' => 'double',
         'company' => null,
         'location' => null,
         'email' => null,
@@ -143,36 +143,36 @@ class GitHubProfile implements ModelInterface, ArrayAccess, \JsonSerializable
         'hireable' => null,
         'social_accounts' => null,
         'status' => null,
-        'followers' => null,
-        'following' => null,
-        'repos' => null,
-        'public_repos' => null,
-        'public_gists' => null,
-        'followers_display_count' => null,
-        'following_display_count' => null,
-        'repos_display_count' => null,
+        'followers' => 'int64',
+        'following' => 'int64',
+        'repos' => 'int64',
+        'public_repos' => 'int64',
+        'public_gists' => 'int64',
+        'followers_display_count' => 'int64',
+        'following_display_count' => 'int64',
+        'repos_display_count' => 'int64',
         'followers_approximate' => null,
         'following_approximate' => null,
         'repos_approximate' => null,
-        'starred_count' => null,
+        'starred_count' => 'int64',
         'starred_count_approximate' => null,
-        'projects_count' => null,
+        'projects_count' => 'int64',
         'projects_count_approximate' => null,
-        'packages_count' => null,
+        'packages_count' => 'int64',
         'packages_count_approximate' => null,
-        'sponsoring_count' => null,
+        'sponsoring_count' => 'int64',
         'sponsoring_count_approximate' => null,
         'is_sponsorable' => null,
         'sponsors_link' => null,
         'is_verified' => null,
         'has_organization_projects' => null,
         'has_repository_projects' => null,
-        'created_at' => null,
-        'created_utc' => null,
-        'updated_at' => null,
-        'updated_utc' => null,
-        'archived_at' => null,
-        'archived_utc' => null
+        'created_at' => 'date-time',
+        'created_utc' => 'double',
+        'updated_at' => 'date-time',
+        'updated_utc' => 'double',
+        'archived_at' => 'date-time',
+        'archived_utc' => 'double'
     ];
 
     /**
@@ -1130,7 +1130,7 @@ class GitHubProfile implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets utc_offset
      *
-     * @param float|null $utc_offset utc_offset
+     * @param float|null $utc_offset Public profile UTC offset in hours.
      *
      * @return self
      */
@@ -1436,7 +1436,7 @@ class GitHubProfile implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets followers
      *
-     * @param int|null $followers followers
+     * @param int|null $followers Exact when public metadata is available.
      *
      * @return self
      */
@@ -2242,7 +2242,7 @@ class GitHubProfile implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets created_at
      *
-     * @return string|null
+     * @return \DateTime|null
      */
     public function getCreatedAt()
     {
@@ -2252,7 +2252,7 @@ class GitHubProfile implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets created_at
      *
-     * @param string|null $created_at created_at
+     * @param \DateTime|null $created_at created_at
      *
      * @return self
      */
@@ -2310,7 +2310,7 @@ class GitHubProfile implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets updated_at
      *
-     * @return string|null
+     * @return \DateTime|null
      */
     public function getUpdatedAt()
     {
@@ -2320,7 +2320,7 @@ class GitHubProfile implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets updated_at
      *
-     * @param string|null $updated_at updated_at
+     * @param \DateTime|null $updated_at updated_at
      *
      * @return self
      */
@@ -2378,7 +2378,7 @@ class GitHubProfile implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets archived_at
      *
-     * @return string|null
+     * @return \DateTime|null
      */
     public function getArchivedAt()
     {
@@ -2388,7 +2388,7 @@ class GitHubProfile implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets archived_at
      *
-     * @param string|null $archived_at archived_at
+     * @param \DateTime|null $archived_at archived_at
      *
      * @return self
      */

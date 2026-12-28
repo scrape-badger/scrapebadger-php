@@ -80,13 +80,13 @@ class Variant implements ModelInterface, ArrayAccess, \JsonSerializable
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
-        'variant_id' => null,
-        'id' => null,
+        'variant_id' => 'int64',
+        'id' => 'int64',
         'size' => null,
         'brand_size' => null,
-        'size_id' => null,
+        'size_id' => 'int64',
         'colour' => null,
-        'colour_way_id' => null,
+        'colour_way_id' => 'int64',
         'sku' => null,
         'is_available' => null,
         'is_in_stock' => null,

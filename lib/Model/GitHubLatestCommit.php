@@ -63,9 +63,9 @@ class GitHubLatestCommit implements ModelInterface, ArrayAccess, \JsonSerializab
         'message_html' => 'string',
         'body' => 'string',
         'body_html' => 'string',
-        'committed_at' => 'string',
+        'committed_at' => '\DateTime',
         'committed_utc' => 'float',
-        'pushed_at' => 'string',
+        'pushed_at' => '\DateTime',
         'pushed_utc' => 'float',
         'authors' => '\ScrapeBadger\Model\GitHubCommitActor[]',
         'committer' => '\ScrapeBadger\Model\GitHubCommitActor',
@@ -88,10 +88,10 @@ class GitHubLatestCommit implements ModelInterface, ArrayAccess, \JsonSerializab
         'message_html' => null,
         'body' => null,
         'body_html' => null,
-        'committed_at' => null,
-        'committed_utc' => null,
-        'pushed_at' => null,
-        'pushed_utc' => null,
+        'committed_at' => 'date-time',
+        'committed_utc' => 'double',
+        'pushed_at' => 'date-time',
+        'pushed_utc' => 'double',
         'authors' => null,
         'committer' => null,
         'pusher' => null,
@@ -582,7 +582,7 @@ class GitHubLatestCommit implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Gets committed_at
      *
-     * @return string|null
+     * @return \DateTime|null
      */
     public function getCommittedAt()
     {
@@ -592,7 +592,7 @@ class GitHubLatestCommit implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Sets committed_at
      *
-     * @param string|null $committed_at committed_at
+     * @param \DateTime|null $committed_at committed_at
      *
      * @return self
      */
@@ -650,7 +650,7 @@ class GitHubLatestCommit implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Gets pushed_at
      *
-     * @return string|null
+     * @return \DateTime|null
      */
     public function getPushedAt()
     {
@@ -660,7 +660,7 @@ class GitHubLatestCommit implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Sets pushed_at
      *
-     * @param string|null $pushed_at pushed_at
+     * @param \DateTime|null $pushed_at pushed_at
      *
      * @return self
      */

@@ -401,7 +401,7 @@ class ExtractRule implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets type
      *
-     * @param string|null $type type
+     * @param string|null $type Selector language; inferred from the selector when unset.
      *
      * @return self
      */

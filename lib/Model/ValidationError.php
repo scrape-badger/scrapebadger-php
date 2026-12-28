@@ -57,7 +57,7 @@ class ValidationError implements ModelInterface, ArrayAccess, \JsonSerializable
       * @var string[]
       */
     protected static $openAPITypes = [
-        'loc' => '\ScrapeBadger\Model\ValidationErrorLocInner[]',
+        'loc' => 'mixed[]',
         'msg' => 'string',
         'type' => 'string'
     ];
@@ -315,7 +315,7 @@ class ValidationError implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets loc
      *
-     * @return \ScrapeBadger\Model\ValidationErrorLocInner[]
+     * @return mixed[]
      */
     public function getLoc()
     {
@@ -325,7 +325,7 @@ class ValidationError implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets loc
      *
-     * @param \ScrapeBadger\Model\ValidationErrorLocInner[] $loc loc
+     * @param mixed[] $loc loc
      *
      * @return self
      */

@@ -11,14 +11,14 @@ Name | Type | Description | Notes
 **rating** | **int** |  |
 **language** | **string** |  | [optional]
 **published_at** | **string** |  | [optional]
-**experienced_at** | **string** |  | [optional]
+**experienced_at** | **string** | Date of the experience. | [optional]
 **updated_at** | **string** |  | [optional]
 **likes** | **int** |  |
-**source** | **string** |  | [optional]
+**source** | **string** | How the review was collected, e.g. Organic, Invitation. | [optional]
 **is_verified** | **bool** |  |
 **verification_level** | **string** |  | [optional]
 **verification_source** | **string** |  | [optional]
 **consumer** | [**\ScrapeBadger\Model\Consumer**](Consumer.md) |  |
-**reply** | [**\ScrapeBadger\Model\Reply**](Reply.md) |  | [optional]
+**reply** | [**\ScrapeBadger\Model\Reply**](Reply.md) | The business&#39;s public reply. | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

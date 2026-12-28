@@ -89,8 +89,8 @@ class StreamMonitorResponse implements ModelInterface, ArrayAccess, \JsonSeriali
         'webhook_url' => null,
         'webhook_secret_set' => null,
         'filter_types' => null,
-        'credits_per_account_per_day' => null,
-        'estimated_credits_per_day' => null,
+        'credits_per_account_per_day' => 'double',
+        'estimated_credits_per_day' => 'double',
         'pricing_tier' => null,
         'created_at' => 'date-time',
         'updated_at' => 'date-time'

@@ -95,16 +95,16 @@ class YelpBusiness implements ModelInterface, ArrayAccess, \JsonSerializable
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
-        'position' => null,
+        'position' => 'int64',
         'is_ad' => null,
         'id' => null,
         'alias' => null,
         'name' => null,
         'url' => null,
-        'rating' => null,
-        'review_count' => null,
+        'rating' => 'double',
+        'review_count' => 'int64',
         'price' => null,
-        'price_level' => null,
+        'price_level' => 'int64',
         'categories' => null,
         'neighborhoods' => null,
         'address' => null,
@@ -733,7 +733,7 @@ class YelpBusiness implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets price
      *
-     * @param string|null $price price
+     * @param string|null $price Price symbols as shown, e.g. $$.
      *
      * @return self
      */
@@ -855,7 +855,7 @@ class YelpBusiness implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets address
      *
-     * @param string|null $address address
+     * @param string|null $address Street line as shown on the card.
      *
      * @return self
      */
@@ -923,7 +923,7 @@ class YelpBusiness implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets phone
      *
-     * @param string|null $phone phone
+     * @param string|null $phone Shown on sponsored cards only.
      *
      * @return self
      */
@@ -1018,7 +1018,7 @@ class YelpBusiness implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets snippet
      *
-     * @param string|null $snippet snippet
+     * @param string|null $snippet Short excerpt, not a full review.
      *
      * @return self
      */
@@ -1296,7 +1296,7 @@ class YelpBusiness implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets ad_placement
      *
-     * @param string|null $ad_placement ad_placement
+     * @param string|null $ad_placement Ads only: Yelp's ad slot.
      *
      * @return self
      */

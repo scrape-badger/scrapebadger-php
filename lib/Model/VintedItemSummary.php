@@ -90,7 +90,7 @@ class VintedItemSummary implements ModelInterface, ArrayAccess, \JsonSerializabl
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
-        'id' => null,
+        'id' => 'int64',
         'title' => null,
         'price' => null,
         'brand_title' => null,
@@ -102,13 +102,13 @@ class VintedItemSummary implements ModelInterface, ArrayAccess, \JsonSerializabl
         'path' => null,
         'is_visible' => null,
         'promoted' => null,
-        'favourite_count' => null,
-        'view_count' => null,
+        'favourite_count' => 'int64',
+        'view_count' => 'int64',
         'service_fee' => null,
         'total_item_price' => null,
         'content_source' => null,
         'seller_country_code' => null,
-        'similarity_score' => null,
+        'similarity_score' => 'double',
         'user' => null,
         'photo' => null,
         'photos' => null
@@ -984,7 +984,7 @@ class VintedItemSummary implements ModelInterface, ArrayAccess, \JsonSerializabl
     /**
      * Sets seller_country_code
      *
-     * @param string|null $seller_country_code seller_country_code
+     * @param string|null $seller_country_code Physical country of the seller, ISO-2 upper-case. Populated only when a search requests seller-country enrichment via the seller_country filter.
      *
      * @return self
      */
@@ -1018,7 +1018,7 @@ class VintedItemSummary implements ModelInterface, ArrayAccess, \JsonSerializabl
     /**
      * Sets similarity_score
      *
-     * @param float|null $similarity_score similarity_score
+     * @param float|null $similarity_score Visual similarity to the query image, on Vinted's own scale, which has no fixed range and can change without notice. Use it only to rank items within the same response, never against a fixed threshold or across responses. Set only by search_by_image, and only when Vinted ranks the call; null otherwise, which says nothing about the item.
      *
      * @return self
      */

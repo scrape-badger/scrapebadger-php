@@ -87,12 +87,12 @@ class Review implements ModelInterface, ArrayAccess, \JsonSerializable
         'url' => null,
         'title' => null,
         'text' => null,
-        'rating' => null,
+        'rating' => 'int64',
         'language' => null,
         'published_at' => null,
         'experienced_at' => null,
         'updated_at' => null,
-        'likes' => null,
+        'likes' => 'int64',
         'source' => null,
         'is_verified' => null,
         'verification_level' => null,
@@ -654,7 +654,7 @@ class Review implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets experienced_at
      *
-     * @param string|null $experienced_at experienced_at
+     * @param string|null $experienced_at Date of the experience.
      *
      * @return self
      */
@@ -749,7 +749,7 @@ class Review implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets source
      *
-     * @param string|null $source source
+     * @param string|null $source How the review was collected, e.g. Organic, Invitation.
      *
      * @return self
      */
@@ -905,7 +905,7 @@ class Review implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets reply
      *
-     * @param \ScrapeBadger\Model\Reply|null $reply reply
+     * @param \ScrapeBadger\Model\Reply|null $reply The business's public reply.
      *
      * @return self
      */

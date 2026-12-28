@@ -82,17 +82,17 @@ class AutoScout24SearchResponse implements ModelInterface, ArrayAccess, \JsonSer
     protected static $openAPIFormats = [
         'market' => null,
         'source_url' => null,
-        'total_results' => null,
-        'total_pages' => null,
-        'page' => null,
-        'page_size' => null,
+        'total_results' => 'int64',
+        'total_pages' => 'int64',
+        'page' => 'int64',
+        'page_size' => 'int64',
         'has_next_page' => null,
-        'next_page' => null,
-        'pagination_cap' => null,
+        'next_page' => 'int64',
+        'pagination_cap' => 'int64',
         'results' => null,
         'filters' => null,
         'applied_filters' => null,
-        'latency_ms' => null
+        'latency_ms' => 'int64'
     ];
 
     /**

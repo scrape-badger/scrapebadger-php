@@ -131,11 +131,11 @@ class GitHubRepositoryIdentity implements ModelInterface, ArrayAccess, \JsonSeri
         'svn_url' => 'string',
         'archive_url' => 'string',
         'mirror_url' => 'string',
-        'created_at' => 'string',
+        'created_at' => '\DateTime',
         'created_utc' => 'float',
-        'updated_at' => 'string',
+        'updated_at' => '\DateTime',
         'updated_utc' => 'float',
-        'pushed_at' => 'string',
+        'pushed_at' => '\DateTime',
         'pushed_utc' => 'float'
     ];
 
@@ -152,7 +152,7 @@ class GitHubRepositoryIdentity implements ModelInterface, ArrayAccess, \JsonSeri
         'link' => null,
         'owner' => null,
         'is_empty' => null,
-        'id' => null,
+        'id' => 'int64',
         'node_id' => null,
         'description' => null,
         'website' => null,
@@ -173,32 +173,32 @@ class GitHubRepositoryIdentity implements ModelInterface, ArrayAccess, \JsonSeri
         'language_color' => null,
         'license' => null,
         'topics' => null,
-        'stars' => null,
-        'watchers' => null,
-        'forks' => null,
-        'network_count' => null,
-        'open_issues_count' => null,
-        'open_pull_requests_count' => null,
+        'stars' => 'int64',
+        'watchers' => 'int64',
+        'forks' => 'int64',
+        'network_count' => 'int64',
+        'open_issues_count' => 'int64',
+        'open_pull_requests_count' => 'int64',
         'open_issues_count_approximate' => null,
         'open_pull_requests_count_approximate' => null,
         'open_issues_display' => null,
         'open_pull_requests_display' => null,
         'is_open_issues_count_capped' => null,
         'is_open_pull_requests_count_capped' => null,
-        'open_issues_and_pull_requests_count' => null,
-        'commits_count' => null,
+        'open_issues_and_pull_requests_count' => 'int64',
+        'commits_count' => 'int64',
         'commits_display' => null,
         'commits_count_approximate' => null,
-        'branches_count' => null,
+        'branches_count' => 'int64',
         'branches_count_approximate' => null,
-        'tags_count' => null,
-        'releases_count' => null,
-        'contributors_count' => null,
+        'tags_count' => 'int64',
+        'releases_count' => 'int64',
+        'contributors_count' => 'int64',
         'contributors_count_approximate' => null,
-        'used_by_count' => null,
+        'used_by_count' => 'int64',
         'used_by_count_approximate' => null,
-        'security_advisories_count' => null,
-        'files_count' => null,
+        'security_advisories_count' => 'int64',
+        'files_count' => 'int64',
         'files_truncated' => null,
         'has_issues' => null,
         'has_pull_requests' => null,
@@ -214,19 +214,19 @@ class GitHubRepositoryIdentity implements ModelInterface, ArrayAccess, \JsonSeri
         'allow_forking' => null,
         'web_commit_signoff_required' => null,
         'pull_request_creation_policy' => null,
-        'size_kb' => null,
+        'size_kb' => 'int64',
         'clone_url' => null,
         'ssh_url' => null,
         'git_url' => null,
         'svn_url' => null,
         'archive_url' => null,
         'mirror_url' => null,
-        'created_at' => null,
-        'created_utc' => null,
-        'updated_at' => null,
-        'updated_utc' => null,
-        'pushed_at' => null,
-        'pushed_utc' => null
+        'created_at' => 'date-time',
+        'created_utc' => 'double',
+        'updated_at' => 'date-time',
+        'updated_utc' => 'double',
+        'pushed_at' => 'date-time',
+        'pushed_utc' => 'double'
     ];
 
     /**
@@ -1753,7 +1753,7 @@ class GitHubRepositoryIdentity implements ModelInterface, ArrayAccess, \JsonSeri
     /**
      * Sets watchers
      *
-     * @param int|null $watchers watchers
+     * @param int|null $watchers Actual subscribers, not REST watchers_count's star alias.
      *
      * @return self
      */
@@ -1855,7 +1855,7 @@ class GitHubRepositoryIdentity implements ModelInterface, ArrayAccess, \JsonSeri
     /**
      * Sets open_issues_count
      *
-     * @param int|null $open_issues_count open_issues_count
+     * @param int|null $open_issues_count Website issue badge, excluding pull requests.
      *
      * @return self
      */
@@ -2127,7 +2127,7 @@ class GitHubRepositoryIdentity implements ModelInterface, ArrayAccess, \JsonSeri
     /**
      * Sets open_issues_and_pull_requests_count
      *
-     * @param int|null $open_issues_and_pull_requests_count open_issues_and_pull_requests_count
+     * @param int|null $open_issues_and_pull_requests_count Combined public REST count, when available.
      *
      * @return self
      */
@@ -2569,7 +2569,7 @@ class GitHubRepositoryIdentity implements ModelInterface, ArrayAccess, \JsonSeri
     /**
      * Sets files_count
      *
-     * @param int|null $files_count files_count
+     * @param int|null $files_count Root entries, including directories; not a recursive file count.
      *
      * @return self
      */
@@ -3341,7 +3341,7 @@ class GitHubRepositoryIdentity implements ModelInterface, ArrayAccess, \JsonSeri
     /**
      * Gets created_at
      *
-     * @return string|null
+     * @return \DateTime|null
      */
     public function getCreatedAt()
     {
@@ -3351,7 +3351,7 @@ class GitHubRepositoryIdentity implements ModelInterface, ArrayAccess, \JsonSeri
     /**
      * Sets created_at
      *
-     * @param string|null $created_at created_at
+     * @param \DateTime|null $created_at created_at
      *
      * @return self
      */
@@ -3409,7 +3409,7 @@ class GitHubRepositoryIdentity implements ModelInterface, ArrayAccess, \JsonSeri
     /**
      * Gets updated_at
      *
-     * @return string|null
+     * @return \DateTime|null
      */
     public function getUpdatedAt()
     {
@@ -3419,7 +3419,7 @@ class GitHubRepositoryIdentity implements ModelInterface, ArrayAccess, \JsonSeri
     /**
      * Sets updated_at
      *
-     * @param string|null $updated_at updated_at
+     * @param \DateTime|null $updated_at updated_at
      *
      * @return self
      */
@@ -3477,7 +3477,7 @@ class GitHubRepositoryIdentity implements ModelInterface, ArrayAccess, \JsonSeri
     /**
      * Gets pushed_at
      *
-     * @return string|null
+     * @return \DateTime|null
      */
     public function getPushedAt()
     {
@@ -3487,7 +3487,7 @@ class GitHubRepositoryIdentity implements ModelInterface, ArrayAccess, \JsonSeri
     /**
      * Sets pushed_at
      *
-     * @param string|null $pushed_at pushed_at
+     * @param \DateTime|null $pushed_at pushed_at
      *
      * @return self
      */

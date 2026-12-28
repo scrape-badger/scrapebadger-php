@@ -73,9 +73,9 @@ class BillingLogListResponse implements ModelInterface, ArrayAccess, \JsonSerial
       */
     protected static $openAPIFormats = [
         'logs' => null,
-        'total' => null,
-        'page' => null,
-        'page_size' => null
+        'total' => 'int64',
+        'page' => 'int64',
+        'page_size' => 'int64'
     ];
 
     /**

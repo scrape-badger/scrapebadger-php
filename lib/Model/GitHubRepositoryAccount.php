@@ -76,7 +76,7 @@ class GitHubRepositoryAccount implements ModelInterface, ArrayAccess, \JsonSeria
     protected static $openAPIFormats = [
         'login' => null,
         'link' => null,
-        'id' => null,
+        'id' => 'int64',
         'avatar_url' => null,
         'node_id' => null,
         'name' => null,

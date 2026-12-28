@@ -2664,7 +2664,10 @@ class ASOSApi
             throw new \InvalidArgumentException('invalid length for "$query" when calling ASOSApi.asosListSearchFilters, must be bigger than or equal to 1.');
         }
         
-
+        if ($category_id !== null && $category_id <= 0) {
+            throw new \InvalidArgumentException('invalid value for "$category_id" when calling ASOSApi.asosListSearchFilters, must be bigger than 0.');
+        }
+        
 
         if ($store !== null && !preg_match("/^[A-Z]{2,3}$/", $store)) {
             throw new \InvalidArgumentException("invalid value for \"store\" when calling ASOSApi.asosListSearchFilters, must conform to the pattern /^[A-Z]{2,3}$/.");
@@ -3295,7 +3298,10 @@ class ASOSApi
             throw new \InvalidArgumentException('invalid length for "$query" when calling ASOSApi.asosSearchProducts, must be bigger than or equal to 1.');
         }
         
-
+        if ($category_id !== null && $category_id <= 0) {
+            throw new \InvalidArgumentException('invalid value for "$category_id" when calling ASOSApi.asosSearchProducts, must be bigger than 0.');
+        }
+        
         if ($offset !== null && $offset > 10000) {
             throw new \InvalidArgumentException('invalid value for "$offset" when calling ASOSApi.asosSearchProducts, must be smaller than or equal to 10000.');
         }

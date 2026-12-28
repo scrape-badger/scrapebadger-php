@@ -26,7 +26,7 @@ Name | Type | Description | Notes
 **license** | **string** |  | [optional]
 **topics** | **string[]** |  | [optional]
 **participation** | **int[]** |  | [optional]
-**updated_at** | **string** |  | [optional]
+**updated_at** | **\DateTime** |  | [optional]
 **updated_utc** | **float** |  | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

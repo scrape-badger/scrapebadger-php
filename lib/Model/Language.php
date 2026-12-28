@@ -72,7 +72,7 @@ class Language implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPIFormats = [
         'code' => null,
         'name' => null,
-        'review_count' => null
+        'review_count' => 'int64'
     ];
 
     /**

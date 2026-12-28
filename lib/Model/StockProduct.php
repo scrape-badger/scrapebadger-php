@@ -71,7 +71,7 @@ class StockProduct implements ModelInterface, ArrayAccess, \JsonSerializable
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
-        'product_id' => null,
+        'product_id' => 'int64',
         'product_price' => null,
         'is_in_stock' => null,
         'variants' => null

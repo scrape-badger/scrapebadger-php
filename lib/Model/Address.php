@@ -77,8 +77,8 @@ class Address implements ModelInterface, ArrayAccess, \JsonSerializable
         'city' => null,
         'zip_code' => null,
         'country' => null,
-        'latitude' => null,
-        'longitude' => null
+        'latitude' => 'double',
+        'longitude' => 'double'
     ];
 
     /**

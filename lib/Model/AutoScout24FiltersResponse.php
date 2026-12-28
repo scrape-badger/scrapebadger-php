@@ -74,7 +74,7 @@ class AutoScout24FiltersResponse implements ModelInterface, ArrayAccess, \JsonSe
         'market' => null,
         'source_url' => null,
         'filters' => null,
-        'latency_ms' => null
+        'latency_ms' => 'int64'
     ];
 
     /**

@@ -76,7 +76,7 @@ class AsyncAccepted implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPIFormats = [
         'request_id' => null,
         'status' => null,
-        'retry_after_seconds' => null,
+        'retry_after_seconds' => 'int64',
         'next_action' => null,
         'detail' => null,
         'callback' => null

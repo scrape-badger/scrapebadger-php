@@ -72,7 +72,7 @@ class GitHubNamedLink implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPIFormats = [
         'name' => null,
         'link' => null,
-        'repository_count' => null
+        'repository_count' => 'int64'
     ];
 
     /**
@@ -380,7 +380,7 @@ class GitHubNamedLink implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets repository_count
      *
-     * @param int|null $repository_count repository_count
+     * @param int|null $repository_count Star lists only: how many repositories the list holds.
      *
      * @return self
      */

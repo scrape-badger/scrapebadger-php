@@ -5,12 +5,12 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **market** | **string** |  |
-**search_term** | [**\ScrapeBadger\Model\Searchterm**](Searchterm.md) |  | [optional]
-**category_name** | [**\ScrapeBadger\Model\Categoryname**](Categoryname.md) |  | [optional]
+**search_term** | **string** |  | [optional]
+**category_name** | **string** |  | [optional]
 **total_results** | **int** |  |
 **offset** | **int** |  |
 **limit** | **int** |  |
-**next_offset** | [**\ScrapeBadger\Model\NextOffset**](NextOffset.md) |  | [optional]
+**next_offset** | **int** |  | [optional]
 **products** | [**\ScrapeBadger\Model\Product[]**](Product.md) |  |
 **facets** | **array<string,mixed>[]** |  | [optional]
 

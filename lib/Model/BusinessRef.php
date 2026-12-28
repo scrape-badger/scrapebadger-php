@@ -78,9 +78,9 @@ class BusinessRef implements ModelInterface, ArrayAccess, \JsonSerializable
         'name' => null,
         'domain' => null,
         'trustpilot_url' => null,
-        'trust_score' => null,
-        'stars' => null,
-        'review_count' => null
+        'trust_score' => 'double',
+        'stars' => 'double',
+        'review_count' => 'int64'
     ];
 
     /**

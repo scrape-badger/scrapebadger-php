@@ -77,7 +77,7 @@ class Consumer implements ModelInterface, ArrayAccess, \JsonSerializable
         'id' => null,
         'name' => null,
         'country_code' => null,
-        'review_count' => null,
+        'review_count' => 'int64',
         'image_url' => null,
         'is_verified' => null,
         'profile_url' => null

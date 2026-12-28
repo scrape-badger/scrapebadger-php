@@ -74,7 +74,7 @@ class GitHubAchievement implements ModelInterface, ArrayAccess, \JsonSerializabl
         'name' => null,
         'image' => null,
         'link' => null,
-        'count' => null
+        'count' => 'int64'
     ];
 
     /**

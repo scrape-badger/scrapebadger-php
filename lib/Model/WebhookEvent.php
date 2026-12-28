@@ -83,15 +83,15 @@ class WebhookEvent implements ModelInterface, ArrayAccess, \JsonSerializable
         'event' => null,
         'request_id' => null,
         'batch_id' => null,
-        'status' => null,
+        'status' => 'int64',
         'headers' => null,
         'result_url' => null,
-        'result_expires_at' => null,
-        'body_size' => null,
+        'result_expires_at' => 'int64',
+        'body_size' => 'int64',
         'body' => null,
         'body_omitted' => null,
-        'attempt' => null,
-        'sent_at' => null
+        'attempt' => 'int64',
+        'sent_at' => 'int64'
     ];
 
     /**
@@ -101,16 +101,16 @@ class WebhookEvent implements ModelInterface, ArrayAccess, \JsonSerializable
       */
     protected static array $openAPINullables = [
         'event' => false,
-        'request_id' => true,
+        'request_id' => false,
         'batch_id' => true,
         'status' => false,
         'headers' => false,
-        'result_url' => true,
+        'result_url' => false,
         'result_expires_at' => false,
-        'body_size' => true,
+        'body_size' => false,
         'body' => true,
         'body_omitted' => false,
-        'attempt' => true,
+        'attempt' => false,
         'sent_at' => false
     ];
 
@@ -479,14 +479,7 @@ class WebhookEvent implements ModelInterface, ArrayAccess, \JsonSerializable
     public function setRequestId($request_id)
     {
         if (is_null($request_id)) {
-            array_push($this->openAPINullablesSetToNull, 'request_id');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('request_id', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
+            throw new \InvalidArgumentException('non-nullable request_id cannot be null');
         }
         $this->container['request_id'] = $request_id;
 
@@ -506,7 +499,7 @@ class WebhookEvent implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets batch_id
      *
-     * @param string $batch_id batch_id
+     * @param string $batch_id Set for an item of `POST /v1/batch`.
      *
      * @return self
      */
@@ -601,14 +594,7 @@ class WebhookEvent implements ModelInterface, ArrayAccess, \JsonSerializable
     public function setResultUrl($result_url)
     {
         if (is_null($result_url)) {
-            array_push($this->openAPINullablesSetToNull, 'result_url');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('result_url', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
+            throw new \InvalidArgumentException('non-nullable result_url cannot be null');
         }
         $this->container['result_url'] = $result_url;
 
@@ -662,14 +648,7 @@ class WebhookEvent implements ModelInterface, ArrayAccess, \JsonSerializable
     public function setBodySize($body_size)
     {
         if (is_null($body_size)) {
-            array_push($this->openAPINullablesSetToNull, 'body_size');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('body_size', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
+            throw new \InvalidArgumentException('non-nullable body_size cannot be null');
         }
         $this->container['body_size'] = $body_size;
 
@@ -689,7 +668,7 @@ class WebhookEvent implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets body
      *
-     * @param mixed $body body
+     * @param mixed $body The call's body: parsed JSON for a JSON response, else text; null when omitted.
      *
      * @return self
      */
@@ -757,14 +736,7 @@ class WebhookEvent implements ModelInterface, ArrayAccess, \JsonSerializable
     public function setAttempt($attempt)
     {
         if (is_null($attempt)) {
-            array_push($this->openAPINullablesSetToNull, 'attempt');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('attempt', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
+            throw new \InvalidArgumentException('non-nullable attempt cannot be null');
         }
         $this->container['attempt'] = $attempt;
 

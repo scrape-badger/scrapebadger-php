@@ -76,7 +76,7 @@ class AppliedFilters implements ModelInterface, ArrayAccess, \JsonSerializable
       */
     protected static $openAPIFormats = [
         'languages' => null,
-        'stars' => null,
+        'stars' => 'int64',
         'date' => null,
         'sort' => null,
         'verified' => null,

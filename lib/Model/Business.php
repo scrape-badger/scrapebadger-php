@@ -95,10 +95,10 @@ class Business implements ModelInterface, ArrayAccess, \JsonSerializable
         'trustpilot_url' => null,
         'website_url' => null,
         'logo_url' => null,
-        'trust_score' => null,
-        'stars' => null,
-        'review_count' => null,
-        'review_count_last_12_months' => null,
+        'trust_score' => 'double',
+        'stars' => 'double',
+        'review_count' => 'int64',
+        'review_count_last_12_months' => 'int64',
         'rating_distribution' => null,
         'categories' => null,
         'category_path' => null,
@@ -664,7 +664,7 @@ class Business implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets trust_score
      *
-     * @param float|null $trust_score trust_score
+     * @param float|null $trust_score TrustScore, 1.0-5.0.
      *
      * @return self
      */
@@ -698,7 +698,7 @@ class Business implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets stars
      *
-     * @param float|null $stars stars
+     * @param float|null $stars Star rating shown, in half stars.
      *
      * @return self
      */

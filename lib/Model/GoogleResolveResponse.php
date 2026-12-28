@@ -70,7 +70,7 @@ class GoogleResolveResponse implements ModelInterface, ArrayAccess, \JsonSeriali
       */
     protected static $openAPIFormats = [
         'results' => null,
-        'retry_after_seconds' => null
+        'retry_after_seconds' => 'int64'
     ];
 
     /**
@@ -339,7 +339,7 @@ class GoogleResolveResponse implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Sets retry_after_seconds
      *
-     * @param int|null $retry_after_seconds retry_after_seconds
+     * @param int|null $retry_after_seconds The smallest `retry_after_seconds` among the rows that are not ready. Null when every row is resolved or failed.
      *
      * @return self
      */

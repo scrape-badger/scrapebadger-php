@@ -73,9 +73,9 @@ class StreamMonitorListResponse implements ModelInterface, ArrayAccess, \JsonSer
       */
     protected static $openAPIFormats = [
         'monitors' => null,
-        'total' => null,
-        'page' => null,
-        'page_size' => null
+        'total' => 'int64',
+        'page' => 'int64',
+        'page_size' => 'int64'
     ];
 
     /**

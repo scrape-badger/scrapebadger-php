@@ -90,7 +90,7 @@ class AllegroRating implements ModelInterface, ArrayAccess, \JsonSerializable
         'translation_language' => null,
         'seller_reply' => null,
         'edited_at' => null,
-        'edited_utc' => null,
+        'edited_utc' => 'double',
         'exclusion_code' => null,
         'exclusion_description' => null,
         'id' => null,
@@ -102,9 +102,9 @@ class AllegroRating implements ModelInterface, ArrayAccess, \JsonSerializable
         'reasons' => null,
         'offers' => null,
         'created_at' => null,
-        'created_utc' => null,
+        'created_utc' => 'double',
         'updated_at' => null,
-        'updated_utc' => null
+        'updated_utc' => 'double'
     ];
 
     /**

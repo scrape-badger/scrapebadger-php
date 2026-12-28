@@ -90,19 +90,19 @@ class AllegroSellerSummary implements ModelInterface, ArrayAccess, \JsonSerializ
         'login' => null,
         'company' => null,
         'super_seller' => null,
-        'recommended' => null,
-        'not_recommended' => null,
-        'unique_recommended' => null,
-        'unique_not_recommended' => null,
-        'recommended_percent' => null,
-        'received' => null,
-        'removed' => null,
-        'removed_by_admin' => null,
-        'removed_by_buyer' => null,
-        'removed_after_compensation' => null,
-        'excluded' => null,
+        'recommended' => 'int64',
+        'not_recommended' => 'int64',
+        'unique_recommended' => 'int64',
+        'unique_not_recommended' => 'int64',
+        'recommended_percent' => 'double',
+        'received' => 'int64',
+        'removed' => 'int64',
+        'removed_by_admin' => 'int64',
+        'removed_by_buyer' => 'int64',
+        'removed_after_compensation' => 'int64',
+        'excluded' => 'int64',
         'created_at' => null,
-        'created_utc' => null
+        'created_utc' => 'double'
     ];
 
     /**

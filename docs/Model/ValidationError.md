@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**loc** | [**\ScrapeBadger\Model\ValidationErrorLocInner[]**](ValidationErrorLocInner.md) |  |
+**loc** | **mixed[]** |  |
 **msg** | **string** |  |
 **type** | **string** |  |
 

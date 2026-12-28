@@ -78,17 +78,17 @@ class GitHubContributions implements ModelInterface, ArrayAccess, \JsonSerializa
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
-        'total' => null,
+        'total' => 'int64',
         'calendar' => null,
         'from' => 'date',
         'to' => 'date',
         'activity_overview' => null,
         'activity' => null,
-        'private_contributions' => null,
+        'private_contributions' => 'int64',
         'activity_from' => null,
         'activity_to' => null,
         'previous_activity_url' => null,
-        'years' => null
+        'years' => 'int64'
     ];
 
     /**

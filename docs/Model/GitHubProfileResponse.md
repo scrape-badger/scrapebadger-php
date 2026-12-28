@@ -15,7 +15,7 @@ Name | Type | Description | Notes
 **additional_sponsoring_count** | **int** |  | [optional]
 **achievements** | [**\ScrapeBadger\Model\GitHubAchievement[]**](GitHubAchievement.md) |  | [optional]
 **highlights** | [**\ScrapeBadger\Model\GitHubTextLink[]**](GitHubTextLink.md) |  | [optional]
-**contributions** | [**\ScrapeBadger\Model\GitHubContributions**](GitHubContributions.md) |  | [optional]
+**contributions** | [**\ScrapeBadger\Model\GitHubContributions**](GitHubContributions.md) | Public user overview only; omitted for organizations and other tabs. | [optional]
 **repositories** | [**\ScrapeBadger\Model\GitHubRepository[]**](GitHubRepository.md) |  | [optional]
 **starred_repositories** | [**\ScrapeBadger\Model\GitHubRepository[]**](GitHubRepository.md) |  | [optional]
 **star_lists** | [**\ScrapeBadger\Model\GitHubNamedLink[]**](GitHubNamedLink.md) |  | [optional]

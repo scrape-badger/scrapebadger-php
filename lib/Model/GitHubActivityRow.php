@@ -64,7 +64,7 @@ class GitHubActivityRow implements ModelInterface, ArrayAccess, \JsonSerializabl
         'repository' => 'string',
         'repository_link' => 'string',
         'links' => '\ScrapeBadger\Model\GitHubTextLink[]',
-        'created_at' => 'string',
+        'created_at' => '\DateTime',
         'created_utc' => 'float'
     ];
 
@@ -77,14 +77,14 @@ class GitHubActivityRow implements ModelInterface, ArrayAccess, \JsonSerializabl
       */
     protected static $openAPIFormats = [
         'text' => null,
-        'count' => null,
+        'count' => 'int64',
         'title' => null,
         'link' => null,
         'repository' => null,
         'repository_link' => null,
         'links' => null,
-        'created_at' => null,
-        'created_utc' => null
+        'created_at' => 'date-time',
+        'created_utc' => 'double'
     ];
 
     /**
@@ -582,7 +582,7 @@ class GitHubActivityRow implements ModelInterface, ArrayAccess, \JsonSerializabl
     /**
      * Gets created_at
      *
-     * @return string|null
+     * @return \DateTime|null
      */
     public function getCreatedAt()
     {
@@ -592,7 +592,7 @@ class GitHubActivityRow implements ModelInterface, ArrayAccess, \JsonSerializabl
     /**
      * Sets created_at
      *
-     * @param string|null $created_at created_at
+     * @param \DateTime|null $created_at created_at
      *
      * @return self
      */

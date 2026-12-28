@@ -35,7 +35,7 @@ Name | Type | Description | Notes
 **fuel_type** | **string** |  | [optional]
 **transmission** | **string** |  | [optional]
 **mileage_km** | **int** |  | [optional]
-**first_registration** | **string** |  | [optional]
+**first_registration** | **string** | Month precision, YYYY-MM; no invented day. | [optional]
 **registration_year** | **int** |  | [optional]
 **registration_month** | **int** |  | [optional]
 **power_kw** | **float** |  | [optional]

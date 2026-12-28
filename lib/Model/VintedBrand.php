@@ -75,11 +75,11 @@ class VintedBrand implements ModelInterface, ArrayAccess, \JsonSerializable
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
-        'id' => null,
+        'id' => 'int64',
         'title' => null,
         'slug' => null,
-        'item_count' => null,
-        'favourite_count' => null,
+        'item_count' => 'int64',
+        'favourite_count' => 'int64',
         'is_luxury' => null,
         'url' => null
     ];

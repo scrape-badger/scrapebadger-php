@@ -75,11 +75,11 @@ class AccountInfo implements ModelInterface, ArrayAccess, \JsonSerializable
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
-        'credits_balance' => null,
-        'subscription_credits_balance' => null,
-        'total_credits_balance' => null,
-        'max_concurrency' => null,
-        'concurrent_requests' => null,
+        'credits_balance' => 'int64',
+        'subscription_credits_balance' => 'int64',
+        'total_credits_balance' => 'int64',
+        'max_concurrency' => 'int64',
+        'concurrent_requests' => 'int64',
         'subscription' => null,
         'agent_trial' => null
     ];

@@ -76,9 +76,9 @@ class CategoryResponse implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPIFormats = [
         'category' => null,
         'country' => null,
-        'page' => null,
-        'total_pages' => null,
-        'total_results' => null,
+        'page' => 'int64',
+        'total_pages' => 'int64',
+        'total_results' => 'int64',
         'has_more' => null,
         'businesses' => null
     ];

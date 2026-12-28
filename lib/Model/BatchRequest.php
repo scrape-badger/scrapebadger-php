@@ -352,7 +352,7 @@ class BatchRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets callback_url
      *
-     * @param string|null $callback_url callback_url
+     * @param string|null $callback_url Webhook for every item.
      *
      * @return self
      */

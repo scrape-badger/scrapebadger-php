@@ -92,19 +92,19 @@ class YelpSearchResponse implements ModelInterface, ArrayAccess, \JsonSerializab
         'location_resolved' => null,
         'did_you_mean' => null,
         'query_matched' => null,
-        'total_results' => null,
-        'page' => null,
-        'page_size' => null,
-        'total_pages' => null,
+        'total_results' => 'int64',
+        'page' => 'int64',
+        'page_size' => 'int64',
+        'total_pages' => 'int64',
         'has_next_page' => null,
-        'next_page' => null,
+        'next_page' => 'int64',
         'results' => null,
         'ads' => null,
         'filters' => null,
         'related_searches' => null,
         'source_url' => null,
         'fetched_at' => null,
-        'fetched_utc' => null
+        'fetched_utc' => 'double'
     ];
 
     /**

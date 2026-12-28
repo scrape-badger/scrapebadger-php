@@ -81,12 +81,12 @@ class BraveResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'country' => null,
         'ui_language' => null,
         'safe_search' => null,
-        'result_count' => null,
+        'result_count' => 'int64',
         'results' => null,
         'query_info' => null,
         'source_url' => null,
         'fetched_at' => null,
-        'fetched_utc' => null
+        'fetched_utc' => 'double'
     ];
 
     /**

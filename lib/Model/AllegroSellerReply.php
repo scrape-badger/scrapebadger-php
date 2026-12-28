@@ -78,7 +78,7 @@ class AllegroSellerReply implements ModelInterface, ArrayAccess, \JsonSerializab
         'translated_text' => null,
         'translation_language' => null,
         'created_at' => null,
-        'created_utc' => null
+        'created_utc' => 'double'
     ];
 
     /**

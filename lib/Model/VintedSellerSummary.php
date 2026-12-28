@@ -78,13 +78,13 @@ class VintedSellerSummary implements ModelInterface, ArrayAccess, \JsonSerializa
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
-        'id' => null,
+        'id' => 'int64',
         'login' => null,
         'photo_url' => null,
         'business' => null,
-        'feedback_count' => null,
-        'feedback_reputation' => null,
-        'item_count' => null,
+        'feedback_count' => 'int64',
+        'feedback_reputation' => 'double',
+        'item_count' => 'int64',
         'location' => null,
         'last_seen' => null,
         'badges' => null

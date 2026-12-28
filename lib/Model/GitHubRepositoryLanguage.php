@@ -72,9 +72,9 @@ class GitHubRepositoryLanguage implements ModelInterface, ArrayAccess, \JsonSeri
       */
     protected static $openAPIFormats = [
         'name' => null,
-        'percentage' => null,
+        'percentage' => 'double',
         'color' => null,
-        'bytes' => null
+        'bytes' => 'int64'
     ];
 
     /**

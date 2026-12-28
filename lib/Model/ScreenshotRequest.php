@@ -79,8 +79,8 @@ class ScreenshotRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
         'country' => null,
         'proxy_tier' => null,
         'full_page' => null,
-        'width' => null,
-        'height' => null
+        'width' => 'int64',
+        'height' => 'int64'
     ];
 
     /**
@@ -416,7 +416,7 @@ class ScreenshotRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
     /**
      * Sets wait_for
      *
-     * @param string|null $wait_for wait_for
+     * @param string|null $wait_for CSS selector to wait for before capturing (browser render).
      *
      * @return self
      */
@@ -450,7 +450,7 @@ class ScreenshotRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
     /**
      * Sets country
      *
-     * @param string|null $country country
+     * @param string|null $country Proxy exit country (ISO code).
      *
      * @return self
      */
@@ -548,7 +548,7 @@ class ScreenshotRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
     /**
      * Sets width
      *
-     * @param int|null $width width
+     * @param int|null $width Viewport width in pixels.
      *
      * @return self
      */
@@ -590,7 +590,7 @@ class ScreenshotRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
     /**
      * Sets height
      *
-     * @param int|null $height height
+     * @param int|null $height Viewport height in pixels.
      *
      * @return self
      */

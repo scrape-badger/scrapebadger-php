@@ -77,8 +77,8 @@ class FilterRuleUpdate implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPIFormats = [
         'tag' => null,
         'query' => null,
-        'interval_seconds' => null,
-        'max_results_per_poll' => null,
+        'interval_seconds' => 'double',
+        'max_results_per_poll' => 'int64',
         'status' => null,
         'webhook_url' => null,
         'webhook_secret' => null

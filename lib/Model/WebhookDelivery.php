@@ -79,11 +79,11 @@ class WebhookDelivery implements ModelInterface, ArrayAccess, \JsonSerializable
         'request_id' => null,
         'endpoint' => null,
         'state' => null,
-        'attempts' => null,
-        'last_status' => null,
+        'attempts' => 'int64',
+        'last_status' => 'int64',
         'last_error' => null,
-        'created_at' => null,
-        'delivered_at' => null,
+        'created_at' => 'int64',
+        'delivered_at' => 'int64',
         'callback_host' => null
     ];
 

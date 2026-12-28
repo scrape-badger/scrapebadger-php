@@ -72,11 +72,11 @@ class RatingDistribution implements ModelInterface, ArrayAccess, \JsonSerializab
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
-        'one' => null,
-        'two' => null,
-        'three' => null,
-        'four' => null,
-        'five' => null
+        'one' => 'int64',
+        'two' => 'int64',
+        'three' => 'int64',
+        'four' => 'int64',
+        'five' => 'int64'
     ];
 
     /**

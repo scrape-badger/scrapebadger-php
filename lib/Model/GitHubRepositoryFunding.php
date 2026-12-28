@@ -73,7 +73,7 @@ class GitHubRepositoryFunding implements ModelInterface, ArrayAccess, \JsonSeria
     protected static $openAPIFormats = [
         'github_sponsors' => null,
         'links' => null,
-        'sponsorable_count' => null,
+        'sponsorable_count' => 'int64',
         'sponsors_link' => null
     ];
 

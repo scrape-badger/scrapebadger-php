@@ -655,7 +655,7 @@ class GitHubRepositoryResponse implements ModelInterface, ArrayAccess, \JsonSeri
     /**
      * Sets dependents
      *
-     * @param \ScrapeBadger\Model\GitHubRepositoryAccount[]|null $dependents dependents
+     * @param \ScrapeBadger\Model\GitHubRepositoryAccount[]|null $dependents Dependent owner account preview; not a repository or dependency tree.
      *
      * @return self
      */
@@ -791,7 +791,7 @@ class GitHubRepositoryResponse implements ModelInterface, ArrayAccess, \JsonSeri
     /**
      * Sets metadata_available
      *
-     * @param bool|null $metadata_available metadata_available
+     * @param bool|null $metadata_available Whether supplemental public REST metadata was available.
      *
      * @return self
      */

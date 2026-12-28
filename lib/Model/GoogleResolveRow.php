@@ -74,7 +74,7 @@ class GoogleResolveRow implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPIFormats = [
         'link' => null,
         'link_token' => null,
-        'retry_after_seconds' => null,
+        'retry_after_seconds' => 'int64',
         'error' => null
     ];
 
@@ -324,7 +324,7 @@ class GoogleResolveRow implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets link
      *
-     * @param string|null $link link
+     * @param string|null $link On a resolved row: the result's own URL. On any other row: the `link` that was sent, if any.
      *
      * @return self
      */
@@ -358,7 +358,7 @@ class GoogleResolveRow implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets link_token
      *
-     * @param string|null $link_token link_token
+     * @param string|null $link_token Absent on a resolved row. On a row that is not ready: the token to send next time. It can differ from the one sent, so keep the latest. On a failed row: the token that was sent.
      *
      * @return self
      */
@@ -392,7 +392,7 @@ class GoogleResolveRow implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets retry_after_seconds
      *
-     * @param int|null $retry_after_seconds retry_after_seconds
+     * @param int|null $retry_after_seconds Set on a row that is not ready: how many seconds to wait before sending its `link_token` again. At least 1.
      *
      * @return self
      */
@@ -426,7 +426,7 @@ class GoogleResolveRow implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets error
      *
-     * @param string|null $error error
+     * @param string|null $error Set on a failed row: why the link will not resolve. Do not send this `link_token` again.
      *
      * @return self
      */

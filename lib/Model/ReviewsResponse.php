@@ -76,9 +76,9 @@ class ReviewsResponse implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPIFormats = [
         'business' => null,
         'reviews' => null,
-        'page' => null,
-        'total_pages' => null,
-        'total_reviews' => null,
+        'page' => 'int64',
+        'total_pages' => 'int64',
+        'total_reviews' => 'int64',
         'has_more' => null,
         'filters' => null
     ];
@@ -527,7 +527,7 @@ class ReviewsResponse implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets filters
      *
-     * @param \ScrapeBadger\Model\AppliedFilters $filters The filters Trustpilot applied.
+     * @param \ScrapeBadger\Model\AppliedFilters $filters filters
      *
      * @return self
      */

@@ -79,7 +79,7 @@ class GitHubCommitActor implements ModelInterface, ArrayAccess, \JsonSerializabl
         'profile_name' => null,
         'link' => null,
         'avatar_url' => null,
-        'id' => null,
+        'id' => 'int64',
         'is_github' => null
     ];
 

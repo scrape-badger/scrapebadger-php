@@ -80,7 +80,7 @@ class Price implements ModelInterface, ArrayAccess, \JsonSerializable
         'currency' => null,
         'is_marked_down' => null,
         'is_outlet_price' => null,
-        'discount_percentage' => null
+        'discount_percentage' => 'double'
     ];
 
     /**

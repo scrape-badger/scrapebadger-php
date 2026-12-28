@@ -72,10 +72,10 @@ class ReplyBehavior implements ModelInterface, ArrayAccess, \JsonSerializable
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
-        'reply_percentage' => null,
-        'average_days_to_reply' => null,
-        'negative_reviews_count' => null,
-        'negative_reviews_with_replies_count' => null,
+        'reply_percentage' => 'double',
+        'average_days_to_reply' => 'double',
+        'negative_reviews_count' => 'int64',
+        'negative_reviews_with_replies_count' => 'int64',
         'last_reply_to_negative_review_at' => null
     ];
 

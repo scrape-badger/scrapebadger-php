@@ -70,7 +70,7 @@ class WebhookDeliveries implements ModelInterface, ArrayAccess, \JsonSerializabl
       */
     protected static $openAPIFormats = [
         'deliveries' => null,
-        'window_hours' => null
+        'window_hours' => 'int64'
     ];
 
     /**

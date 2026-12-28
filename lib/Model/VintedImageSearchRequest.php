@@ -86,17 +86,17 @@ class VintedImageSearchRequest implements ModelInterface, ArrayAccess, \JsonSeri
         'image_url' => null,
         'image_base64' => null,
         'market' => null,
-        'page' => null,
-        'per_page' => null,
-        'price_from' => null,
-        'price_to' => null,
+        'page' => 'int64',
+        'per_page' => 'int64',
+        'price_from' => 'double',
+        'price_to' => 'double',
         'brand_ids' => null,
         'catalog_ids' => null,
         'color_ids' => null,
         'size_ids' => null,
         'material_ids' => null,
         'status_ids' => null,
-        'time' => null,
+        'time' => 'int64',
         'search_session_id' => null
     ];
 
@@ -485,7 +485,7 @@ class VintedImageSearchRequest implements ModelInterface, ArrayAccess, \JsonSeri
     /**
      * Sets image_url
      *
-     * @param string|null $image_url image_url
+     * @param string|null $image_url Public HTTP(S) image URL. Supply exactly one of image_url or image_base64.
      *
      * @return self
      */
@@ -523,7 +523,7 @@ class VintedImageSearchRequest implements ModelInterface, ArrayAccess, \JsonSeri
     /**
      * Sets image_base64
      *
-     * @param string|null $image_base64 image_base64
+     * @param string|null $image_base64 JPEG, PNG or WebP, at most 5 MiB decoded. Bare base64 or a data:image/...;base64 URL.
      *
      * @return self
      */
@@ -733,7 +733,7 @@ class VintedImageSearchRequest implements ModelInterface, ArrayAccess, \JsonSeri
     /**
      * Sets brand_ids
      *
-     * @param string|null $brand_ids brand_ids
+     * @param string|null $brand_ids Comma-separated brand IDs
      *
      * @return self
      */
@@ -774,7 +774,7 @@ class VintedImageSearchRequest implements ModelInterface, ArrayAccess, \JsonSeri
     /**
      * Sets catalog_ids
      *
-     * @param string|null $catalog_ids catalog_ids
+     * @param string|null $catalog_ids Comma-separated category IDs
      *
      * @return self
      */
@@ -815,7 +815,7 @@ class VintedImageSearchRequest implements ModelInterface, ArrayAccess, \JsonSeri
     /**
      * Sets color_ids
      *
-     * @param string|null $color_ids color_ids
+     * @param string|null $color_ids Comma-separated color IDs
      *
      * @return self
      */
@@ -856,7 +856,7 @@ class VintedImageSearchRequest implements ModelInterface, ArrayAccess, \JsonSeri
     /**
      * Sets size_ids
      *
-     * @param string|null $size_ids size_ids
+     * @param string|null $size_ids Comma-separated size IDs
      *
      * @return self
      */
@@ -897,7 +897,7 @@ class VintedImageSearchRequest implements ModelInterface, ArrayAccess, \JsonSeri
     /**
      * Sets material_ids
      *
-     * @param string|null $material_ids material_ids
+     * @param string|null $material_ids Comma-separated material IDs
      *
      * @return self
      */
@@ -938,7 +938,7 @@ class VintedImageSearchRequest implements ModelInterface, ArrayAccess, \JsonSeri
     /**
      * Sets status_ids
      *
-     * @param string|null $status_ids status_ids
+     * @param string|null $status_ids Comma-separated condition IDs
      *
      * @return self
      */
@@ -979,7 +979,7 @@ class VintedImageSearchRequest implements ModelInterface, ArrayAccess, \JsonSeri
     /**
      * Sets time
      *
-     * @param int|null $time time
+     * @param int|null $time Pagination time from the preceding page
      *
      * @return self
      */
@@ -1018,7 +1018,7 @@ class VintedImageSearchRequest implements ModelInterface, ArrayAccess, \JsonSeri
     /**
      * Sets search_session_id
      *
-     * @param string|null $search_session_id search_session_id
+     * @param string|null $search_session_id Reuse across pages of one search
      *
      * @return self
      */

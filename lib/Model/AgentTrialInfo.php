@@ -71,7 +71,7 @@ class AgentTrialInfo implements ModelInterface, ArrayAccess, \JsonSerializable
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
-        'credits_remaining' => null,
+        'credits_remaining' => 'int64',
         'expires_at' => 'date-time',
         'claim_url' => null
     ];

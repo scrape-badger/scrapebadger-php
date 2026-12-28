@@ -60,45 +60,45 @@ class BraveResult implements ModelInterface, ArrayAccess, \JsonSerializable
         'position' => 'int',
         'title' => 'string',
         'url' => 'string',
-        'snippet' => '\ScrapeBadger\Model\Snippet',
-        'description' => '\ScrapeBadger\Model\Description',
-        'display_url' => '\ScrapeBadger\Model\DisplayUrl',
-        'site_name' => '\ScrapeBadger\Model\SiteName',
-        'language' => '\ScrapeBadger\Model\Language1',
-        'type' => '\ScrapeBadger\Model\Type',
-        'subtype' => '\ScrapeBadger\Model\Subtype',
-        'is_live' => '\ScrapeBadger\Model\IsLive',
-        'profile' => '\ScrapeBadger\Model\Profile',
-        'meta_url' => '\ScrapeBadger\Model\MetaUrl',
-        'thumbnail' => '\ScrapeBadger\Model\Thumbnail',
-        'age' => '\ScrapeBadger\Model\Age',
-        'page_age' => '\ScrapeBadger\Model\PageAge',
-        'published_at' => '\ScrapeBadger\Model\PublishedAt',
-        'published_utc' => '\ScrapeBadger\Model\PublishedUtc',
-        'page_fetched' => '\ScrapeBadger\Model\PageFetched',
-        'page_fetched_at' => '\ScrapeBadger\Model\PageFetchedAt',
-        'page_fetched_utc' => '\ScrapeBadger\Model\PageFetchedUtc',
+        'snippet' => 'string',
+        'description' => 'string',
+        'display_url' => 'string',
+        'site_name' => 'string',
+        'language' => 'string',
+        'type' => 'string',
+        'subtype' => 'string',
+        'is_live' => 'bool',
+        'profile' => 'array<string,mixed>',
+        'meta_url' => 'array<string,mixed>',
+        'thumbnail' => 'array<string,mixed>',
+        'age' => 'string',
+        'page_age' => 'string',
+        'published_at' => 'string',
+        'published_utc' => 'float',
+        'page_fetched' => 'string',
+        'page_fetched_at' => 'string',
+        'page_fetched_utc' => 'float',
         'sitelinks' => 'array<string,mixed>[]',
-        'article' => '\ScrapeBadger\Model\Article',
-        'book' => '\ScrapeBadger\Model\Book',
-        'organization' => '\ScrapeBadger\Model\Organization',
-        'location' => '\ScrapeBadger\Model\Location1',
-        'product' => '\ScrapeBadger\Model\Product1',
-        'product_cluster' => '\ScrapeBadger\Model\ProductCluster',
-        'rating' => '\ScrapeBadger\Model\Rating',
-        'recipe' => '\ScrapeBadger\Model\Recipe',
-        'review' => '\ScrapeBadger\Model\Review1',
-        'software' => '\ScrapeBadger\Model\Software',
-        'faq' => '\ScrapeBadger\Model\Faq',
-        'qa' => '\ScrapeBadger\Model\Qa',
-        'deep_results' => '\ScrapeBadger\Model\DeepResults',
-        'cluster' => '\ScrapeBadger\Model\Cluster',
-        'video' => '\ScrapeBadger\Model\Video',
-        'properties' => '\ScrapeBadger\Model\Properties',
-        'data' => '\ScrapeBadger\Model\Data',
-        'family_friendly' => '\ScrapeBadger\Model\FamilyFriendly',
-        'confidence' => '\ScrapeBadger\Model\Confidence',
-        'source' => '\ScrapeBadger\Model\Source'
+        'article' => 'array<string,mixed>',
+        'book' => 'array<string,mixed>',
+        'organization' => 'array<string,mixed>',
+        'location' => 'array<string,mixed>',
+        'product' => 'array<string,mixed>',
+        'product_cluster' => 'array<string,mixed>[]',
+        'rating' => 'array<string,mixed>',
+        'recipe' => 'array<string,mixed>',
+        'review' => 'array<string,mixed>',
+        'software' => 'array<string,mixed>',
+        'faq' => 'mixed',
+        'qa' => 'array<string,mixed>',
+        'deep_results' => 'array<string,mixed>',
+        'cluster' => 'array<string,mixed>[]',
+        'video' => 'array<string,mixed>',
+        'properties' => 'array<string,mixed>',
+        'data' => 'array<string,mixed>',
+        'family_friendly' => 'bool',
+        'confidence' => 'string',
+        'source' => 'string'
     ];
 
     /**
@@ -109,7 +109,7 @@ class BraveResult implements ModelInterface, ArrayAccess, \JsonSerializable
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
-        'position' => null,
+        'position' => 'int64',
         'title' => null,
         'url' => null,
         'snippet' => null,
@@ -126,10 +126,10 @@ class BraveResult implements ModelInterface, ArrayAccess, \JsonSerializable
         'age' => null,
         'page_age' => null,
         'published_at' => null,
-        'published_utc' => null,
+        'published_utc' => 'double',
         'page_fetched' => null,
         'page_fetched_at' => null,
-        'page_fetched_utc' => null,
+        'page_fetched_utc' => 'double',
         'sitelinks' => null,
         'article' => null,
         'book' => null,
@@ -162,45 +162,45 @@ class BraveResult implements ModelInterface, ArrayAccess, \JsonSerializable
         'position' => false,
         'title' => false,
         'url' => false,
-        'snippet' => false,
+        'snippet' => true,
         'description' => true,
-        'display_url' => false,
-        'site_name' => false,
-        'language' => false,
-        'type' => false,
-        'subtype' => false,
-        'is_live' => false,
-        'profile' => false,
-        'meta_url' => false,
-        'thumbnail' => false,
-        'age' => false,
-        'page_age' => false,
-        'published_at' => false,
-        'published_utc' => false,
-        'page_fetched' => false,
-        'page_fetched_at' => false,
-        'page_fetched_utc' => false,
+        'display_url' => true,
+        'site_name' => true,
+        'language' => true,
+        'type' => true,
+        'subtype' => true,
+        'is_live' => true,
+        'profile' => true,
+        'meta_url' => true,
+        'thumbnail' => true,
+        'age' => true,
+        'page_age' => true,
+        'published_at' => true,
+        'published_utc' => true,
+        'page_fetched' => true,
+        'page_fetched_at' => true,
+        'page_fetched_utc' => true,
         'sitelinks' => false,
-        'article' => false,
-        'book' => false,
-        'organization' => false,
-        'location' => false,
-        'product' => false,
-        'product_cluster' => false,
-        'rating' => false,
-        'recipe' => false,
-        'review' => false,
-        'software' => false,
-        'faq' => false,
-        'qa' => false,
-        'deep_results' => false,
-        'cluster' => false,
-        'video' => false,
-        'properties' => false,
-        'data' => false,
-        'family_friendly' => false,
-        'confidence' => false,
-        'source' => false
+        'article' => true,
+        'book' => true,
+        'organization' => true,
+        'location' => true,
+        'product' => true,
+        'product_cluster' => true,
+        'rating' => true,
+        'recipe' => true,
+        'review' => true,
+        'software' => true,
+        'faq' => true,
+        'qa' => true,
+        'deep_results' => true,
+        'cluster' => true,
+        'video' => true,
+        'properties' => true,
+        'data' => true,
+        'family_friendly' => true,
+        'confidence' => true,
+        'source' => true
     ];
 
     /**
@@ -669,7 +669,7 @@ class BraveResult implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets snippet
      *
-     * @return \ScrapeBadger\Model\Snippet|null
+     * @return string|null
      */
     public function getSnippet()
     {
@@ -679,14 +679,21 @@ class BraveResult implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets snippet
      *
-     * @param \ScrapeBadger\Model\Snippet|null $snippet snippet
+     * @param string|null $snippet snippet
      *
      * @return self
      */
     public function setSnippet($snippet)
     {
         if (is_null($snippet)) {
-            throw new \InvalidArgumentException('non-nullable snippet cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'snippet');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('snippet', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['snippet'] = $snippet;
 
@@ -696,7 +703,7 @@ class BraveResult implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets description
      *
-     * @return \ScrapeBadger\Model\Description|null
+     * @return string|null
      */
     public function getDescription()
     {
@@ -706,7 +713,7 @@ class BraveResult implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets description
      *
-     * @param \ScrapeBadger\Model\Description|null $description description
+     * @param string|null $description description
      *
      * @return self
      */
@@ -730,7 +737,7 @@ class BraveResult implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets display_url
      *
-     * @return \ScrapeBadger\Model\DisplayUrl|null
+     * @return string|null
      */
     public function getDisplayUrl()
     {
@@ -740,14 +747,21 @@ class BraveResult implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets display_url
      *
-     * @param \ScrapeBadger\Model\DisplayUrl|null $display_url display_url
+     * @param string|null $display_url display_url
      *
      * @return self
      */
     public function setDisplayUrl($display_url)
     {
         if (is_null($display_url)) {
-            throw new \InvalidArgumentException('non-nullable display_url cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'display_url');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('display_url', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['display_url'] = $display_url;
 
@@ -757,7 +771,7 @@ class BraveResult implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets site_name
      *
-     * @return \ScrapeBadger\Model\SiteName|null
+     * @return string|null
      */
     public function getSiteName()
     {
@@ -767,14 +781,21 @@ class BraveResult implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets site_name
      *
-     * @param \ScrapeBadger\Model\SiteName|null $site_name site_name
+     * @param string|null $site_name site_name
      *
      * @return self
      */
     public function setSiteName($site_name)
     {
         if (is_null($site_name)) {
-            throw new \InvalidArgumentException('non-nullable site_name cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'site_name');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('site_name', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['site_name'] = $site_name;
 
@@ -784,7 +805,7 @@ class BraveResult implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets language
      *
-     * @return \ScrapeBadger\Model\Language1|null
+     * @return string|null
      */
     public function getLanguage()
     {
@@ -794,14 +815,21 @@ class BraveResult implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets language
      *
-     * @param \ScrapeBadger\Model\Language1|null $language language
+     * @param string|null $language language
      *
      * @return self
      */
     public function setLanguage($language)
     {
         if (is_null($language)) {
-            throw new \InvalidArgumentException('non-nullable language cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'language');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('language', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['language'] = $language;
 
@@ -811,7 +839,7 @@ class BraveResult implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets type
      *
-     * @return \ScrapeBadger\Model\Type|null
+     * @return string|null
      */
     public function getType()
     {
@@ -821,14 +849,21 @@ class BraveResult implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets type
      *
-     * @param \ScrapeBadger\Model\Type|null $type type
+     * @param string|null $type type
      *
      * @return self
      */
     public function setType($type)
     {
         if (is_null($type)) {
-            throw new \InvalidArgumentException('non-nullable type cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'type');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('type', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['type'] = $type;
 
@@ -838,7 +873,7 @@ class BraveResult implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets subtype
      *
-     * @return \ScrapeBadger\Model\Subtype|null
+     * @return string|null
      */
     public function getSubtype()
     {
@@ -848,14 +883,21 @@ class BraveResult implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets subtype
      *
-     * @param \ScrapeBadger\Model\Subtype|null $subtype subtype
+     * @param string|null $subtype subtype
      *
      * @return self
      */
     public function setSubtype($subtype)
     {
         if (is_null($subtype)) {
-            throw new \InvalidArgumentException('non-nullable subtype cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'subtype');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('subtype', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['subtype'] = $subtype;
 
@@ -865,7 +907,7 @@ class BraveResult implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets is_live
      *
-     * @return \ScrapeBadger\Model\IsLive|null
+     * @return bool|null
      */
     public function getIsLive()
     {
@@ -875,14 +917,21 @@ class BraveResult implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets is_live
      *
-     * @param \ScrapeBadger\Model\IsLive|null $is_live is_live
+     * @param bool|null $is_live is_live
      *
      * @return self
      */
     public function setIsLive($is_live)
     {
         if (is_null($is_live)) {
-            throw new \InvalidArgumentException('non-nullable is_live cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'is_live');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('is_live', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['is_live'] = $is_live;
 
@@ -892,7 +941,7 @@ class BraveResult implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets profile
      *
-     * @return \ScrapeBadger\Model\Profile|null
+     * @return array<string,mixed>|null
      */
     public function getProfile()
     {
@@ -902,14 +951,21 @@ class BraveResult implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets profile
      *
-     * @param \ScrapeBadger\Model\Profile|null $profile profile
+     * @param array<string,mixed>|null $profile profile
      *
      * @return self
      */
     public function setProfile($profile)
     {
         if (is_null($profile)) {
-            throw new \InvalidArgumentException('non-nullable profile cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'profile');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('profile', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['profile'] = $profile;
 
@@ -919,7 +975,7 @@ class BraveResult implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets meta_url
      *
-     * @return \ScrapeBadger\Model\MetaUrl|null
+     * @return array<string,mixed>|null
      */
     public function getMetaUrl()
     {
@@ -929,14 +985,21 @@ class BraveResult implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets meta_url
      *
-     * @param \ScrapeBadger\Model\MetaUrl|null $meta_url meta_url
+     * @param array<string,mixed>|null $meta_url meta_url
      *
      * @return self
      */
     public function setMetaUrl($meta_url)
     {
         if (is_null($meta_url)) {
-            throw new \InvalidArgumentException('non-nullable meta_url cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'meta_url');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('meta_url', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['meta_url'] = $meta_url;
 
@@ -946,7 +1009,7 @@ class BraveResult implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets thumbnail
      *
-     * @return \ScrapeBadger\Model\Thumbnail|null
+     * @return array<string,mixed>|null
      */
     public function getThumbnail()
     {
@@ -956,14 +1019,21 @@ class BraveResult implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets thumbnail
      *
-     * @param \ScrapeBadger\Model\Thumbnail|null $thumbnail thumbnail
+     * @param array<string,mixed>|null $thumbnail thumbnail
      *
      * @return self
      */
     public function setThumbnail($thumbnail)
     {
         if (is_null($thumbnail)) {
-            throw new \InvalidArgumentException('non-nullable thumbnail cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'thumbnail');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('thumbnail', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['thumbnail'] = $thumbnail;
 
@@ -973,7 +1043,7 @@ class BraveResult implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets age
      *
-     * @return \ScrapeBadger\Model\Age|null
+     * @return string|null
      */
     public function getAge()
     {
@@ -983,14 +1053,21 @@ class BraveResult implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets age
      *
-     * @param \ScrapeBadger\Model\Age|null $age age
+     * @param string|null $age age
      *
      * @return self
      */
     public function setAge($age)
     {
         if (is_null($age)) {
-            throw new \InvalidArgumentException('non-nullable age cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'age');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('age', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['age'] = $age;
 
@@ -1000,7 +1077,7 @@ class BraveResult implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets page_age
      *
-     * @return \ScrapeBadger\Model\PageAge|null
+     * @return string|null
      */
     public function getPageAge()
     {
@@ -1010,14 +1087,21 @@ class BraveResult implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets page_age
      *
-     * @param \ScrapeBadger\Model\PageAge|null $page_age page_age
+     * @param string|null $page_age page_age
      *
      * @return self
      */
     public function setPageAge($page_age)
     {
         if (is_null($page_age)) {
-            throw new \InvalidArgumentException('non-nullable page_age cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'page_age');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('page_age', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['page_age'] = $page_age;
 
@@ -1027,7 +1111,7 @@ class BraveResult implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets published_at
      *
-     * @return \ScrapeBadger\Model\PublishedAt|null
+     * @return string|null
      */
     public function getPublishedAt()
     {
@@ -1037,14 +1121,21 @@ class BraveResult implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets published_at
      *
-     * @param \ScrapeBadger\Model\PublishedAt|null $published_at published_at
+     * @param string|null $published_at published_at
      *
      * @return self
      */
     public function setPublishedAt($published_at)
     {
         if (is_null($published_at)) {
-            throw new \InvalidArgumentException('non-nullable published_at cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'published_at');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('published_at', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['published_at'] = $published_at;
 
@@ -1054,7 +1145,7 @@ class BraveResult implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets published_utc
      *
-     * @return \ScrapeBadger\Model\PublishedUtc|null
+     * @return float|null
      */
     public function getPublishedUtc()
     {
@@ -1064,14 +1155,21 @@ class BraveResult implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets published_utc
      *
-     * @param \ScrapeBadger\Model\PublishedUtc|null $published_utc published_utc
+     * @param float|null $published_utc published_utc
      *
      * @return self
      */
     public function setPublishedUtc($published_utc)
     {
         if (is_null($published_utc)) {
-            throw new \InvalidArgumentException('non-nullable published_utc cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'published_utc');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('published_utc', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['published_utc'] = $published_utc;
 
@@ -1081,7 +1179,7 @@ class BraveResult implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets page_fetched
      *
-     * @return \ScrapeBadger\Model\PageFetched|null
+     * @return string|null
      */
     public function getPageFetched()
     {
@@ -1091,14 +1189,21 @@ class BraveResult implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets page_fetched
      *
-     * @param \ScrapeBadger\Model\PageFetched|null $page_fetched page_fetched
+     * @param string|null $page_fetched page_fetched
      *
      * @return self
      */
     public function setPageFetched($page_fetched)
     {
         if (is_null($page_fetched)) {
-            throw new \InvalidArgumentException('non-nullable page_fetched cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'page_fetched');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('page_fetched', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['page_fetched'] = $page_fetched;
 
@@ -1108,7 +1213,7 @@ class BraveResult implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets page_fetched_at
      *
-     * @return \ScrapeBadger\Model\PageFetchedAt|null
+     * @return string|null
      */
     public function getPageFetchedAt()
     {
@@ -1118,14 +1223,21 @@ class BraveResult implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets page_fetched_at
      *
-     * @param \ScrapeBadger\Model\PageFetchedAt|null $page_fetched_at page_fetched_at
+     * @param string|null $page_fetched_at page_fetched_at
      *
      * @return self
      */
     public function setPageFetchedAt($page_fetched_at)
     {
         if (is_null($page_fetched_at)) {
-            throw new \InvalidArgumentException('non-nullable page_fetched_at cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'page_fetched_at');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('page_fetched_at', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['page_fetched_at'] = $page_fetched_at;
 
@@ -1135,7 +1247,7 @@ class BraveResult implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets page_fetched_utc
      *
-     * @return \ScrapeBadger\Model\PageFetchedUtc|null
+     * @return float|null
      */
     public function getPageFetchedUtc()
     {
@@ -1145,14 +1257,21 @@ class BraveResult implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets page_fetched_utc
      *
-     * @param \ScrapeBadger\Model\PageFetchedUtc|null $page_fetched_utc page_fetched_utc
+     * @param float|null $page_fetched_utc page_fetched_utc
      *
      * @return self
      */
     public function setPageFetchedUtc($page_fetched_utc)
     {
         if (is_null($page_fetched_utc)) {
-            throw new \InvalidArgumentException('non-nullable page_fetched_utc cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'page_fetched_utc');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('page_fetched_utc', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['page_fetched_utc'] = $page_fetched_utc;
 
@@ -1189,7 +1308,7 @@ class BraveResult implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets article
      *
-     * @return \ScrapeBadger\Model\Article|null
+     * @return array<string,mixed>|null
      */
     public function getArticle()
     {
@@ -1199,14 +1318,21 @@ class BraveResult implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets article
      *
-     * @param \ScrapeBadger\Model\Article|null $article article
+     * @param array<string,mixed>|null $article article
      *
      * @return self
      */
     public function setArticle($article)
     {
         if (is_null($article)) {
-            throw new \InvalidArgumentException('non-nullable article cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'article');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('article', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['article'] = $article;
 
@@ -1216,7 +1342,7 @@ class BraveResult implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets book
      *
-     * @return \ScrapeBadger\Model\Book|null
+     * @return array<string,mixed>|null
      */
     public function getBook()
     {
@@ -1226,14 +1352,21 @@ class BraveResult implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets book
      *
-     * @param \ScrapeBadger\Model\Book|null $book book
+     * @param array<string,mixed>|null $book book
      *
      * @return self
      */
     public function setBook($book)
     {
         if (is_null($book)) {
-            throw new \InvalidArgumentException('non-nullable book cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'book');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('book', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['book'] = $book;
 
@@ -1243,7 +1376,7 @@ class BraveResult implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets organization
      *
-     * @return \ScrapeBadger\Model\Organization|null
+     * @return array<string,mixed>|null
      */
     public function getOrganization()
     {
@@ -1253,14 +1386,21 @@ class BraveResult implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets organization
      *
-     * @param \ScrapeBadger\Model\Organization|null $organization organization
+     * @param array<string,mixed>|null $organization organization
      *
      * @return self
      */
     public function setOrganization($organization)
     {
         if (is_null($organization)) {
-            throw new \InvalidArgumentException('non-nullable organization cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'organization');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('organization', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['organization'] = $organization;
 
@@ -1270,7 +1410,7 @@ class BraveResult implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets location
      *
-     * @return \ScrapeBadger\Model\Location1|null
+     * @return array<string,mixed>|null
      */
     public function getLocation()
     {
@@ -1280,14 +1420,21 @@ class BraveResult implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets location
      *
-     * @param \ScrapeBadger\Model\Location1|null $location location
+     * @param array<string,mixed>|null $location location
      *
      * @return self
      */
     public function setLocation($location)
     {
         if (is_null($location)) {
-            throw new \InvalidArgumentException('non-nullable location cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'location');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('location', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['location'] = $location;
 
@@ -1297,7 +1444,7 @@ class BraveResult implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets product
      *
-     * @return \ScrapeBadger\Model\Product1|null
+     * @return array<string,mixed>|null
      */
     public function getProduct()
     {
@@ -1307,14 +1454,21 @@ class BraveResult implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets product
      *
-     * @param \ScrapeBadger\Model\Product1|null $product product
+     * @param array<string,mixed>|null $product product
      *
      * @return self
      */
     public function setProduct($product)
     {
         if (is_null($product)) {
-            throw new \InvalidArgumentException('non-nullable product cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'product');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('product', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['product'] = $product;
 
@@ -1324,7 +1478,7 @@ class BraveResult implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets product_cluster
      *
-     * @return \ScrapeBadger\Model\ProductCluster|null
+     * @return array<string,mixed>[]|null
      */
     public function getProductCluster()
     {
@@ -1334,14 +1488,21 @@ class BraveResult implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets product_cluster
      *
-     * @param \ScrapeBadger\Model\ProductCluster|null $product_cluster product_cluster
+     * @param array<string,mixed>[]|null $product_cluster product_cluster
      *
      * @return self
      */
     public function setProductCluster($product_cluster)
     {
         if (is_null($product_cluster)) {
-            throw new \InvalidArgumentException('non-nullable product_cluster cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'product_cluster');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('product_cluster', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['product_cluster'] = $product_cluster;
 
@@ -1351,7 +1512,7 @@ class BraveResult implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets rating
      *
-     * @return \ScrapeBadger\Model\Rating|null
+     * @return array<string,mixed>|null
      */
     public function getRating()
     {
@@ -1361,14 +1522,21 @@ class BraveResult implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets rating
      *
-     * @param \ScrapeBadger\Model\Rating|null $rating rating
+     * @param array<string,mixed>|null $rating rating
      *
      * @return self
      */
     public function setRating($rating)
     {
         if (is_null($rating)) {
-            throw new \InvalidArgumentException('non-nullable rating cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'rating');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('rating', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['rating'] = $rating;
 
@@ -1378,7 +1546,7 @@ class BraveResult implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets recipe
      *
-     * @return \ScrapeBadger\Model\Recipe|null
+     * @return array<string,mixed>|null
      */
     public function getRecipe()
     {
@@ -1388,14 +1556,21 @@ class BraveResult implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets recipe
      *
-     * @param \ScrapeBadger\Model\Recipe|null $recipe recipe
+     * @param array<string,mixed>|null $recipe recipe
      *
      * @return self
      */
     public function setRecipe($recipe)
     {
         if (is_null($recipe)) {
-            throw new \InvalidArgumentException('non-nullable recipe cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'recipe');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('recipe', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['recipe'] = $recipe;
 
@@ -1405,7 +1580,7 @@ class BraveResult implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets review
      *
-     * @return \ScrapeBadger\Model\Review1|null
+     * @return array<string,mixed>|null
      */
     public function getReview()
     {
@@ -1415,14 +1590,21 @@ class BraveResult implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets review
      *
-     * @param \ScrapeBadger\Model\Review1|null $review review
+     * @param array<string,mixed>|null $review review
      *
      * @return self
      */
     public function setReview($review)
     {
         if (is_null($review)) {
-            throw new \InvalidArgumentException('non-nullable review cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'review');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('review', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['review'] = $review;
 
@@ -1432,7 +1614,7 @@ class BraveResult implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets software
      *
-     * @return \ScrapeBadger\Model\Software|null
+     * @return array<string,mixed>|null
      */
     public function getSoftware()
     {
@@ -1442,14 +1624,21 @@ class BraveResult implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets software
      *
-     * @param \ScrapeBadger\Model\Software|null $software software
+     * @param array<string,mixed>|null $software software
      *
      * @return self
      */
     public function setSoftware($software)
     {
         if (is_null($software)) {
-            throw new \InvalidArgumentException('non-nullable software cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'software');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('software', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['software'] = $software;
 
@@ -1459,7 +1648,7 @@ class BraveResult implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets faq
      *
-     * @return \ScrapeBadger\Model\Faq|null
+     * @return mixed|null
      */
     public function getFaq()
     {
@@ -1469,14 +1658,21 @@ class BraveResult implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets faq
      *
-     * @param \ScrapeBadger\Model\Faq|null $faq faq
+     * @param mixed|null $faq faq
      *
      * @return self
      */
     public function setFaq($faq)
     {
         if (is_null($faq)) {
-            throw new \InvalidArgumentException('non-nullable faq cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'faq');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('faq', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['faq'] = $faq;
 
@@ -1486,7 +1682,7 @@ class BraveResult implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets qa
      *
-     * @return \ScrapeBadger\Model\Qa|null
+     * @return array<string,mixed>|null
      */
     public function getQa()
     {
@@ -1496,14 +1692,21 @@ class BraveResult implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets qa
      *
-     * @param \ScrapeBadger\Model\Qa|null $qa qa
+     * @param array<string,mixed>|null $qa qa
      *
      * @return self
      */
     public function setQa($qa)
     {
         if (is_null($qa)) {
-            throw new \InvalidArgumentException('non-nullable qa cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'qa');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('qa', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['qa'] = $qa;
 
@@ -1513,7 +1716,7 @@ class BraveResult implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets deep_results
      *
-     * @return \ScrapeBadger\Model\DeepResults|null
+     * @return array<string,mixed>|null
      */
     public function getDeepResults()
     {
@@ -1523,14 +1726,21 @@ class BraveResult implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets deep_results
      *
-     * @param \ScrapeBadger\Model\DeepResults|null $deep_results deep_results
+     * @param array<string,mixed>|null $deep_results deep_results
      *
      * @return self
      */
     public function setDeepResults($deep_results)
     {
         if (is_null($deep_results)) {
-            throw new \InvalidArgumentException('non-nullable deep_results cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'deep_results');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('deep_results', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['deep_results'] = $deep_results;
 
@@ -1540,7 +1750,7 @@ class BraveResult implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets cluster
      *
-     * @return \ScrapeBadger\Model\Cluster|null
+     * @return array<string,mixed>[]|null
      */
     public function getCluster()
     {
@@ -1550,14 +1760,21 @@ class BraveResult implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets cluster
      *
-     * @param \ScrapeBadger\Model\Cluster|null $cluster cluster
+     * @param array<string,mixed>[]|null $cluster cluster
      *
      * @return self
      */
     public function setCluster($cluster)
     {
         if (is_null($cluster)) {
-            throw new \InvalidArgumentException('non-nullable cluster cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'cluster');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('cluster', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['cluster'] = $cluster;
 
@@ -1567,7 +1784,7 @@ class BraveResult implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets video
      *
-     * @return \ScrapeBadger\Model\Video|null
+     * @return array<string,mixed>|null
      */
     public function getVideo()
     {
@@ -1577,14 +1794,21 @@ class BraveResult implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets video
      *
-     * @param \ScrapeBadger\Model\Video|null $video video
+     * @param array<string,mixed>|null $video video
      *
      * @return self
      */
     public function setVideo($video)
     {
         if (is_null($video)) {
-            throw new \InvalidArgumentException('non-nullable video cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'video');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('video', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['video'] = $video;
 
@@ -1594,7 +1818,7 @@ class BraveResult implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets properties
      *
-     * @return \ScrapeBadger\Model\Properties|null
+     * @return array<string,mixed>|null
      */
     public function getProperties()
     {
@@ -1604,14 +1828,21 @@ class BraveResult implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets properties
      *
-     * @param \ScrapeBadger\Model\Properties|null $properties properties
+     * @param array<string,mixed>|null $properties properties
      *
      * @return self
      */
     public function setProperties($properties)
     {
         if (is_null($properties)) {
-            throw new \InvalidArgumentException('non-nullable properties cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'properties');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('properties', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['properties'] = $properties;
 
@@ -1621,7 +1852,7 @@ class BraveResult implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets data
      *
-     * @return \ScrapeBadger\Model\Data|null
+     * @return array<string,mixed>|null
      */
     public function getData()
     {
@@ -1631,14 +1862,21 @@ class BraveResult implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets data
      *
-     * @param \ScrapeBadger\Model\Data|null $data data
+     * @param array<string,mixed>|null $data data
      *
      * @return self
      */
     public function setData($data)
     {
         if (is_null($data)) {
-            throw new \InvalidArgumentException('non-nullable data cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'data');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('data', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['data'] = $data;
 
@@ -1648,7 +1886,7 @@ class BraveResult implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets family_friendly
      *
-     * @return \ScrapeBadger\Model\FamilyFriendly|null
+     * @return bool|null
      */
     public function getFamilyFriendly()
     {
@@ -1658,14 +1896,21 @@ class BraveResult implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets family_friendly
      *
-     * @param \ScrapeBadger\Model\FamilyFriendly|null $family_friendly family_friendly
+     * @param bool|null $family_friendly family_friendly
      *
      * @return self
      */
     public function setFamilyFriendly($family_friendly)
     {
         if (is_null($family_friendly)) {
-            throw new \InvalidArgumentException('non-nullable family_friendly cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'family_friendly');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('family_friendly', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['family_friendly'] = $family_friendly;
 
@@ -1675,7 +1920,7 @@ class BraveResult implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets confidence
      *
-     * @return \ScrapeBadger\Model\Confidence|null
+     * @return string|null
      */
     public function getConfidence()
     {
@@ -1685,14 +1930,21 @@ class BraveResult implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets confidence
      *
-     * @param \ScrapeBadger\Model\Confidence|null $confidence confidence
+     * @param string|null $confidence confidence
      *
      * @return self
      */
     public function setConfidence($confidence)
     {
         if (is_null($confidence)) {
-            throw new \InvalidArgumentException('non-nullable confidence cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'confidence');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('confidence', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['confidence'] = $confidence;
 
@@ -1702,7 +1954,7 @@ class BraveResult implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets source
      *
-     * @return \ScrapeBadger\Model\Source|null
+     * @return string|null
      */
     public function getSource()
     {
@@ -1712,14 +1964,21 @@ class BraveResult implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets source
      *
-     * @param \ScrapeBadger\Model\Source|null $source source
+     * @param string|null $source source
      *
      * @return self
      */
     public function setSource($source)
     {
         if (is_null($source)) {
-            throw new \InvalidArgumentException('non-nullable source cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'source');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('source', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['source'] = $source;
 

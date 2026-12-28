@@ -10,8 +10,8 @@ Name | Type | Description | Notes
 **trustpilot_url** | **string** |  |
 **website_url** | **string** |  | [optional]
 **logo_url** | **string** |  | [optional]
-**trust_score** | **float** |  | [optional]
-**stars** | **float** |  | [optional]
+**trust_score** | **float** | TrustScore, 1.0-5.0. | [optional]
+**stars** | **float** | Star rating shown, in half stars. | [optional]
 **review_count** | **int** |  |
 **review_count_last_12_months** | **int** |  | [optional]
 **rating_distribution** | [**\ScrapeBadger\Model\RatingDistribution**](RatingDistribution.md) |  | [optional]

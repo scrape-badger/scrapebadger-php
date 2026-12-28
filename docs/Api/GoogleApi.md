@@ -1200,8 +1200,8 @@ $nfpr = 0; // int | Disable auto-correction
 $require_resolved_links = false; // bool | Accepted for compatibility with `GET /v1/google/search`. It does not apply to Light: a Light result whose link is still a Google redirect carries a `link_token` for `POST /v1/google/resolve`.
 $output = 'json'; // string
 $oq = 'oq_example'; // string | Original query sent to Google. Defaults to q; an empty string omits it.
-$sourceid = 'sourceid_example'; // string | Google source identifier. Defaults to chrome; an empty string omits it.
-$ie = 'ie_example'; // string | Google input encoding hint. Defaults to UTF-8; an empty string omits it.
+$sourceid = 'chrome'; // string | Google source identifier. Defaults to chrome; an empty string omits it.
+$ie = 'UTF-8'; // string | Google input encoding hint. Defaults to UTF-8; an empty string omits it.
 $google_domain = 'google_domain_example'; // string | Alias for domain; Google requests use google.com with country targeting.
 $lat = 3.4; // float | Latitude; supply together with lon instead of location or uule.
 $lon = 3.4; // float | Longitude; supply together with lat.
@@ -1266,8 +1266,8 @@ try {
 | **require_resolved_links** | **bool**| Accepted for compatibility with &#x60;GET /v1/google/search&#x60;. It does not apply to Light: a Light result whose link is still a Google redirect carries a &#x60;link_token&#x60; for &#x60;POST /v1/google/resolve&#x60;. | [optional] [default to false] |
 | **output** | **string**|  | [optional] [default to &#39;json&#39;] |
 | **oq** | **string**| Original query sent to Google. Defaults to q; an empty string omits it. | [optional] |
-| **sourceid** | **string**| Google source identifier. Defaults to chrome; an empty string omits it. | [optional] |
-| **ie** | **string**| Google input encoding hint. Defaults to UTF-8; an empty string omits it. | [optional] |
+| **sourceid** | **string**| Google source identifier. Defaults to chrome; an empty string omits it. | [optional] [default to &#39;chrome&#39;] |
+| **ie** | **string**| Google input encoding hint. Defaults to UTF-8; an empty string omits it. | [optional] [default to &#39;UTF-8&#39;] |
 | **google_domain** | **string**| Alias for domain; Google requests use google.com with country targeting. | [optional] |
 | **lat** | **float**| Latitude; supply together with lon instead of location or uule. | [optional] |
 | **lon** | **float**| Longitude; supply together with lat. | [optional] |
@@ -1662,8 +1662,8 @@ $ai_overview = false; // bool | Chase deferred AI Overview page_token with a fol
 $mode = 'full'; // string
 $expand_related_questions = 'expand_related_questions_example'; // string | Open all People Also Ask answers (true) or the first N (0-99).
 $oq = 'oq_example'; // string | Original query sent to Google. Defaults to q; an empty string omits it.
-$sourceid = 'sourceid_example'; // string | Google source identifier. Defaults to chrome; an empty string omits it.
-$ie = 'ie_example'; // string | Google input encoding hint. Defaults to UTF-8; an empty string omits it.
+$sourceid = 'chrome'; // string | Google source identifier. Defaults to chrome; an empty string omits it.
+$ie = 'UTF-8'; // string | Google input encoding hint. Defaults to UTF-8; an empty string omits it.
 $google_domain = 'google_domain_example'; // string | Alias for domain; Google requests use google.com with country targeting.
 $lat = 3.4; // float | Latitude; supply together with lon instead of location or uule.
 $lon = 3.4; // float | Longitude; supply together with lat.
@@ -1731,8 +1731,8 @@ try {
 | **mode** | **string**|  | [optional] [default to &#39;full&#39;] |
 | **expand_related_questions** | **string**| Open all People Also Ask answers (true) or the first N (0-99). | [optional] |
 | **oq** | **string**| Original query sent to Google. Defaults to q; an empty string omits it. | [optional] |
-| **sourceid** | **string**| Google source identifier. Defaults to chrome; an empty string omits it. | [optional] |
-| **ie** | **string**| Google input encoding hint. Defaults to UTF-8; an empty string omits it. | [optional] |
+| **sourceid** | **string**| Google source identifier. Defaults to chrome; an empty string omits it. | [optional] [default to &#39;chrome&#39;] |
+| **ie** | **string**| Google input encoding hint. Defaults to UTF-8; an empty string omits it. | [optional] [default to &#39;UTF-8&#39;] |
 | **google_domain** | **string**| Alias for domain; Google requests use google.com with country targeting. | [optional] |
 | **lat** | **float**| Latitude; supply together with lon instead of location or uule. | [optional] |
 | **lon** | **float**| Longitude; supply together with lat. | [optional] |

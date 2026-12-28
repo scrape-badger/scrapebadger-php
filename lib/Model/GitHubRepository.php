@@ -79,7 +79,7 @@ class GitHubRepository implements ModelInterface, ArrayAccess, \JsonSerializable
         'license' => 'string',
         'topics' => 'string[]',
         'participation' => 'int[]',
-        'updated_at' => 'string',
+        'updated_at' => '\DateTime',
         'updated_utc' => 'float'
     ];
 
@@ -91,19 +91,19 @@ class GitHubRepository implements ModelInterface, ArrayAccess, \JsonSerializable
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
-        'position' => null,
+        'position' => 'int64',
         'name' => null,
         'full_name' => null,
         'owner' => null,
         'link' => null,
-        'id' => null,
+        'id' => 'int64',
         'description' => null,
         'language' => null,
         'language_color' => null,
-        'stars' => null,
-        'forks' => null,
-        'issues' => null,
-        'pull_requests' => null,
+        'stars' => 'int64',
+        'forks' => 'int64',
+        'issues' => 'int64',
+        'pull_requests' => 'int64',
         'stars_approximate' => null,
         'forks_approximate' => null,
         'issues_approximate' => null,
@@ -112,9 +112,9 @@ class GitHubRepository implements ModelInterface, ArrayAccess, \JsonSerializable
         'is_fork' => null,
         'license' => null,
         'topics' => null,
-        'participation' => null,
-        'updated_at' => null,
-        'updated_utc' => null
+        'participation' => 'int64',
+        'updated_at' => 'date-time',
+        'updated_utc' => 'double'
     ];
 
     /**
@@ -1181,7 +1181,7 @@ class GitHubRepository implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets updated_at
      *
-     * @return string|null
+     * @return \DateTime|null
      */
     public function getUpdatedAt()
     {
@@ -1191,7 +1191,7 @@ class GitHubRepository implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets updated_at
      *
-     * @param string|null $updated_at updated_at
+     * @param \DateTime|null $updated_at updated_at
      *
      * @return self
      */

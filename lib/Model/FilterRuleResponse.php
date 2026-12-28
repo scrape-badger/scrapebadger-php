@@ -83,13 +83,13 @@ class FilterRuleResponse implements ModelInterface, ArrayAccess, \JsonSerializab
         'id' => null,
         'tag' => null,
         'query' => null,
-        'interval_seconds' => null,
-        'max_results_per_poll' => null,
+        'interval_seconds' => 'double',
+        'max_results_per_poll' => 'int64',
         'status' => null,
         'status_reason' => null,
         'webhook_url' => null,
         'webhook_secret_set' => null,
-        'total_credits_burned' => null,
+        'total_credits_burned' => 'double',
         'created_at' => 'date-time',
         'updated_at' => 'date-time'
     ];

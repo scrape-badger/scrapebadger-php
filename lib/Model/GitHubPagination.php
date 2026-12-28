@@ -74,11 +74,11 @@ class GitHubPagination implements ModelInterface, ArrayAccess, \JsonSerializable
       */
     protected static $openAPIFormats = [
         'has_next' => null,
-        'page' => null,
-        'next_page' => null,
+        'page' => 'int64',
+        'next_page' => 'int64',
         'next_page_token' => null,
-        'total' => null,
-        'page_count' => null
+        'total' => 'int64',
+        'page_count' => 'int64'
     ];
 
     /**
@@ -435,7 +435,7 @@ class GitHubPagination implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets next_page_token
      *
-     * @param string|null $next_page_token next_page_token
+     * @param string|null $next_page_token Opaque cursor for the stars tab only.
      *
      * @return self
      */

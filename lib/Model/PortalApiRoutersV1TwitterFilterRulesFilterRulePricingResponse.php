@@ -70,8 +70,8 @@ class PortalApiRoutersV1TwitterFilterRulesFilterRulePricingResponse implements M
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
-        'credits_per_empty_call' => null,
-        'credits_per_tweet_returned' => null
+        'credits_per_empty_call' => 'double',
+        'credits_per_tweet_returned' => 'double'
     ];
 
     /**

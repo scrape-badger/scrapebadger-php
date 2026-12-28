@@ -71,8 +71,8 @@ class AllegroFeatureMention implements ModelInterface, ArrayAccess, \JsonSeriali
       */
     protected static $openAPIFormats = [
         'source' => null,
-        'start' => null,
-        'end' => null
+        'start' => 'int64',
+        'end' => 'int64'
     ];
 
     /**

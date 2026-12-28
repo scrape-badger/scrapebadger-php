@@ -79,10 +79,10 @@ class AllegroReview implements ModelInterface, ArrayAccess, \JsonSerializable
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
-        'rating' => null,
+        'rating' => 'double',
         'body' => null,
         'published_at' => null,
-        'published_utc' => null,
+        'published_utc' => 'double',
         'id' => null,
         'source' => null,
         'seller' => null,
@@ -90,7 +90,7 @@ class AllegroReview implements ModelInterface, ArrayAccess, \JsonSerializable
         'pros' => null,
         'cons' => null,
         'flags' => null,
-        'helpful' => null
+        'helpful' => 'int64'
     ];
 
     /**

@@ -73,7 +73,7 @@ class GitHubActivityBlock implements ModelInterface, ArrayAccess, \JsonSerializa
     protected static $openAPIFormats = [
         'type' => null,
         'summary' => null,
-        'count' => null,
+        'count' => 'int64',
         'rows' => null
     ];
 

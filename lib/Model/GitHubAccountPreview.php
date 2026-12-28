@@ -73,7 +73,7 @@ class GitHubAccountPreview implements ModelInterface, ArrayAccess, \JsonSerializ
     protected static $openAPIFormats = [
         'login' => null,
         'link' => null,
-        'id' => null,
+        'id' => 'int64',
         'avatar_url' => null
     ];
 

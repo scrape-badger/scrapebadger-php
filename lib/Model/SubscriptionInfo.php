@@ -88,7 +88,7 @@ class SubscriptionInfo implements ModelInterface, ArrayAccess, \JsonSerializable
         'current_period_end' => 'date-time',
         'cancel_at_period_end' => null,
         'cancel_effective_at' => 'date-time',
-        'monthly_credits' => null,
+        'monthly_credits' => 'int64',
         'pending_plan_code' => null,
         'pending_plan_title' => null,
         'pending_change_effective_at' => 'date-time'

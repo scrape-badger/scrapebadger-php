@@ -72,7 +72,7 @@ class StockResponse implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPIFormats = [
         'market' => null,
         'products' => null,
-        'missing_product_ids' => null
+        'missing_product_ids' => 'int64'
     ];
 
     /**

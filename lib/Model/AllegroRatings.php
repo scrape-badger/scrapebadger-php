@@ -75,10 +75,10 @@ class AllegroRatings implements ModelInterface, ArrayAccess, \JsonSerializable
       */
     protected static $openAPIFormats = [
         'market' => null,
-        'total_results' => null,
-        'total_pages' => null,
-        'page' => null,
-        'next_page' => null,
+        'total_results' => 'int64',
+        'total_pages' => 'int64',
+        'page' => 'int64',
+        'next_page' => 'int64',
         'seller_id' => null,
         'ratings' => null
     ];

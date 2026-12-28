@@ -4649,6 +4649,9 @@ class GumtreeApi
         if ($distance !== null && $distance > 1000) {
             throw new \InvalidArgumentException('invalid value for "$distance" when calling GumtreeApi.gumtreeSearchListings, must be smaller than or equal to 1000.');
         }
+        if ($distance !== null && $distance <= 0) {
+            throw new \InvalidArgumentException('invalid value for "$distance" when calling GumtreeApi.gumtreeSearchListings, must be bigger than 0.');
+        }
         
         if ($min_price !== null && $min_price < 0) {
             throw new \InvalidArgumentException('invalid value for "$min_price" when calling GumtreeApi.gumtreeSearchListings, must be bigger than or equal to 0.');

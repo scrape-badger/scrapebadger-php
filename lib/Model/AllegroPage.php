@@ -84,16 +84,16 @@ class AllegroPage implements ModelInterface, ArrayAccess, \JsonSerializable
         'suggested_category_path' => null,
         'search_phrase' => null,
         'order' => null,
-        'available_count' => null,
-        'products_count' => null,
-        'applied_filters_count' => null,
+        'available_count' => 'int64',
+        'products_count' => 'int64',
+        'applied_filters_count' => 'int64',
         'products_listing' => null,
         'result_set_too_large' => null,
         'market' => null,
-        'page' => null,
-        'total_results' => null,
-        'total_pages' => null,
-        'next_page' => null,
+        'page' => 'int64',
+        'total_results' => 'int64',
+        'total_pages' => 'int64',
+        'next_page' => 'int64',
         'items' => null
     ];
 

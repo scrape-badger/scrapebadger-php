@@ -77,10 +77,10 @@ class GitHubActivityOverview implements ModelInterface, ArrayAccess, \JsonSerial
         'summary' => null,
         'description' => null,
         'repositories' => null,
-        'commits_percentage' => null,
-        'code_review_percentage' => null,
-        'pull_requests_percentage' => null,
-        'issues_percentage' => null
+        'commits_percentage' => 'int64',
+        'code_review_percentage' => 'int64',
+        'pull_requests_percentage' => 'int64',
+        'issues_percentage' => 'int64'
     ];
 
     /**

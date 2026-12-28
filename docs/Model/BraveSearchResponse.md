@@ -16,7 +16,7 @@ Name | Type | Description | Notes
 **fetched_utc** | **float** |  |
 **page** | **int** |  |
 **has_next** | **bool** |  |
-**next_page** | [**\ScrapeBadger\Model\NextPage**](NextPage.md) |  | [optional]
+**next_page** | **int** |  | [optional]
 **faq** | **array<string,mixed>[]** |  | [optional]
 **discussions** | [**\ScrapeBadger\Model\BraveResult[]**](BraveResult.md) |  | [optional]
 **videos** | [**\ScrapeBadger\Model\BraveResult[]**](BraveResult.md) |  | [optional]

@@ -158,16 +158,16 @@ class AutoScout24ListingDetail implements ModelInterface, ArrayAccess, \JsonSeri
         'description_html' => null,
         'status' => null,
         'currency' => null,
-        'price' => null,
+        'price' => 'double',
         'price_formatted' => null,
-        'net_price' => null,
-        'vat_rate' => null,
+        'net_price' => 'double',
+        'vat_rate' => 'double',
         'is_vat_deductible' => null,
         'is_negotiable' => null,
         'is_price_on_request' => null,
         'is_final_price' => null,
-        'median_price' => null,
-        'price_evaluation' => null,
+        'median_price' => 'double',
+        'price_evaluation' => 'int64',
         'price_details' => null,
         'prices' => null,
         'super_deal' => null,
@@ -175,26 +175,26 @@ class AutoScout24ListingDetail implements ModelInterface, ArrayAccess, \JsonSeri
         'model' => null,
         'variant' => null,
         'version' => null,
-        'mileage_km' => null,
+        'mileage_km' => 'int64',
         'first_registration' => null,
-        'registration_year' => null,
-        'registration_month' => null,
-        'power_kw' => null,
-        'power_hp' => null,
-        'displacement_cc' => null,
+        'registration_year' => 'int64',
+        'registration_month' => 'int64',
+        'power_kw' => 'double',
+        'power_hp' => 'double',
+        'displacement_cc' => 'int64',
         'transmission' => null,
         'body_type' => null,
         'fuel' => null,
         'fuel_type' => null,
-        'seats' => null,
-        'doors' => null,
+        'seats' => 'int64',
+        'doors' => 'int64',
         'vehicle' => null,
         'equipment' => null,
         'images' => null,
         'header_image' => null,
         'image_alt_text' => null,
         'is_cover_image_placeholder' => null,
-        'cover_image_attractiveness' => null,
+        'cover_image_attractiveness' => 'double',
         'youtube_link' => null,
         'twinner_url' => null,
         'has_360_view' => null,
@@ -204,9 +204,9 @@ class AutoScout24ListingDetail implements ModelInterface, ArrayAccess, \JsonSeri
         'seller' => null,
         'location' => null,
         'ratings' => null,
-        'rating' => null,
-        'rating_count' => null,
-        'recommend_percentage' => null,
+        'rating' => 'double',
+        'rating_count' => 'int64',
+        'recommend_percentage' => 'double',
         'whatsapp_number' => null,
         'identifier' => null,
         'article_type' => null,
@@ -215,9 +215,9 @@ class AutoScout24ListingDetail implements ModelInterface, ArrayAccess, \JsonSeri
         'is_deliverable' => null,
         'availability' => null,
         'available_at' => null,
-        'available_utc' => null,
+        'available_utc' => 'double',
         'created_at' => null,
-        'created_utc' => null,
+        'created_utc' => 'double',
         'leasing_details' => null,
         'warranty' => null,
         'has_warranty' => null,
@@ -1687,7 +1687,7 @@ class AutoScout24ListingDetail implements ModelInterface, ArrayAccess, \JsonSeri
     /**
      * Sets first_registration
      *
-     * @param string|null $first_registration first_registration
+     * @param string|null $first_registration Month precision, YYYY-MM; no invented day or timestamp.
      *
      * @return self
      */
@@ -3188,7 +3188,7 @@ class AutoScout24ListingDetail implements ModelInterface, ArrayAccess, \JsonSeri
     /**
      * Sets financing_and_insurance
      *
-     * @param mixed|null $financing_and_insurance financing_and_insurance
+     * @param mixed|null $financing_and_insurance Summary of the financing, insurance and leasing offers shown on the listing (no tracking links).
      *
      * @return self
      */
@@ -3222,7 +3222,7 @@ class AutoScout24ListingDetail implements ModelInterface, ArrayAccess, \JsonSeri
     /**
      * Sets online_purchase
      *
-     * @param mixed|null $online_purchase online_purchase
+     * @param mixed|null $online_purchase Online-purchase (smyle) details; null for ordinary dealer listings.
      *
      * @return self
      */

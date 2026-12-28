@@ -95,8 +95,8 @@ class GitHubProfileResponse implements ModelInterface, ArrayAccess, \JsonSeriali
         'organizations' => null,
         'sponsors' => null,
         'sponsoring' => null,
-        'additional_sponsors_count' => null,
-        'additional_sponsoring_count' => null,
+        'additional_sponsors_count' => 'int64',
+        'additional_sponsoring_count' => 'int64',
         'achievements' => null,
         'highlights' => null,
         'contributions' => null,
@@ -806,7 +806,7 @@ class GitHubProfileResponse implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Sets contributions
      *
-     * @param \ScrapeBadger\Model\GitHubContributions|null $contributions contributions
+     * @param \ScrapeBadger\Model\GitHubContributions|null $contributions Public user overview only; omitted for organizations and other tabs.
      *
      * @return self
      */

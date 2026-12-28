@@ -69,7 +69,7 @@ class BravePagedResponse implements ModelInterface, ArrayAccess, \JsonSerializab
         'fetched_utc' => 'float',
         'page' => 'int',
         'has_next' => 'bool',
-        'next_page' => '\ScrapeBadger\Model\NextPage'
+        'next_page' => 'int'
     ];
 
     /**
@@ -84,15 +84,15 @@ class BravePagedResponse implements ModelInterface, ArrayAccess, \JsonSerializab
         'country' => null,
         'ui_language' => null,
         'safe_search' => null,
-        'result_count' => null,
+        'result_count' => 'int64',
         'results' => null,
         'query_info' => null,
         'source_url' => null,
         'fetched_at' => null,
-        'fetched_utc' => null,
-        'page' => null,
+        'fetched_utc' => 'double',
+        'page' => 'int64',
         'has_next' => null,
-        'next_page' => null
+        'next_page' => 'int64'
     ];
 
     /**
@@ -736,7 +736,7 @@ class BravePagedResponse implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Gets next_page
      *
-     * @return \ScrapeBadger\Model\NextPage|null
+     * @return int|null
      */
     public function getNextPage()
     {
@@ -746,7 +746,7 @@ class BravePagedResponse implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Sets next_page
      *
-     * @param \ScrapeBadger\Model\NextPage|null $next_page next_page
+     * @param int|null $next_page next_page
      *
      * @return self
      */

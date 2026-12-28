@@ -75,7 +75,7 @@ class CategoryInfo implements ModelInterface, ArrayAccess, \JsonSerializable
         'id' => null,
         'name' => null,
         'parent_id' => null,
-        'business_count' => null,
+        'business_count' => 'int64',
         'subcategories' => null
     ];
 

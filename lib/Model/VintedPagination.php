@@ -73,11 +73,11 @@ class VintedPagination implements ModelInterface, ArrayAccess, \JsonSerializable
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
-        'current_page' => null,
-        'total_pages' => null,
-        'total_entries' => null,
-        'per_page' => null,
-        'time' => null
+        'current_page' => 'int64',
+        'total_pages' => 'int64',
+        'total_entries' => 'int64',
+        'per_page' => 'int64',
+        'time' => 'int64'
     ];
 
     /**

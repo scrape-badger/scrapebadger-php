@@ -78,7 +78,7 @@ class GitHubRepositoryReference implements ModelInterface, ArrayAccess, \JsonSer
         'name' => null,
         'full_name' => null,
         'link' => null,
-        'id' => null,
+        'id' => 'int64',
         'owner' => null,
         'description' => null,
         'default_branch' => null,

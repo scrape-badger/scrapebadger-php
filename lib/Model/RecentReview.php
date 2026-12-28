@@ -73,7 +73,7 @@ class RecentReview implements ModelInterface, ArrayAccess, \JsonSerializable
       */
     protected static $openAPIFormats = [
         'id' => null,
-        'rating' => null,
+        'rating' => 'int64',
         'text' => null,
         'published_at' => null,
         'consumer_name' => null

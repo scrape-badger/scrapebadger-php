@@ -72,8 +72,8 @@ class GitHubForkComparison implements ModelInterface, ArrayAccess, \JsonSerializ
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
-        'ahead' => null,
-        'behind' => null,
+        'ahead' => 'int64',
+        'behind' => 'int64',
         'base_branch' => null,
         'current_ref' => null,
         'is_tracking_branch' => null

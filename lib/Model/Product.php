@@ -59,23 +59,23 @@ class Product implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPITypes = [
         'id' => 'int',
         'name' => 'string',
-        'product_code' => '\ScrapeBadger\Model\Productcode',
-        'brand_name' => '\ScrapeBadger\Model\Brandname',
-        'brand_id' => '\ScrapeBadger\Model\Brandid',
-        'colour' => '\ScrapeBadger\Model\Colour',
-        'colour_way_id' => '\ScrapeBadger\Model\Colourwayid',
-        'price' => '\ScrapeBadger\Model\ProductPrice',
-        'url' => '\ScrapeBadger\Model\Url',
-        'image_url' => '\ScrapeBadger\Model\Imageurl',
+        'product_code' => 'mixed',
+        'brand_name' => 'string',
+        'brand_id' => 'int',
+        'colour' => 'string',
+        'colour_way_id' => 'int',
+        'price' => '\ScrapeBadger\Model\Price',
+        'url' => 'string',
+        'image_url' => 'string',
         'additional_image_urls' => 'string[]',
         'images' => 'array<string,mixed>[]',
         'variants' => '\ScrapeBadger\Model\Variant[]',
-        'is_selling_fast' => '\ScrapeBadger\Model\Issellingfast',
-        'is_restocking_soon' => '\ScrapeBadger\Model\Isrestockingsoon',
-        'is_in_stock' => '\ScrapeBadger\Model\Isinstock',
-        'gender' => '\ScrapeBadger\Model\Gender',
-        'description' => '\ScrapeBadger\Model\Description1',
-        'ratings' => '\ScrapeBadger\Model\Ratings',
+        'is_selling_fast' => 'bool',
+        'is_restocking_soon' => 'bool',
+        'is_in_stock' => 'bool',
+        'gender' => 'string',
+        'description' => 'array<string,mixed>',
+        'ratings' => 'array<string,mixed>',
         'breadcrumbs' => 'array<string,mixed>[]'
     ];
 
@@ -87,13 +87,13 @@ class Product implements ModelInterface, ArrayAccess, \JsonSerializable
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
-        'id' => null,
+        'id' => 'int64',
         'name' => null,
         'product_code' => null,
         'brand_name' => null,
-        'brand_id' => null,
+        'brand_id' => 'int64',
         'colour' => null,
-        'colour_way_id' => null,
+        'colour_way_id' => 'int64',
         'price' => null,
         'url' => null,
         'image_url' => null,
@@ -117,23 +117,23 @@ class Product implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static array $openAPINullables = [
         'id' => false,
         'name' => false,
-        'product_code' => false,
-        'brand_name' => false,
-        'brand_id' => false,
-        'colour' => false,
-        'colour_way_id' => false,
-        'price' => false,
+        'product_code' => true,
+        'brand_name' => true,
+        'brand_id' => true,
+        'colour' => true,
+        'colour_way_id' => true,
+        'price' => true,
         'url' => true,
-        'image_url' => false,
+        'image_url' => true,
         'additional_image_urls' => false,
         'images' => false,
         'variants' => false,
-        'is_selling_fast' => false,
-        'is_restocking_soon' => false,
-        'is_in_stock' => false,
-        'gender' => false,
-        'description' => false,
-        'ratings' => false,
+        'is_selling_fast' => true,
+        'is_restocking_soon' => true,
+        'is_in_stock' => true,
+        'gender' => true,
+        'description' => true,
+        'ratings' => true,
         'breadcrumbs' => false
     ];
 
@@ -485,7 +485,7 @@ class Product implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets product_code
      *
-     * @return \ScrapeBadger\Model\Productcode|null
+     * @return mixed|null
      */
     public function getProductCode()
     {
@@ -495,14 +495,21 @@ class Product implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets product_code
      *
-     * @param \ScrapeBadger\Model\Productcode|null $product_code product_code
+     * @param mixed|null $product_code product_code
      *
      * @return self
      */
     public function setProductCode($product_code)
     {
         if (is_null($product_code)) {
-            throw new \InvalidArgumentException('non-nullable product_code cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'product_code');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('product_code', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['product_code'] = $product_code;
 
@@ -512,7 +519,7 @@ class Product implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets brand_name
      *
-     * @return \ScrapeBadger\Model\Brandname|null
+     * @return string|null
      */
     public function getBrandName()
     {
@@ -522,14 +529,21 @@ class Product implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets brand_name
      *
-     * @param \ScrapeBadger\Model\Brandname|null $brand_name brand_name
+     * @param string|null $brand_name brand_name
      *
      * @return self
      */
     public function setBrandName($brand_name)
     {
         if (is_null($brand_name)) {
-            throw new \InvalidArgumentException('non-nullable brand_name cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'brand_name');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('brand_name', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['brand_name'] = $brand_name;
 
@@ -539,7 +553,7 @@ class Product implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets brand_id
      *
-     * @return \ScrapeBadger\Model\Brandid|null
+     * @return int|null
      */
     public function getBrandId()
     {
@@ -549,14 +563,21 @@ class Product implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets brand_id
      *
-     * @param \ScrapeBadger\Model\Brandid|null $brand_id brand_id
+     * @param int|null $brand_id brand_id
      *
      * @return self
      */
     public function setBrandId($brand_id)
     {
         if (is_null($brand_id)) {
-            throw new \InvalidArgumentException('non-nullable brand_id cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'brand_id');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('brand_id', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['brand_id'] = $brand_id;
 
@@ -566,7 +587,7 @@ class Product implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets colour
      *
-     * @return \ScrapeBadger\Model\Colour|null
+     * @return string|null
      */
     public function getColour()
     {
@@ -576,14 +597,21 @@ class Product implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets colour
      *
-     * @param \ScrapeBadger\Model\Colour|null $colour colour
+     * @param string|null $colour colour
      *
      * @return self
      */
     public function setColour($colour)
     {
         if (is_null($colour)) {
-            throw new \InvalidArgumentException('non-nullable colour cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'colour');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('colour', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['colour'] = $colour;
 
@@ -593,7 +621,7 @@ class Product implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets colour_way_id
      *
-     * @return \ScrapeBadger\Model\Colourwayid|null
+     * @return int|null
      */
     public function getColourWayId()
     {
@@ -603,14 +631,21 @@ class Product implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets colour_way_id
      *
-     * @param \ScrapeBadger\Model\Colourwayid|null $colour_way_id colour_way_id
+     * @param int|null $colour_way_id colour_way_id
      *
      * @return self
      */
     public function setColourWayId($colour_way_id)
     {
         if (is_null($colour_way_id)) {
-            throw new \InvalidArgumentException('non-nullable colour_way_id cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'colour_way_id');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('colour_way_id', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['colour_way_id'] = $colour_way_id;
 
@@ -620,7 +655,7 @@ class Product implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets price
      *
-     * @return \ScrapeBadger\Model\ProductPrice|null
+     * @return \ScrapeBadger\Model\Price|null
      */
     public function getPrice()
     {
@@ -630,14 +665,21 @@ class Product implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets price
      *
-     * @param \ScrapeBadger\Model\ProductPrice|null $price price
+     * @param \ScrapeBadger\Model\Price|null $price price
      *
      * @return self
      */
     public function setPrice($price)
     {
         if (is_null($price)) {
-            throw new \InvalidArgumentException('non-nullable price cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'price');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('price', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['price'] = $price;
 
@@ -647,7 +689,7 @@ class Product implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets url
      *
-     * @return \ScrapeBadger\Model\Url|null
+     * @return string|null
      */
     public function getUrl()
     {
@@ -657,7 +699,7 @@ class Product implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets url
      *
-     * @param \ScrapeBadger\Model\Url|null $url url
+     * @param string|null $url url
      *
      * @return self
      */
@@ -681,7 +723,7 @@ class Product implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets image_url
      *
-     * @return \ScrapeBadger\Model\Imageurl|null
+     * @return string|null
      */
     public function getImageUrl()
     {
@@ -691,14 +733,21 @@ class Product implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets image_url
      *
-     * @param \ScrapeBadger\Model\Imageurl|null $image_url image_url
+     * @param string|null $image_url image_url
      *
      * @return self
      */
     public function setImageUrl($image_url)
     {
         if (is_null($image_url)) {
-            throw new \InvalidArgumentException('non-nullable image_url cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'image_url');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('image_url', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['image_url'] = $image_url;
 
@@ -789,7 +838,7 @@ class Product implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets is_selling_fast
      *
-     * @return \ScrapeBadger\Model\Issellingfast|null
+     * @return bool|null
      */
     public function getIsSellingFast()
     {
@@ -799,14 +848,21 @@ class Product implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets is_selling_fast
      *
-     * @param \ScrapeBadger\Model\Issellingfast|null $is_selling_fast is_selling_fast
+     * @param bool|null $is_selling_fast is_selling_fast
      *
      * @return self
      */
     public function setIsSellingFast($is_selling_fast)
     {
         if (is_null($is_selling_fast)) {
-            throw new \InvalidArgumentException('non-nullable is_selling_fast cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'is_selling_fast');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('is_selling_fast', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['is_selling_fast'] = $is_selling_fast;
 
@@ -816,7 +872,7 @@ class Product implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets is_restocking_soon
      *
-     * @return \ScrapeBadger\Model\Isrestockingsoon|null
+     * @return bool|null
      */
     public function getIsRestockingSoon()
     {
@@ -826,14 +882,21 @@ class Product implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets is_restocking_soon
      *
-     * @param \ScrapeBadger\Model\Isrestockingsoon|null $is_restocking_soon is_restocking_soon
+     * @param bool|null $is_restocking_soon is_restocking_soon
      *
      * @return self
      */
     public function setIsRestockingSoon($is_restocking_soon)
     {
         if (is_null($is_restocking_soon)) {
-            throw new \InvalidArgumentException('non-nullable is_restocking_soon cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'is_restocking_soon');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('is_restocking_soon', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['is_restocking_soon'] = $is_restocking_soon;
 
@@ -843,7 +906,7 @@ class Product implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets is_in_stock
      *
-     * @return \ScrapeBadger\Model\Isinstock|null
+     * @return bool|null
      */
     public function getIsInStock()
     {
@@ -853,14 +916,21 @@ class Product implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets is_in_stock
      *
-     * @param \ScrapeBadger\Model\Isinstock|null $is_in_stock is_in_stock
+     * @param bool|null $is_in_stock is_in_stock
      *
      * @return self
      */
     public function setIsInStock($is_in_stock)
     {
         if (is_null($is_in_stock)) {
-            throw new \InvalidArgumentException('non-nullable is_in_stock cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'is_in_stock');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('is_in_stock', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['is_in_stock'] = $is_in_stock;
 
@@ -870,7 +940,7 @@ class Product implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets gender
      *
-     * @return \ScrapeBadger\Model\Gender|null
+     * @return string|null
      */
     public function getGender()
     {
@@ -880,14 +950,21 @@ class Product implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets gender
      *
-     * @param \ScrapeBadger\Model\Gender|null $gender gender
+     * @param string|null $gender gender
      *
      * @return self
      */
     public function setGender($gender)
     {
         if (is_null($gender)) {
-            throw new \InvalidArgumentException('non-nullable gender cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'gender');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('gender', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['gender'] = $gender;
 
@@ -897,7 +974,7 @@ class Product implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets description
      *
-     * @return \ScrapeBadger\Model\Description1|null
+     * @return array<string,mixed>|null
      */
     public function getDescription()
     {
@@ -907,14 +984,21 @@ class Product implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets description
      *
-     * @param \ScrapeBadger\Model\Description1|null $description description
+     * @param array<string,mixed>|null $description description
      *
      * @return self
      */
     public function setDescription($description)
     {
         if (is_null($description)) {
-            throw new \InvalidArgumentException('non-nullable description cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'description');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('description', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['description'] = $description;
 
@@ -924,7 +1008,7 @@ class Product implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets ratings
      *
-     * @return \ScrapeBadger\Model\Ratings|null
+     * @return array<string,mixed>|null
      */
     public function getRatings()
     {
@@ -934,14 +1018,21 @@ class Product implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets ratings
      *
-     * @param \ScrapeBadger\Model\Ratings|null $ratings ratings
+     * @param array<string,mixed>|null $ratings ratings
      *
      * @return self
      */
     public function setRatings($ratings)
     {
         if (is_null($ratings)) {
-            throw new \InvalidArgumentException('non-nullable ratings cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'ratings');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('ratings', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['ratings'] = $ratings;
 

@@ -71,8 +71,8 @@ class GitHubCalendarDay implements ModelInterface, ArrayAccess, \JsonSerializabl
       */
     protected static $openAPIFormats = [
         'date' => 'date',
-        'count' => null,
-        'level' => null
+        'count' => 'int64',
+        'level' => 'int64'
     ];
 
     /**

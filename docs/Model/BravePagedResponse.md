@@ -16,6 +16,6 @@ Name | Type | Description | Notes
 **fetched_utc** | **float** |  |
 **page** | **int** |  |
 **has_next** | **bool** |  |
-**next_page** | [**\ScrapeBadger\Model\NextPage**](NextPage.md) |  | [optional]
+**next_page** | **int** |  | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

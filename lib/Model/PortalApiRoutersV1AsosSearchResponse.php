@@ -58,12 +58,12 @@ class PortalApiRoutersV1AsosSearchResponse implements ModelInterface, ArrayAcces
       */
     protected static $openAPITypes = [
         'market' => 'string',
-        'search_term' => '\ScrapeBadger\Model\Searchterm',
-        'category_name' => '\ScrapeBadger\Model\Categoryname',
+        'search_term' => 'string',
+        'category_name' => 'string',
         'total_results' => 'int',
         'offset' => 'int',
         'limit' => 'int',
-        'next_offset' => '\ScrapeBadger\Model\NextOffset',
+        'next_offset' => 'int',
         'products' => '\ScrapeBadger\Model\Product[]',
         'facets' => 'array<string,mixed>[]'
     ];
@@ -79,10 +79,10 @@ class PortalApiRoutersV1AsosSearchResponse implements ModelInterface, ArrayAcces
         'market' => null,
         'search_term' => null,
         'category_name' => null,
-        'total_results' => null,
-        'offset' => null,
-        'limit' => null,
-        'next_offset' => null,
+        'total_results' => 'int64',
+        'offset' => 'int64',
+        'limit' => 'int64',
+        'next_offset' => 'int64',
         'products' => null,
         'facets' => null
     ];
@@ -94,12 +94,12 @@ class PortalApiRoutersV1AsosSearchResponse implements ModelInterface, ArrayAcces
       */
     protected static array $openAPINullables = [
         'market' => false,
-        'search_term' => false,
-        'category_name' => false,
+        'search_term' => true,
+        'category_name' => true,
         'total_results' => false,
         'offset' => false,
         'limit' => false,
-        'next_offset' => false,
+        'next_offset' => true,
         'products' => false,
         'facets' => false
     ];
@@ -390,7 +390,7 @@ class PortalApiRoutersV1AsosSearchResponse implements ModelInterface, ArrayAcces
     /**
      * Gets search_term
      *
-     * @return \ScrapeBadger\Model\Searchterm|null
+     * @return string|null
      */
     public function getSearchTerm()
     {
@@ -400,14 +400,21 @@ class PortalApiRoutersV1AsosSearchResponse implements ModelInterface, ArrayAcces
     /**
      * Sets search_term
      *
-     * @param \ScrapeBadger\Model\Searchterm|null $search_term search_term
+     * @param string|null $search_term search_term
      *
      * @return self
      */
     public function setSearchTerm($search_term)
     {
         if (is_null($search_term)) {
-            throw new \InvalidArgumentException('non-nullable search_term cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'search_term');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('search_term', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['search_term'] = $search_term;
 
@@ -417,7 +424,7 @@ class PortalApiRoutersV1AsosSearchResponse implements ModelInterface, ArrayAcces
     /**
      * Gets category_name
      *
-     * @return \ScrapeBadger\Model\Categoryname|null
+     * @return string|null
      */
     public function getCategoryName()
     {
@@ -427,14 +434,21 @@ class PortalApiRoutersV1AsosSearchResponse implements ModelInterface, ArrayAcces
     /**
      * Sets category_name
      *
-     * @param \ScrapeBadger\Model\Categoryname|null $category_name category_name
+     * @param string|null $category_name category_name
      *
      * @return self
      */
     public function setCategoryName($category_name)
     {
         if (is_null($category_name)) {
-            throw new \InvalidArgumentException('non-nullable category_name cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'category_name');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('category_name', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['category_name'] = $category_name;
 
@@ -525,7 +539,7 @@ class PortalApiRoutersV1AsosSearchResponse implements ModelInterface, ArrayAcces
     /**
      * Gets next_offset
      *
-     * @return \ScrapeBadger\Model\NextOffset|null
+     * @return int|null
      */
     public function getNextOffset()
     {
@@ -535,14 +549,21 @@ class PortalApiRoutersV1AsosSearchResponse implements ModelInterface, ArrayAcces
     /**
      * Sets next_offset
      *
-     * @param \ScrapeBadger\Model\NextOffset|null $next_offset next_offset
+     * @param int|null $next_offset next_offset
      *
      * @return self
      */
     public function setNextOffset($next_offset)
     {
         if (is_null($next_offset)) {
-            throw new \InvalidArgumentException('non-nullable next_offset cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'next_offset');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('next_offset', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['next_offset'] = $next_offset;
 

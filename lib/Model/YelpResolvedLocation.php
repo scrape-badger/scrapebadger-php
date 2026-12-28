@@ -75,8 +75,8 @@ class YelpResolvedLocation implements ModelInterface, ArrayAccess, \JsonSerializ
         'city' => null,
         'state' => null,
         'country' => null,
-        'latitude' => null,
-        'longitude' => null
+        'latitude' => 'double',
+        'longitude' => 'double'
     ];
 
     /**
@@ -432,7 +432,7 @@ class YelpResolvedLocation implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Sets latitude
      *
-     * @param float|null $latitude latitude
+     * @param float|null $latitude Search centre, not a business.
      *
      * @return self
      */

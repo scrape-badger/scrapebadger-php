@@ -71,7 +71,7 @@ class WebhookListResponse implements ModelInterface, ArrayAccess, \JsonSerializa
       */
     protected static $openAPIFormats = [
         'webhooks' => null,
-        'total' => null
+        'total' => 'int64'
     ];
 
     /**

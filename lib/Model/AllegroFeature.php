@@ -77,10 +77,10 @@ class AllegroFeature implements ModelInterface, ArrayAccess, \JsonSerializable
         'id' => null,
         'label' => null,
         'sentiment' => null,
-        'mentions' => null,
-        'positive' => null,
-        'negative' => null,
-        'neutral' => null
+        'mentions' => 'int64',
+        'positive' => 'int64',
+        'negative' => 'int64',
+        'neutral' => 'int64'
     ];
 
     /**

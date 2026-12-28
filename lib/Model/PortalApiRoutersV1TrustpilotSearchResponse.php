@@ -76,9 +76,9 @@ class PortalApiRoutersV1TrustpilotSearchResponse implements ModelInterface, Arra
     protected static $openAPIFormats = [
         'query' => null,
         'country' => null,
-        'page' => null,
-        'total_pages' => null,
-        'total_results' => null,
+        'page' => 'int64',
+        'total_pages' => 'int64',
+        'total_results' => 'int64',
         'has_more' => null,
         'businesses' => null
     ];

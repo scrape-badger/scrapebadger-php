@@ -73,8 +73,8 @@ class WebhookTestResponse implements ModelInterface, ArrayAccess, \JsonSerializa
       */
     protected static $openAPIFormats = [
         'success' => null,
-        'status_code' => null,
-        'response_time_ms' => null,
+        'status_code' => 'int64',
+        'response_time_ms' => 'double',
         'error' => null
     ];
 
@@ -357,7 +357,7 @@ class WebhookTestResponse implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets status_code
      *
-     * @param int|null $status_code status_code
+     * @param int|null $status_code HTTP status code from the webhook URL
      *
      * @return self
      */
@@ -418,7 +418,7 @@ class WebhookTestResponse implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets error
      *
-     * @param string|null $error error
+     * @param string|null $error Error message if delivery failed
      *
      * @return self
      */

@@ -77,10 +77,10 @@ class BraveAutocompleteResponse implements ModelInterface, ArrayAccess, \JsonSer
         'query' => null,
         'country' => null,
         'suggestions' => null,
-        'result_count' => null,
+        'result_count' => 'int64',
         'source_url' => null,
         'fetched_at' => null,
-        'fetched_utc' => null
+        'fetched_utc' => 'double'
     ];
 
     /**

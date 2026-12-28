@@ -60,7 +60,7 @@ class GitHubRepositoryRelease implements ModelInterface, ArrayAccess, \JsonSeria
         'name' => 'string',
         'link' => 'string',
         'tag' => 'string',
-        'published_at' => 'string',
+        'published_at' => '\DateTime',
         'published_utc' => 'float'
     ];
 
@@ -75,8 +75,8 @@ class GitHubRepositoryRelease implements ModelInterface, ArrayAccess, \JsonSeria
         'name' => null,
         'link' => null,
         'tag' => null,
-        'published_at' => null,
-        'published_utc' => null
+        'published_at' => 'date-time',
+        'published_utc' => 'double'
     ];
 
     /**
@@ -414,7 +414,7 @@ class GitHubRepositoryRelease implements ModelInterface, ArrayAccess, \JsonSeria
     /**
      * Gets published_at
      *
-     * @return string|null
+     * @return \DateTime|null
      */
     public function getPublishedAt()
     {
@@ -424,7 +424,7 @@ class GitHubRepositoryRelease implements ModelInterface, ArrayAccess, \JsonSeria
     /**
      * Sets published_at
      *
-     * @param string|null $published_at published_at
+     * @param \DateTime|null $published_at published_at
      *
      * @return self
      */

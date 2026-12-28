@@ -87,26 +87,26 @@ class AllegroOpinion implements ModelInterface, ArrayAccess, \JsonSerializable
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
-        'rating' => null,
+        'rating' => 'double',
         'body' => null,
         'published_at' => null,
-        'published_utc' => null,
+        'published_utc' => 'double',
         'feature_mentions' => null,
-        'helpful_percent' => null,
-        'unhelpful_percent' => null,
+        'helpful_percent' => 'double',
+        'unhelpful_percent' => 'double',
         'flags' => null,
         'translated_body' => null,
         'translated_pros' => null,
         'translated_cons' => null,
         'id' => null,
-        'rating_percent' => null,
+        'rating_percent' => 'int64',
         'pros' => null,
         'cons' => null,
         'language' => null,
         'source' => null,
         'seller' => null,
-        'helpful' => null,
-        'unhelpful' => null
+        'helpful' => 'int64',
+        'unhelpful' => 'int64'
     ];
 
     /**

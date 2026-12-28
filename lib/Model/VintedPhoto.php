@@ -75,12 +75,12 @@ class VintedPhoto implements ModelInterface, ArrayAccess, \JsonSerializable
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
-        'id' => null,
+        'id' => 'int64',
         'url' => null,
         'dominant_color' => null,
         'is_main' => null,
-        'width' => null,
-        'height' => null,
+        'width' => 'int64',
+        'height' => 'int64',
         'full_size_url' => null
     ];
 

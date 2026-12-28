@@ -204,6 +204,18 @@ class TikTokApiTest extends TestCase
     }
 
     /**
+     * Test case for tiktokGetNewHashtagVideos
+     *
+     * Get new hashtag videos.
+     *
+     */
+    public function testTiktokGetNewHashtagVideos()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for tiktokGetOembedMetadata
      *
      * Get oEmbed metadata.
@@ -282,6 +294,18 @@ class TikTokApiTest extends TestCase
      *
      */
     public function testTiktokGetUserVideos()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for tiktokGetVideoByUrl
+     *
+     * Get video by URL.
+     *
+     */
+    public function testTiktokGetVideoByUrl()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

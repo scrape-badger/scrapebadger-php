@@ -609,6 +609,7 @@ Class | Method | HTTP request | Description
 *TikTokApi* | [**tiktokGetLikedVideos**](docs/Api/TikTokApi.md#tiktokgetlikedvideos) | **GET** /v1/tiktok/users/{username}/liked | Get liked videos
 *TikTokApi* | [**tiktokGetMusicSoundDetail**](docs/Api/TikTokApi.md#tiktokgetmusicsounddetail) | **GET** /v1/tiktok/music/{music_id} | Get music/sound detail
 *TikTokApi* | [**tiktokGetMusicVideos**](docs/Api/TikTokApi.md#tiktokgetmusicvideos) | **GET** /v1/tiktok/music/{music_id}/videos | Get music videos
+*TikTokApi* | [**tiktokGetNewHashtagVideos**](docs/Api/TikTokApi.md#tiktokgetnewhashtagvideos) | **GET** /v1/tiktok/hashtags/{name}/videos/new | Get new hashtag videos
 *TikTokApi* | [**tiktokGetOembedMetadata**](docs/Api/TikTokApi.md#tiktokgetoembedmetadata) | **GET** /v1/tiktok/oembed | Get oEmbed metadata
 *TikTokApi* | [**tiktokGetRelatedVideos**](docs/Api/TikTokApi.md#tiktokgetrelatedvideos) | **GET** /v1/tiktok/videos/{video_id}/related | Get related videos
 *TikTokApi* | [**tiktokGetReposts**](docs/Api/TikTokApi.md#tiktokgetreposts) | **GET** /v1/tiktok/users/{username}/reposts | Get reposts
@@ -616,6 +617,7 @@ Class | Method | HTTP request | Description
 *TikTokApi* | [**tiktokGetTranscript**](docs/Api/TikTokApi.md#tiktokgettranscript) | **GET** /v1/tiktok/videos/{video_id}/transcript | Get transcript
 *TikTokApi* | [**tiktokGetUserProfile**](docs/Api/TikTokApi.md#tiktokgetuserprofile) | **GET** /v1/tiktok/users/{username} | Get user profile
 *TikTokApi* | [**tiktokGetUserVideos**](docs/Api/TikTokApi.md#tiktokgetuservideos) | **GET** /v1/tiktok/users/{username}/videos | Get user videos
+*TikTokApi* | [**tiktokGetVideoByUrl**](docs/Api/TikTokApi.md#tiktokgetvideobyurl) | **GET** /v1/tiktok/videos/by_url | Get video by URL
 *TikTokApi* | [**tiktokGetVideoDetail**](docs/Api/TikTokApi.md#tiktokgetvideodetail) | **GET** /v1/tiktok/videos/{video_id} | Get video detail
 *TikTokApi* | [**tiktokHealthCheck**](docs/Api/TikTokApi.md#tiktokhealthcheck) | **GET** /v1/tiktok/health | Health check
 *TikTokApi* | [**tiktokHealthCheckHead**](docs/Api/TikTokApi.md#tiktokhealthcheckhead) | **HEAD** /v1/tiktok/health | Health check

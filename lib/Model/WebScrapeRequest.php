@@ -82,7 +82,11 @@ class WebScrapeRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'escalate' => 'bool',
         'max_cost' => 'int',
         'ai_extract' => 'bool',
-        'ai_prompt' => 'string'
+        'ai_prompt' => 'string',
+        'wait_until' => 'string',
+        'follow_redirects' => 'bool',
+        'block_detection' => 'bool',
+        'preset' => 'string'
     ];
 
     /**
@@ -117,7 +121,11 @@ class WebScrapeRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'escalate' => null,
         'max_cost' => 'int64',
         'ai_extract' => null,
-        'ai_prompt' => null
+        'ai_prompt' => null,
+        'wait_until' => null,
+        'follow_redirects' => null,
+        'block_detection' => null,
+        'preset' => null
     ];
 
     /**
@@ -150,7 +158,11 @@ class WebScrapeRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'escalate' => false,
         'max_cost' => false,
         'ai_extract' => false,
-        'ai_prompt' => false
+        'ai_prompt' => false,
+        'wait_until' => false,
+        'follow_redirects' => false,
+        'block_detection' => false,
+        'preset' => false
     ];
 
     /**
@@ -263,7 +275,11 @@ class WebScrapeRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'escalate' => 'escalate',
         'max_cost' => 'max_cost',
         'ai_extract' => 'ai_extract',
-        'ai_prompt' => 'ai_prompt'
+        'ai_prompt' => 'ai_prompt',
+        'wait_until' => 'wait_until',
+        'follow_redirects' => 'follow_redirects',
+        'block_detection' => 'block_detection',
+        'preset' => 'preset'
     ];
 
     /**
@@ -296,7 +312,11 @@ class WebScrapeRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'escalate' => 'setEscalate',
         'max_cost' => 'setMaxCost',
         'ai_extract' => 'setAiExtract',
-        'ai_prompt' => 'setAiPrompt'
+        'ai_prompt' => 'setAiPrompt',
+        'wait_until' => 'setWaitUntil',
+        'follow_redirects' => 'setFollowRedirects',
+        'block_detection' => 'setBlockDetection',
+        'preset' => 'setPreset'
     ];
 
     /**
@@ -329,7 +349,11 @@ class WebScrapeRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'escalate' => 'getEscalate',
         'max_cost' => 'getMaxCost',
         'ai_extract' => 'getAiExtract',
-        'ai_prompt' => 'getAiPrompt'
+        'ai_prompt' => 'getAiPrompt',
+        'wait_until' => 'getWaitUntil',
+        'follow_redirects' => 'getFollowRedirects',
+        'block_detection' => 'getBlockDetection',
+        'preset' => 'getPreset'
     ];
 
     /**
@@ -388,6 +412,13 @@ class WebScrapeRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     public const FORMAT_HTML = 'html';
     public const FORMAT_MARKDOWN = 'markdown';
     public const FORMAT_TEXT = 'text';
+    public const WAIT_UNTIL_COMMIT = 'commit';
+    public const WAIT_UNTIL_DOMCONTENTLOADED = 'domcontentloaded';
+    public const WAIT_UNTIL_LOAD = 'load';
+    public const WAIT_UNTIL_NETWORKIDLE = 'networkidle';
+    public const PRESET_AUTO = 'auto';
+    public const PRESET_PREFER = 'prefer';
+    public const PRESET_OFF = 'off';
 
     /**
      * Gets allowable values of the enum
@@ -449,6 +480,35 @@ class WebScrapeRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
     /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getWaitUntilAllowableValues()
+    {
+        return [
+            self::WAIT_UNTIL_COMMIT,
+            self::WAIT_UNTIL_DOMCONTENTLOADED,
+            self::WAIT_UNTIL_LOAD,
+            self::WAIT_UNTIL_NETWORKIDLE,
+        ];
+    }
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getPresetAllowableValues()
+    {
+        return [
+            self::PRESET_AUTO,
+            self::PRESET_PREFER,
+            self::PRESET_OFF,
+        ];
+    }
+
+    /**
      * Associative array for storing property values
      *
      * @var mixed[]
@@ -488,6 +548,10 @@ class WebScrapeRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('max_cost', $data ?? [], null);
         $this->setIfExists('ai_extract', $data ?? [], false);
         $this->setIfExists('ai_prompt', $data ?? [], null);
+        $this->setIfExists('wait_until', $data ?? [], null);
+        $this->setIfExists('follow_redirects', $data ?? [], true);
+        $this->setIfExists('block_detection', $data ?? [], true);
+        $this->setIfExists('preset', $data ?? [], 'auto');
     }
 
     /**
@@ -552,6 +616,24 @@ class WebScrapeRequest implements ModelInterface, ArrayAccess, \JsonSerializable
             $invalidProperties[] = sprintf(
                 "invalid value '%s' for 'format', must be one of '%s'",
                 $this->container['format'],
+                implode("', '", $allowedValues)
+            );
+        }
+
+        $allowedValues = $this->getWaitUntilAllowableValues();
+        if (!is_null($this->container['wait_until']) && !in_array($this->container['wait_until'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'wait_until', must be one of '%s'",
+                $this->container['wait_until'],
+                implode("', '", $allowedValues)
+            );
+        }
+
+        $allowedValues = $this->getPresetAllowableValues();
+        if (!is_null($this->container['preset']) && !in_array($this->container['preset'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'preset', must be one of '%s'",
+                $this->container['preset'],
                 implode("', '", $allowedValues)
             );
         }
@@ -840,7 +922,7 @@ class WebScrapeRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets render_js
      *
-     * @param bool|null $render_js Force JavaScript rendering. Default: false.
+     * @param bool|null $render_js Render the page in a browser. Default: false.
      *
      * @return self
      */
@@ -1056,7 +1138,7 @@ class WebScrapeRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets country
      *
-     * @param string|null $country ISO 3166-1 alpha-2 country code for the proxy exit; the request goes out from an IP in that country (default US). Any alpha-2 code is accepted, with no allow-list. Targeting is country-level, not city-level. If no exit is available in that country the scrape fails (HTTP 200, success=false, error=fetch_failed) and is not billed; it never falls back to another country. A per-host override that pins a country takes precedence. Measured coverage per proxy tier: https://docs.scrapebadger.com/web-scraping/proxy-countries
+     * @param string|null $country ISO 3166-1 alpha-2 country code for the proxy exit; the request goes out from an IP in that country (default US). Any alpha-2 code is accepted, with no allow-list. Targeting is country-level, not city-level. If no exit is available in that country the scrape fails (HTTP 200, success=false, error=fetch_failed) and is not billed; it never falls back to another country. A host whose preset enforces a country keeps it; the response's preset.used.country is the country used. Measured coverage per proxy tier: https://docs.scrapebadger.com/web-scraping/proxy-countries
      *
      * @return self
      */
@@ -1282,6 +1364,134 @@ class WebScrapeRequest implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable ai_prompt cannot be null');
         }
         $this->container['ai_prompt'] = $ai_prompt;
+
+        return $this;
+    }
+
+    /**
+     * Gets wait_until
+     *
+     * @return string|null
+     */
+    public function getWaitUntil()
+    {
+        return $this->container['wait_until'];
+    }
+
+    /**
+     * Sets wait_until
+     *
+     * @param string|null $wait_until Browser rendering only (set render_js: true): the page event to wait for before reading the page. networkidle waits until the page has made no network request for 500 ms, for pages that load their content late; it is the slowest. Default: domcontentloaded.
+     *
+     * @return self
+     */
+    public function setWaitUntil($wait_until)
+    {
+        if (is_null($wait_until)) {
+            throw new \InvalidArgumentException('non-nullable wait_until cannot be null');
+        }
+        $allowedValues = $this->getWaitUntilAllowableValues();
+        if (!in_array($wait_until, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'wait_until', must be one of '%s'",
+                    $wait_until,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['wait_until'] = $wait_until;
+
+        return $this;
+    }
+
+    /**
+     * Gets follow_redirects
+     *
+     * @return bool|null
+     */
+    public function getFollowRedirects()
+    {
+        return $this->container['follow_redirects'];
+    }
+
+    /**
+     * Sets follow_redirects
+     *
+     * @param bool|null $follow_redirects false returns the target's first answer (a 301 or 302 with its Location header) instead of following it. It is always an HTTP fetch, so it cannot be combined with render_js or other browser options. Default: true.
+     *
+     * @return self
+     */
+    public function setFollowRedirects($follow_redirects)
+    {
+        if (is_null($follow_redirects)) {
+            throw new \InvalidArgumentException('non-nullable follow_redirects cannot be null');
+        }
+        $this->container['follow_redirects'] = $follow_redirects;
+
+        return $this;
+    }
+
+    /**
+     * Gets block_detection
+     *
+     * @return bool|null
+     */
+    public function getBlockDetection()
+    {
+        return $this->container['block_detection'];
+    }
+
+    /**
+     * Sets block_detection
+     *
+     * @param bool|null $block_detection false returns whatever the target answered, including a page that looks blocked or empty, as a normal billed result. Use it for a site whose real pages are mistaken for a block. Default: true.
+     *
+     * @return self
+     */
+    public function setBlockDetection($block_detection)
+    {
+        if (is_null($block_detection)) {
+            throw new \InvalidArgumentException('non-nullable block_detection cannot be null');
+        }
+        $this->container['block_detection'] = $block_detection;
+
+        return $this;
+    }
+
+    /**
+     * Gets preset
+     *
+     * @return string|null
+     */
+    public function getPreset()
+    {
+        return $this->container['preset'];
+    }
+
+    /**
+     * Sets preset
+     *
+     * @param string|null $preset How to use the host's preset, the settings we found to work best there (GET /v1/web/presets/{host} shows them). auto: parameters you set to something other than their default win, the preset fills in the rest. prefer: the preset wins over your engine, render_js, proxy_tier, country and headers. off: only your own parameters. On a host whose preset is enforced the enforced settings always apply; the response's preset.ignored lists the parameters that were not used. Default: auto.
+     *
+     * @return self
+     */
+    public function setPreset($preset)
+    {
+        if (is_null($preset)) {
+            throw new \InvalidArgumentException('non-nullable preset cannot be null');
+        }
+        $allowedValues = $this->getPresetAllowableValues();
+        if (!in_array($preset, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'preset', must be one of '%s'",
+                    $preset,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['preset'] = $preset;
 
         return $this;
     }

@@ -234,6 +234,8 @@ docs/Model/VintedStatus.md
 docs/Model/VintedUserProfile.md
 docs/Model/VintedUserSummary.md
 docs/Model/WebDetectRequest.md
+docs/Model/WebPreset.md
+docs/Model/WebPresetSettings.md
 docs/Model/WebScrapeRequest.md
 docs/Model/WebhookCreate.md
 docs/Model/WebhookDeliveries.md
@@ -490,6 +492,8 @@ lib/Model/VintedStatus.php
 lib/Model/VintedUserProfile.php
 lib/Model/VintedUserSummary.php
 lib/Model/WebDetectRequest.php
+lib/Model/WebPreset.php
+lib/Model/WebPresetSettings.php
 lib/Model/WebScrapeRequest.php
 lib/Model/WebhookCreate.php
 lib/Model/WebhookDeliveries.php
@@ -743,6 +747,8 @@ test/Model/VintedStatusTest.php
 test/Model/VintedUserProfileTest.php
 test/Model/VintedUserSummaryTest.php
 test/Model/WebDetectRequestTest.php
+test/Model/WebPresetSettingsTest.php
+test/Model/WebPresetTest.php
 test/Model/WebScrapeRequestTest.php
 test/Model/WebhookCreateTest.php
 test/Model/WebhookDeliveriesTest.php

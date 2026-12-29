@@ -96,6 +96,18 @@ class WebApiTest extends TestCase
     }
 
     /**
+     * Test case for webGetAHostSPreset
+     *
+     * Get a host's preset.
+     *
+     */
+    public function testWebGetAHostSPreset()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for webPollAnAutoUnblockDiscoveryJob
      *
      * Poll an auto-unblock discovery job.

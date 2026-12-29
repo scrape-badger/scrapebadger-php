@@ -303,4 +303,40 @@ class WebScrapeRequestTest extends TestCase
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
+
+    /**
+     * Test attribute "wait_until"
+     */
+    public function testPropertyWaitUntil()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "follow_redirects"
+     */
+    public function testPropertyFollowRedirects()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "block_detection"
+     */
+    public function testPropertyBlockDetection()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "preset"
+     */
+    public function testPropertyPreset()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
 }

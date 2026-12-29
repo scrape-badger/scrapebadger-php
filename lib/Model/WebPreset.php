@@ -62,6 +62,7 @@ class WebPreset implements ModelInterface, ArrayAccess, \JsonSerializable
         'mode' => 'string',
         'locked' => 'string[]',
         'preset' => '\ScrapeBadger\Model\WebPresetSettings',
+        'rendering' => '\ScrapeBadger\Model\WebPresetSettings',
         'success_rate' => 'float',
         'requests' => 'int'
     ];
@@ -78,6 +79,7 @@ class WebPreset implements ModelInterface, ArrayAccess, \JsonSerializable
         'mode' => null,
         'locked' => null,
         'preset' => null,
+        'rendering' => null,
         'success_rate' => 'double',
         'requests' => 'int64'
     ];
@@ -92,6 +94,7 @@ class WebPreset implements ModelInterface, ArrayAccess, \JsonSerializable
         'mode' => false,
         'locked' => false,
         'preset' => true,
+        'rendering' => true,
         'success_rate' => true,
         'requests' => false
     ];
@@ -186,6 +189,7 @@ class WebPreset implements ModelInterface, ArrayAccess, \JsonSerializable
         'mode' => 'mode',
         'locked' => 'locked',
         'preset' => 'preset',
+        'rendering' => 'rendering',
         'success_rate' => 'success_rate',
         'requests' => 'requests'
     ];
@@ -200,6 +204,7 @@ class WebPreset implements ModelInterface, ArrayAccess, \JsonSerializable
         'mode' => 'setMode',
         'locked' => 'setLocked',
         'preset' => 'setPreset',
+        'rendering' => 'setRendering',
         'success_rate' => 'setSuccessRate',
         'requests' => 'setRequests'
     ];
@@ -214,6 +219,7 @@ class WebPreset implements ModelInterface, ArrayAccess, \JsonSerializable
         'mode' => 'getMode',
         'locked' => 'getLocked',
         'preset' => 'getPreset',
+        'rendering' => 'getRendering',
         'success_rate' => 'getSuccessRate',
         'requests' => 'getRequests'
     ];
@@ -315,6 +321,7 @@ class WebPreset implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('mode', $data ?? [], null);
         $this->setIfExists('locked', $data ?? [], null);
         $this->setIfExists('preset', $data ?? [], null);
+        $this->setIfExists('rendering', $data ?? [], null);
         $this->setIfExists('success_rate', $data ?? [], null);
         $this->setIfExists('requests', $data ?? [], null);
     }
@@ -518,6 +525,40 @@ class WebPreset implements ModelInterface, ArrayAccess, \JsonSerializable
             }
         }
         $this->container['preset'] = $preset;
+
+        return $this;
+    }
+
+    /**
+     * Gets rendering
+     *
+     * @return \ScrapeBadger\Model\WebPresetSettings|null
+     */
+    public function getRendering()
+    {
+        return $this->container['rendering'];
+    }
+
+    /**
+     * Sets rendering
+     *
+     * @param \ScrapeBadger\Model\WebPresetSettings|null $rendering What a request that renders runs on instead, on a host whose preset is a plain request; null when nothing special is known.
+     *
+     * @return self
+     */
+    public function setRendering($rendering)
+    {
+        if (is_null($rendering)) {
+            array_push($this->openAPINullablesSetToNull, 'rendering');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('rendering', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['rendering'] = $rendering;
 
         return $this;
     }

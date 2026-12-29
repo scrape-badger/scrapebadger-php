@@ -116,6 +116,15 @@ class WebPresetTest extends TestCase
     }
 
     /**
+     * Test attribute "rendering"
+     */
+    public function testPropertyRendering()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "success_rate"
      */
     public function testPropertySuccessRate()

@@ -3805,7 +3805,7 @@ try {
 ## `googleSearchProducts()`
 
 ```php
-googleSearchProducts($q, $gl, $min_price, $max_price, $sort_by, $hl, $domain, $lr, $page, $start, $free_shipping, $on_sale, $safe, $nfpr, $tbs, $shoprs, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2): mixed
+googleSearchProducts($q, $gl, $min_price, $max_price, $sort_by, $hl, $domain, $lr, $page, $start, $free_shipping, $on_sale, $include_ads, $safe, $nfpr, $tbs, $shoprs, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2): mixed
 ```
 
 Search products
@@ -3841,6 +3841,7 @@ $page = 56; // int | Page number, starting at 0.
 $start = 56; // int | Number of results to skip.
 $free_shipping = false; // bool | Only products with free shipping.
 $on_sale = false; // bool | Only products on sale.
+$include_ads = false; // bool | When the results page has no sponsored products, read them from Google's ad preview for the same search and country. ads_status then says present, absent (Google sent the preview and it had none) or unavailable (a retry may return them). Adds a few seconds when the preview is needed. First page only.
 $safe = 'off'; // string | SafeSearch: `active` or `off`.
 $nfpr = 0; // int | `1` turns off results for a corrected spelling.
 $tbs = 'tbs_example'; // string | Google's own advanced filter string.
@@ -3854,7 +3855,7 @@ $callback_url = 'callback_url_example'; // string | Query form of `X-Callback-UR
 $idempotency_key2 = 'idempotency_key_example'; // string | Query form of `Idempotency-Key`. Not sent to the scraper.
 
 try {
-    $result = $apiInstance->googleSearchProducts($q, $gl, $min_price, $max_price, $sort_by, $hl, $domain, $lr, $page, $start, $free_shipping, $on_sale, $safe, $nfpr, $tbs, $shoprs, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2);
+    $result = $apiInstance->googleSearchProducts($q, $gl, $min_price, $max_price, $sort_by, $hl, $domain, $lr, $page, $start, $free_shipping, $on_sale, $include_ads, $safe, $nfpr, $tbs, $shoprs, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling GoogleApi->googleSearchProducts: ', $e->getMessage(), PHP_EOL;
@@ -3877,6 +3878,7 @@ try {
 | **start** | **int**| Number of results to skip. | [optional] |
 | **free_shipping** | **bool**| Only products with free shipping. | [optional] [default to false] |
 | **on_sale** | **bool**| Only products on sale. | [optional] [default to false] |
+| **include_ads** | **bool**| When the results page has no sponsored products, read them from Google&#39;s ad preview for the same search and country. ads_status then says present, absent (Google sent the preview and it had none) or unavailable (a retry may return them). Adds a few seconds when the preview is needed. First page only. | [optional] [default to false] |
 | **safe** | **string**| SafeSearch: &#x60;active&#x60; or &#x60;off&#x60;. | [optional] [default to &#39;off&#39;] |
 | **nfpr** | **int**| &#x60;1&#x60; turns off results for a corrected spelling. | [optional] [default to 0] |
 | **tbs** | **string**| Google&#39;s own advanced filter string. | [optional] |

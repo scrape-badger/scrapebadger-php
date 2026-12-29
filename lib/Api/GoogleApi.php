@@ -25312,6 +25312,7 @@ class GoogleApi
      * @param  int $start Number of results to skip. (optional)
      * @param  bool $free_shipping Only products with free shipping. (optional, default to false)
      * @param  bool $on_sale Only products on sale. (optional, default to false)
+     * @param  bool $include_ads When the results page has no sponsored products, read them from Google&#39;s ad preview for the same search and country. ads_status then says present, absent (Google sent the preview and it had none) or unavailable (a retry may return them). Adds a few seconds when the preview is needed. First page only. (optional, default to false)
      * @param  string $safe SafeSearch: &#x60;active&#x60; or &#x60;off&#x60;. (optional, default to 'off')
      * @param  int $nfpr &#x60;1&#x60; turns off results for a corrected spelling. (optional, default to 0)
      * @param  string $tbs Google&#39;s own advanced filter string. (optional)
@@ -25329,9 +25330,9 @@ class GoogleApi
      * @throws \InvalidArgumentException
      * @return mixed|\ScrapeBadger\Model\HTTPValidationError|\ScrapeBadger\Model\AsyncAccepted
      */
-    public function googleSearchProducts($q, $gl = 'us', $min_price = null, $max_price = null, $sort_by = null, $hl = 'en', $domain = 'google.com', $lr = null, $page = null, $start = null, $free_shipping = false, $on_sale = false, $safe = 'off', $nfpr = 0, $tbs = null, $shoprs = null, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['googleSearchProducts'][0])
+    public function googleSearchProducts($q, $gl = 'us', $min_price = null, $max_price = null, $sort_by = null, $hl = 'en', $domain = 'google.com', $lr = null, $page = null, $start = null, $free_shipping = false, $on_sale = false, $include_ads = false, $safe = 'off', $nfpr = 0, $tbs = null, $shoprs = null, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['googleSearchProducts'][0])
     {
-        list($response) = $this->googleSearchProductsWithHttpInfo($q, $gl, $min_price, $max_price, $sort_by, $hl, $domain, $lr, $page, $start, $free_shipping, $on_sale, $safe, $nfpr, $tbs, $shoprs, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
+        list($response) = $this->googleSearchProductsWithHttpInfo($q, $gl, $min_price, $max_price, $sort_by, $hl, $domain, $lr, $page, $start, $free_shipping, $on_sale, $include_ads, $safe, $nfpr, $tbs, $shoprs, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
         return $response;
     }
 
@@ -25352,6 +25353,7 @@ class GoogleApi
      * @param  int $start Number of results to skip. (optional)
      * @param  bool $free_shipping Only products with free shipping. (optional, default to false)
      * @param  bool $on_sale Only products on sale. (optional, default to false)
+     * @param  bool $include_ads When the results page has no sponsored products, read them from Google&#39;s ad preview for the same search and country. ads_status then says present, absent (Google sent the preview and it had none) or unavailable (a retry may return them). Adds a few seconds when the preview is needed. First page only. (optional, default to false)
      * @param  string $safe SafeSearch: &#x60;active&#x60; or &#x60;off&#x60;. (optional, default to 'off')
      * @param  int $nfpr &#x60;1&#x60; turns off results for a corrected spelling. (optional, default to 0)
      * @param  string $tbs Google&#39;s own advanced filter string. (optional)
@@ -25369,9 +25371,9 @@ class GoogleApi
      * @throws \InvalidArgumentException
      * @return array of mixed|\ScrapeBadger\Model\HTTPValidationError|\ScrapeBadger\Model\AsyncAccepted, HTTP status code, HTTP response headers (array of strings)
      */
-    public function googleSearchProductsWithHttpInfo($q, $gl = 'us', $min_price = null, $max_price = null, $sort_by = null, $hl = 'en', $domain = 'google.com', $lr = null, $page = null, $start = null, $free_shipping = false, $on_sale = false, $safe = 'off', $nfpr = 0, $tbs = null, $shoprs = null, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['googleSearchProducts'][0])
+    public function googleSearchProductsWithHttpInfo($q, $gl = 'us', $min_price = null, $max_price = null, $sort_by = null, $hl = 'en', $domain = 'google.com', $lr = null, $page = null, $start = null, $free_shipping = false, $on_sale = false, $include_ads = false, $safe = 'off', $nfpr = 0, $tbs = null, $shoprs = null, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['googleSearchProducts'][0])
     {
-        $request = $this->googleSearchProductsRequest($q, $gl, $min_price, $max_price, $sort_by, $hl, $domain, $lr, $page, $start, $free_shipping, $on_sale, $safe, $nfpr, $tbs, $shoprs, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
+        $request = $this->googleSearchProductsRequest($q, $gl, $min_price, $max_price, $sort_by, $hl, $domain, $lr, $page, $start, $free_shipping, $on_sale, $include_ads, $safe, $nfpr, $tbs, $shoprs, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -25569,6 +25571,7 @@ class GoogleApi
      * @param  int $start Number of results to skip. (optional)
      * @param  bool $free_shipping Only products with free shipping. (optional, default to false)
      * @param  bool $on_sale Only products on sale. (optional, default to false)
+     * @param  bool $include_ads When the results page has no sponsored products, read them from Google&#39;s ad preview for the same search and country. ads_status then says present, absent (Google sent the preview and it had none) or unavailable (a retry may return them). Adds a few seconds when the preview is needed. First page only. (optional, default to false)
      * @param  string $safe SafeSearch: &#x60;active&#x60; or &#x60;off&#x60;. (optional, default to 'off')
      * @param  int $nfpr &#x60;1&#x60; turns off results for a corrected spelling. (optional, default to 0)
      * @param  string $tbs Google&#39;s own advanced filter string. (optional)
@@ -25585,9 +25588,9 @@ class GoogleApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function googleSearchProductsAsync($q, $gl = 'us', $min_price = null, $max_price = null, $sort_by = null, $hl = 'en', $domain = 'google.com', $lr = null, $page = null, $start = null, $free_shipping = false, $on_sale = false, $safe = 'off', $nfpr = 0, $tbs = null, $shoprs = null, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['googleSearchProducts'][0])
+    public function googleSearchProductsAsync($q, $gl = 'us', $min_price = null, $max_price = null, $sort_by = null, $hl = 'en', $domain = 'google.com', $lr = null, $page = null, $start = null, $free_shipping = false, $on_sale = false, $include_ads = false, $safe = 'off', $nfpr = 0, $tbs = null, $shoprs = null, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['googleSearchProducts'][0])
     {
-        return $this->googleSearchProductsAsyncWithHttpInfo($q, $gl, $min_price, $max_price, $sort_by, $hl, $domain, $lr, $page, $start, $free_shipping, $on_sale, $safe, $nfpr, $tbs, $shoprs, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType)
+        return $this->googleSearchProductsAsyncWithHttpInfo($q, $gl, $min_price, $max_price, $sort_by, $hl, $domain, $lr, $page, $start, $free_shipping, $on_sale, $include_ads, $safe, $nfpr, $tbs, $shoprs, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -25612,6 +25615,7 @@ class GoogleApi
      * @param  int $start Number of results to skip. (optional)
      * @param  bool $free_shipping Only products with free shipping. (optional, default to false)
      * @param  bool $on_sale Only products on sale. (optional, default to false)
+     * @param  bool $include_ads When the results page has no sponsored products, read them from Google&#39;s ad preview for the same search and country. ads_status then says present, absent (Google sent the preview and it had none) or unavailable (a retry may return them). Adds a few seconds when the preview is needed. First page only. (optional, default to false)
      * @param  string $safe SafeSearch: &#x60;active&#x60; or &#x60;off&#x60;. (optional, default to 'off')
      * @param  int $nfpr &#x60;1&#x60; turns off results for a corrected spelling. (optional, default to 0)
      * @param  string $tbs Google&#39;s own advanced filter string. (optional)
@@ -25628,10 +25632,10 @@ class GoogleApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function googleSearchProductsAsyncWithHttpInfo($q, $gl = 'us', $min_price = null, $max_price = null, $sort_by = null, $hl = 'en', $domain = 'google.com', $lr = null, $page = null, $start = null, $free_shipping = false, $on_sale = false, $safe = 'off', $nfpr = 0, $tbs = null, $shoprs = null, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['googleSearchProducts'][0])
+    public function googleSearchProductsAsyncWithHttpInfo($q, $gl = 'us', $min_price = null, $max_price = null, $sort_by = null, $hl = 'en', $domain = 'google.com', $lr = null, $page = null, $start = null, $free_shipping = false, $on_sale = false, $include_ads = false, $safe = 'off', $nfpr = 0, $tbs = null, $shoprs = null, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['googleSearchProducts'][0])
     {
         $returnType = 'mixed';
-        $request = $this->googleSearchProductsRequest($q, $gl, $min_price, $max_price, $sort_by, $hl, $domain, $lr, $page, $start, $free_shipping, $on_sale, $safe, $nfpr, $tbs, $shoprs, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
+        $request = $this->googleSearchProductsRequest($q, $gl, $min_price, $max_price, $sort_by, $hl, $domain, $lr, $page, $start, $free_shipping, $on_sale, $include_ads, $safe, $nfpr, $tbs, $shoprs, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -25684,6 +25688,7 @@ class GoogleApi
      * @param  int $start Number of results to skip. (optional)
      * @param  bool $free_shipping Only products with free shipping. (optional, default to false)
      * @param  bool $on_sale Only products on sale. (optional, default to false)
+     * @param  bool $include_ads When the results page has no sponsored products, read them from Google&#39;s ad preview for the same search and country. ads_status then says present, absent (Google sent the preview and it had none) or unavailable (a retry may return them). Adds a few seconds when the preview is needed. First page only. (optional, default to false)
      * @param  string $safe SafeSearch: &#x60;active&#x60; or &#x60;off&#x60;. (optional, default to 'off')
      * @param  int $nfpr &#x60;1&#x60; turns off results for a corrected spelling. (optional, default to 0)
      * @param  string $tbs Google&#39;s own advanced filter string. (optional)
@@ -25700,7 +25705,7 @@ class GoogleApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function googleSearchProductsRequest($q, $gl = 'us', $min_price = null, $max_price = null, $sort_by = null, $hl = 'en', $domain = 'google.com', $lr = null, $page = null, $start = null, $free_shipping = false, $on_sale = false, $safe = 'off', $nfpr = 0, $tbs = null, $shoprs = null, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['googleSearchProducts'][0])
+    public function googleSearchProductsRequest($q, $gl = 'us', $min_price = null, $max_price = null, $sort_by = null, $hl = 'en', $domain = 'google.com', $lr = null, $page = null, $start = null, $free_shipping = false, $on_sale = false, $include_ads = false, $safe = 'off', $nfpr = 0, $tbs = null, $shoprs = null, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['googleSearchProducts'][0])
     {
 
         // verify the required parameter 'q' is set
@@ -25725,6 +25730,7 @@ class GoogleApi
             throw new \InvalidArgumentException('invalid value for "$start" when calling GoogleApi.googleSearchProducts, must be bigger than or equal to 0.');
         }
         
+
 
 
 
@@ -25870,6 +25876,15 @@ class GoogleApi
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $on_sale,
             'on_sale', // param base name
+            'boolean', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $include_ads,
+            'include_ads', // param base name
             'boolean', // openApiType
             'form', // style
             true, // explode

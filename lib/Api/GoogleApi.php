@@ -12381,6 +12381,7 @@ class GoogleApi
      * @param  string $ibp Layout control (optional)
      * @param  string $uds Google filter string (optional)
      * @param  bool $ai_overview Chase deferred AI Overview page_token with a follow-up fetch and merge the result. Adds ~1s when the SERP defers the overview; the request price is unchanged. (optional, default to false)
+     * @param  bool $include_ads When the results page has no text ads, read them from Google&#39;s ad preview for the same search, country and location. search_metadata.ads_status says present, absent (Google sent the preview and it had no ads) or unavailable (a retry may return them). Adds a few seconds when the preview is needed. First page of JSON results only. (optional, default to false)
      * @param  string $mode mode (optional, default to 'full')
      * @param  string $expand_related_questions Open all People Also Ask answers (true) or the first N (0-99). (optional)
      * @param  string $oq Original query sent to Google. Defaults to q; an empty string omits it. (optional)
@@ -12419,9 +12420,9 @@ class GoogleApi
      * @throws \InvalidArgumentException
      * @return mixed|\ScrapeBadger\Model\HTTPValidationError|\ScrapeBadger\Model\AsyncAccepted
      */
-    public function googleGoogleWebSearch($q, $gl = 'us', $hl = 'en', $num = 10, $start = 0, $domain = 'google.com', $device = 'desktop', $user_agent = null, $require_resolved_links = false, $output = 'json', $location = null, $lr = null, $tbs = null, $safe = 'off', $uule = null, $filter = null, $nfpr = 0, $cr = null, $ludocid = null, $lsig = null, $kgmid = null, $si = null, $ibp = null, $uds = null, $ai_overview = false, $mode = 'full', $expand_related_questions = null, $oq = null, $sourceid = 'chrome', $ie = 'UTF-8', $google_domain = null, $lat = null, $lon = null, $radius = null, $color_scheme = null, $tbm = null, $udm = null, $no_cache = false, $as_dt = null, $as_epq = null, $as_eq = null, $as_lq = null, $as_nlo = null, $as_nhi = null, $as_oq = null, $as_q = null, $as_qdr = null, $as_rq = null, $as_sitesearch = null, $pages = 1, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['googleGoogleWebSearch'][0])
+    public function googleGoogleWebSearch($q, $gl = 'us', $hl = 'en', $num = 10, $start = 0, $domain = 'google.com', $device = 'desktop', $user_agent = null, $require_resolved_links = false, $output = 'json', $location = null, $lr = null, $tbs = null, $safe = 'off', $uule = null, $filter = null, $nfpr = 0, $cr = null, $ludocid = null, $lsig = null, $kgmid = null, $si = null, $ibp = null, $uds = null, $ai_overview = false, $include_ads = false, $mode = 'full', $expand_related_questions = null, $oq = null, $sourceid = 'chrome', $ie = 'UTF-8', $google_domain = null, $lat = null, $lon = null, $radius = null, $color_scheme = null, $tbm = null, $udm = null, $no_cache = false, $as_dt = null, $as_epq = null, $as_eq = null, $as_lq = null, $as_nlo = null, $as_nhi = null, $as_oq = null, $as_q = null, $as_qdr = null, $as_rq = null, $as_sitesearch = null, $pages = 1, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['googleGoogleWebSearch'][0])
     {
-        list($response) = $this->googleGoogleWebSearchWithHttpInfo($q, $gl, $hl, $num, $start, $domain, $device, $user_agent, $require_resolved_links, $output, $location, $lr, $tbs, $safe, $uule, $filter, $nfpr, $cr, $ludocid, $lsig, $kgmid, $si, $ibp, $uds, $ai_overview, $mode, $expand_related_questions, $oq, $sourceid, $ie, $google_domain, $lat, $lon, $radius, $color_scheme, $tbm, $udm, $no_cache, $as_dt, $as_epq, $as_eq, $as_lq, $as_nlo, $as_nhi, $as_oq, $as_q, $as_qdr, $as_rq, $as_sitesearch, $pages, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
+        list($response) = $this->googleGoogleWebSearchWithHttpInfo($q, $gl, $hl, $num, $start, $domain, $device, $user_agent, $require_resolved_links, $output, $location, $lr, $tbs, $safe, $uule, $filter, $nfpr, $cr, $ludocid, $lsig, $kgmid, $si, $ibp, $uds, $ai_overview, $include_ads, $mode, $expand_related_questions, $oq, $sourceid, $ie, $google_domain, $lat, $lon, $radius, $color_scheme, $tbm, $udm, $no_cache, $as_dt, $as_epq, $as_eq, $as_lq, $as_nlo, $as_nhi, $as_oq, $as_q, $as_qdr, $as_rq, $as_sitesearch, $pages, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
         return $response;
     }
 
@@ -12455,6 +12456,7 @@ class GoogleApi
      * @param  string $ibp Layout control (optional)
      * @param  string $uds Google filter string (optional)
      * @param  bool $ai_overview Chase deferred AI Overview page_token with a follow-up fetch and merge the result. Adds ~1s when the SERP defers the overview; the request price is unchanged. (optional, default to false)
+     * @param  bool $include_ads When the results page has no text ads, read them from Google&#39;s ad preview for the same search, country and location. search_metadata.ads_status says present, absent (Google sent the preview and it had no ads) or unavailable (a retry may return them). Adds a few seconds when the preview is needed. First page of JSON results only. (optional, default to false)
      * @param  string $mode (optional, default to 'full')
      * @param  string $expand_related_questions Open all People Also Ask answers (true) or the first N (0-99). (optional)
      * @param  string $oq Original query sent to Google. Defaults to q; an empty string omits it. (optional)
@@ -12493,9 +12495,9 @@ class GoogleApi
      * @throws \InvalidArgumentException
      * @return array of mixed|\ScrapeBadger\Model\HTTPValidationError|\ScrapeBadger\Model\AsyncAccepted, HTTP status code, HTTP response headers (array of strings)
      */
-    public function googleGoogleWebSearchWithHttpInfo($q, $gl = 'us', $hl = 'en', $num = 10, $start = 0, $domain = 'google.com', $device = 'desktop', $user_agent = null, $require_resolved_links = false, $output = 'json', $location = null, $lr = null, $tbs = null, $safe = 'off', $uule = null, $filter = null, $nfpr = 0, $cr = null, $ludocid = null, $lsig = null, $kgmid = null, $si = null, $ibp = null, $uds = null, $ai_overview = false, $mode = 'full', $expand_related_questions = null, $oq = null, $sourceid = 'chrome', $ie = 'UTF-8', $google_domain = null, $lat = null, $lon = null, $radius = null, $color_scheme = null, $tbm = null, $udm = null, $no_cache = false, $as_dt = null, $as_epq = null, $as_eq = null, $as_lq = null, $as_nlo = null, $as_nhi = null, $as_oq = null, $as_q = null, $as_qdr = null, $as_rq = null, $as_sitesearch = null, $pages = 1, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['googleGoogleWebSearch'][0])
+    public function googleGoogleWebSearchWithHttpInfo($q, $gl = 'us', $hl = 'en', $num = 10, $start = 0, $domain = 'google.com', $device = 'desktop', $user_agent = null, $require_resolved_links = false, $output = 'json', $location = null, $lr = null, $tbs = null, $safe = 'off', $uule = null, $filter = null, $nfpr = 0, $cr = null, $ludocid = null, $lsig = null, $kgmid = null, $si = null, $ibp = null, $uds = null, $ai_overview = false, $include_ads = false, $mode = 'full', $expand_related_questions = null, $oq = null, $sourceid = 'chrome', $ie = 'UTF-8', $google_domain = null, $lat = null, $lon = null, $radius = null, $color_scheme = null, $tbm = null, $udm = null, $no_cache = false, $as_dt = null, $as_epq = null, $as_eq = null, $as_lq = null, $as_nlo = null, $as_nhi = null, $as_oq = null, $as_q = null, $as_qdr = null, $as_rq = null, $as_sitesearch = null, $pages = 1, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['googleGoogleWebSearch'][0])
     {
-        $request = $this->googleGoogleWebSearchRequest($q, $gl, $hl, $num, $start, $domain, $device, $user_agent, $require_resolved_links, $output, $location, $lr, $tbs, $safe, $uule, $filter, $nfpr, $cr, $ludocid, $lsig, $kgmid, $si, $ibp, $uds, $ai_overview, $mode, $expand_related_questions, $oq, $sourceid, $ie, $google_domain, $lat, $lon, $radius, $color_scheme, $tbm, $udm, $no_cache, $as_dt, $as_epq, $as_eq, $as_lq, $as_nlo, $as_nhi, $as_oq, $as_q, $as_qdr, $as_rq, $as_sitesearch, $pages, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
+        $request = $this->googleGoogleWebSearchRequest($q, $gl, $hl, $num, $start, $domain, $device, $user_agent, $require_resolved_links, $output, $location, $lr, $tbs, $safe, $uule, $filter, $nfpr, $cr, $ludocid, $lsig, $kgmid, $si, $ibp, $uds, $ai_overview, $include_ads, $mode, $expand_related_questions, $oq, $sourceid, $ie, $google_domain, $lat, $lon, $radius, $color_scheme, $tbm, $udm, $no_cache, $as_dt, $as_epq, $as_eq, $as_lq, $as_nlo, $as_nhi, $as_oq, $as_q, $as_qdr, $as_rq, $as_sitesearch, $pages, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -12706,6 +12708,7 @@ class GoogleApi
      * @param  string $ibp Layout control (optional)
      * @param  string $uds Google filter string (optional)
      * @param  bool $ai_overview Chase deferred AI Overview page_token with a follow-up fetch and merge the result. Adds ~1s when the SERP defers the overview; the request price is unchanged. (optional, default to false)
+     * @param  bool $include_ads When the results page has no text ads, read them from Google&#39;s ad preview for the same search, country and location. search_metadata.ads_status says present, absent (Google sent the preview and it had no ads) or unavailable (a retry may return them). Adds a few seconds when the preview is needed. First page of JSON results only. (optional, default to false)
      * @param  string $mode (optional, default to 'full')
      * @param  string $expand_related_questions Open all People Also Ask answers (true) or the first N (0-99). (optional)
      * @param  string $oq Original query sent to Google. Defaults to q; an empty string omits it. (optional)
@@ -12743,9 +12746,9 @@ class GoogleApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function googleGoogleWebSearchAsync($q, $gl = 'us', $hl = 'en', $num = 10, $start = 0, $domain = 'google.com', $device = 'desktop', $user_agent = null, $require_resolved_links = false, $output = 'json', $location = null, $lr = null, $tbs = null, $safe = 'off', $uule = null, $filter = null, $nfpr = 0, $cr = null, $ludocid = null, $lsig = null, $kgmid = null, $si = null, $ibp = null, $uds = null, $ai_overview = false, $mode = 'full', $expand_related_questions = null, $oq = null, $sourceid = 'chrome', $ie = 'UTF-8', $google_domain = null, $lat = null, $lon = null, $radius = null, $color_scheme = null, $tbm = null, $udm = null, $no_cache = false, $as_dt = null, $as_epq = null, $as_eq = null, $as_lq = null, $as_nlo = null, $as_nhi = null, $as_oq = null, $as_q = null, $as_qdr = null, $as_rq = null, $as_sitesearch = null, $pages = 1, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['googleGoogleWebSearch'][0])
+    public function googleGoogleWebSearchAsync($q, $gl = 'us', $hl = 'en', $num = 10, $start = 0, $domain = 'google.com', $device = 'desktop', $user_agent = null, $require_resolved_links = false, $output = 'json', $location = null, $lr = null, $tbs = null, $safe = 'off', $uule = null, $filter = null, $nfpr = 0, $cr = null, $ludocid = null, $lsig = null, $kgmid = null, $si = null, $ibp = null, $uds = null, $ai_overview = false, $include_ads = false, $mode = 'full', $expand_related_questions = null, $oq = null, $sourceid = 'chrome', $ie = 'UTF-8', $google_domain = null, $lat = null, $lon = null, $radius = null, $color_scheme = null, $tbm = null, $udm = null, $no_cache = false, $as_dt = null, $as_epq = null, $as_eq = null, $as_lq = null, $as_nlo = null, $as_nhi = null, $as_oq = null, $as_q = null, $as_qdr = null, $as_rq = null, $as_sitesearch = null, $pages = 1, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['googleGoogleWebSearch'][0])
     {
-        return $this->googleGoogleWebSearchAsyncWithHttpInfo($q, $gl, $hl, $num, $start, $domain, $device, $user_agent, $require_resolved_links, $output, $location, $lr, $tbs, $safe, $uule, $filter, $nfpr, $cr, $ludocid, $lsig, $kgmid, $si, $ibp, $uds, $ai_overview, $mode, $expand_related_questions, $oq, $sourceid, $ie, $google_domain, $lat, $lon, $radius, $color_scheme, $tbm, $udm, $no_cache, $as_dt, $as_epq, $as_eq, $as_lq, $as_nlo, $as_nhi, $as_oq, $as_q, $as_qdr, $as_rq, $as_sitesearch, $pages, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType)
+        return $this->googleGoogleWebSearchAsyncWithHttpInfo($q, $gl, $hl, $num, $start, $domain, $device, $user_agent, $require_resolved_links, $output, $location, $lr, $tbs, $safe, $uule, $filter, $nfpr, $cr, $ludocid, $lsig, $kgmid, $si, $ibp, $uds, $ai_overview, $include_ads, $mode, $expand_related_questions, $oq, $sourceid, $ie, $google_domain, $lat, $lon, $radius, $color_scheme, $tbm, $udm, $no_cache, $as_dt, $as_epq, $as_eq, $as_lq, $as_nlo, $as_nhi, $as_oq, $as_q, $as_qdr, $as_rq, $as_sitesearch, $pages, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -12783,6 +12786,7 @@ class GoogleApi
      * @param  string $ibp Layout control (optional)
      * @param  string $uds Google filter string (optional)
      * @param  bool $ai_overview Chase deferred AI Overview page_token with a follow-up fetch and merge the result. Adds ~1s when the SERP defers the overview; the request price is unchanged. (optional, default to false)
+     * @param  bool $include_ads When the results page has no text ads, read them from Google&#39;s ad preview for the same search, country and location. search_metadata.ads_status says present, absent (Google sent the preview and it had no ads) or unavailable (a retry may return them). Adds a few seconds when the preview is needed. First page of JSON results only. (optional, default to false)
      * @param  string $mode (optional, default to 'full')
      * @param  string $expand_related_questions Open all People Also Ask answers (true) or the first N (0-99). (optional)
      * @param  string $oq Original query sent to Google. Defaults to q; an empty string omits it. (optional)
@@ -12820,10 +12824,10 @@ class GoogleApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function googleGoogleWebSearchAsyncWithHttpInfo($q, $gl = 'us', $hl = 'en', $num = 10, $start = 0, $domain = 'google.com', $device = 'desktop', $user_agent = null, $require_resolved_links = false, $output = 'json', $location = null, $lr = null, $tbs = null, $safe = 'off', $uule = null, $filter = null, $nfpr = 0, $cr = null, $ludocid = null, $lsig = null, $kgmid = null, $si = null, $ibp = null, $uds = null, $ai_overview = false, $mode = 'full', $expand_related_questions = null, $oq = null, $sourceid = 'chrome', $ie = 'UTF-8', $google_domain = null, $lat = null, $lon = null, $radius = null, $color_scheme = null, $tbm = null, $udm = null, $no_cache = false, $as_dt = null, $as_epq = null, $as_eq = null, $as_lq = null, $as_nlo = null, $as_nhi = null, $as_oq = null, $as_q = null, $as_qdr = null, $as_rq = null, $as_sitesearch = null, $pages = 1, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['googleGoogleWebSearch'][0])
+    public function googleGoogleWebSearchAsyncWithHttpInfo($q, $gl = 'us', $hl = 'en', $num = 10, $start = 0, $domain = 'google.com', $device = 'desktop', $user_agent = null, $require_resolved_links = false, $output = 'json', $location = null, $lr = null, $tbs = null, $safe = 'off', $uule = null, $filter = null, $nfpr = 0, $cr = null, $ludocid = null, $lsig = null, $kgmid = null, $si = null, $ibp = null, $uds = null, $ai_overview = false, $include_ads = false, $mode = 'full', $expand_related_questions = null, $oq = null, $sourceid = 'chrome', $ie = 'UTF-8', $google_domain = null, $lat = null, $lon = null, $radius = null, $color_scheme = null, $tbm = null, $udm = null, $no_cache = false, $as_dt = null, $as_epq = null, $as_eq = null, $as_lq = null, $as_nlo = null, $as_nhi = null, $as_oq = null, $as_q = null, $as_qdr = null, $as_rq = null, $as_sitesearch = null, $pages = 1, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['googleGoogleWebSearch'][0])
     {
         $returnType = 'mixed';
-        $request = $this->googleGoogleWebSearchRequest($q, $gl, $hl, $num, $start, $domain, $device, $user_agent, $require_resolved_links, $output, $location, $lr, $tbs, $safe, $uule, $filter, $nfpr, $cr, $ludocid, $lsig, $kgmid, $si, $ibp, $uds, $ai_overview, $mode, $expand_related_questions, $oq, $sourceid, $ie, $google_domain, $lat, $lon, $radius, $color_scheme, $tbm, $udm, $no_cache, $as_dt, $as_epq, $as_eq, $as_lq, $as_nlo, $as_nhi, $as_oq, $as_q, $as_qdr, $as_rq, $as_sitesearch, $pages, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
+        $request = $this->googleGoogleWebSearchRequest($q, $gl, $hl, $num, $start, $domain, $device, $user_agent, $require_resolved_links, $output, $location, $lr, $tbs, $safe, $uule, $filter, $nfpr, $cr, $ludocid, $lsig, $kgmid, $si, $ibp, $uds, $ai_overview, $include_ads, $mode, $expand_related_questions, $oq, $sourceid, $ie, $google_domain, $lat, $lon, $radius, $color_scheme, $tbm, $udm, $no_cache, $as_dt, $as_epq, $as_eq, $as_lq, $as_nlo, $as_nhi, $as_oq, $as_q, $as_qdr, $as_rq, $as_sitesearch, $pages, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -12889,6 +12893,7 @@ class GoogleApi
      * @param  string $ibp Layout control (optional)
      * @param  string $uds Google filter string (optional)
      * @param  bool $ai_overview Chase deferred AI Overview page_token with a follow-up fetch and merge the result. Adds ~1s when the SERP defers the overview; the request price is unchanged. (optional, default to false)
+     * @param  bool $include_ads When the results page has no text ads, read them from Google&#39;s ad preview for the same search, country and location. search_metadata.ads_status says present, absent (Google sent the preview and it had no ads) or unavailable (a retry may return them). Adds a few seconds when the preview is needed. First page of JSON results only. (optional, default to false)
      * @param  string $mode (optional, default to 'full')
      * @param  string $expand_related_questions Open all People Also Ask answers (true) or the first N (0-99). (optional)
      * @param  string $oq Original query sent to Google. Defaults to q; an empty string omits it. (optional)
@@ -12926,7 +12931,7 @@ class GoogleApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function googleGoogleWebSearchRequest($q, $gl = 'us', $hl = 'en', $num = 10, $start = 0, $domain = 'google.com', $device = 'desktop', $user_agent = null, $require_resolved_links = false, $output = 'json', $location = null, $lr = null, $tbs = null, $safe = 'off', $uule = null, $filter = null, $nfpr = 0, $cr = null, $ludocid = null, $lsig = null, $kgmid = null, $si = null, $ibp = null, $uds = null, $ai_overview = false, $mode = 'full', $expand_related_questions = null, $oq = null, $sourceid = 'chrome', $ie = 'UTF-8', $google_domain = null, $lat = null, $lon = null, $radius = null, $color_scheme = null, $tbm = null, $udm = null, $no_cache = false, $as_dt = null, $as_epq = null, $as_eq = null, $as_lq = null, $as_nlo = null, $as_nhi = null, $as_oq = null, $as_q = null, $as_qdr = null, $as_rq = null, $as_sitesearch = null, $pages = 1, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['googleGoogleWebSearch'][0])
+    public function googleGoogleWebSearchRequest($q, $gl = 'us', $hl = 'en', $num = 10, $start = 0, $domain = 'google.com', $device = 'desktop', $user_agent = null, $require_resolved_links = false, $output = 'json', $location = null, $lr = null, $tbs = null, $safe = 'off', $uule = null, $filter = null, $nfpr = 0, $cr = null, $ludocid = null, $lsig = null, $kgmid = null, $si = null, $ibp = null, $uds = null, $ai_overview = false, $include_ads = false, $mode = 'full', $expand_related_questions = null, $oq = null, $sourceid = 'chrome', $ie = 'UTF-8', $google_domain = null, $lat = null, $lon = null, $radius = null, $color_scheme = null, $tbm = null, $udm = null, $no_cache = false, $as_dt = null, $as_epq = null, $as_eq = null, $as_lq = null, $as_nlo = null, $as_nhi = null, $as_oq = null, $as_q = null, $as_qdr = null, $as_rq = null, $as_sitesearch = null, $pages = 1, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['googleGoogleWebSearch'][0])
     {
 
         // verify the required parameter 'q' is set
@@ -12958,6 +12963,7 @@ class GoogleApi
             throw new \InvalidArgumentException("invalid value for \"user_agent\" when calling GoogleApi.googleGoogleWebSearch, must conform to the pattern /^[^\\r\\n]*$/.");
         }
         
+
 
 
 
@@ -13283,6 +13289,15 @@ class GoogleApi
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $ai_overview,
             'ai_overview', // param base name
+            'boolean', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $include_ads,
+            'include_ads', // param base name
             'boolean', // openApiType
             'form', // style
             true, // explode

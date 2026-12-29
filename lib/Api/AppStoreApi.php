@@ -1219,6 +1219,7 @@ class AppStoreApi
      *
      * @param  string $artist_id Numeric artistId (developer id) (required)
      * @param  string $country country (optional, default to 'us')
+     * @param  int $limit Most apps to return, 1-200. (optional, default to 50)
      * @param  string $prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)
      * @param  string $x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. (optional)
      * @param  string $idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;. (optional)
@@ -1232,9 +1233,9 @@ class AppStoreApi
      * @throws \InvalidArgumentException
      * @return mixed|\ScrapeBadger\Model\HTTPValidationError|\ScrapeBadger\Model\AsyncAccepted
      */
-    public function appStoreGetDeveloperApps($artist_id, $country = 'us', $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['appStoreGetDeveloperApps'][0])
+    public function appStoreGetDeveloperApps($artist_id, $country = 'us', $limit = 50, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['appStoreGetDeveloperApps'][0])
     {
-        list($response) = $this->appStoreGetDeveloperAppsWithHttpInfo($artist_id, $country, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
+        list($response) = $this->appStoreGetDeveloperAppsWithHttpInfo($artist_id, $country, $limit, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
         return $response;
     }
 
@@ -1245,6 +1246,7 @@ class AppStoreApi
      *
      * @param  string $artist_id Numeric artistId (developer id) (required)
      * @param  string $country (optional, default to 'us')
+     * @param  int $limit Most apps to return, 1-200. (optional, default to 50)
      * @param  string $prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)
      * @param  string $x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. (optional)
      * @param  string $idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;. (optional)
@@ -1258,9 +1260,9 @@ class AppStoreApi
      * @throws \InvalidArgumentException
      * @return array of mixed|\ScrapeBadger\Model\HTTPValidationError|\ScrapeBadger\Model\AsyncAccepted, HTTP status code, HTTP response headers (array of strings)
      */
-    public function appStoreGetDeveloperAppsWithHttpInfo($artist_id, $country = 'us', $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['appStoreGetDeveloperApps'][0])
+    public function appStoreGetDeveloperAppsWithHttpInfo($artist_id, $country = 'us', $limit = 50, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['appStoreGetDeveloperApps'][0])
     {
-        $request = $this->appStoreGetDeveloperAppsRequest($artist_id, $country, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
+        $request = $this->appStoreGetDeveloperAppsRequest($artist_id, $country, $limit, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1448,6 +1450,7 @@ class AppStoreApi
      *
      * @param  string $artist_id Numeric artistId (developer id) (required)
      * @param  string $country (optional, default to 'us')
+     * @param  int $limit Most apps to return, 1-200. (optional, default to 50)
      * @param  string $prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)
      * @param  string $x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. (optional)
      * @param  string $idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;. (optional)
@@ -1460,9 +1463,9 @@ class AppStoreApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function appStoreGetDeveloperAppsAsync($artist_id, $country = 'us', $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['appStoreGetDeveloperApps'][0])
+    public function appStoreGetDeveloperAppsAsync($artist_id, $country = 'us', $limit = 50, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['appStoreGetDeveloperApps'][0])
     {
-        return $this->appStoreGetDeveloperAppsAsyncWithHttpInfo($artist_id, $country, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType)
+        return $this->appStoreGetDeveloperAppsAsyncWithHttpInfo($artist_id, $country, $limit, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1477,6 +1480,7 @@ class AppStoreApi
      *
      * @param  string $artist_id Numeric artistId (developer id) (required)
      * @param  string $country (optional, default to 'us')
+     * @param  int $limit Most apps to return, 1-200. (optional, default to 50)
      * @param  string $prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)
      * @param  string $x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. (optional)
      * @param  string $idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;. (optional)
@@ -1489,10 +1493,10 @@ class AppStoreApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function appStoreGetDeveloperAppsAsyncWithHttpInfo($artist_id, $country = 'us', $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['appStoreGetDeveloperApps'][0])
+    public function appStoreGetDeveloperAppsAsyncWithHttpInfo($artist_id, $country = 'us', $limit = 50, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['appStoreGetDeveloperApps'][0])
     {
         $returnType = 'mixed';
-        $request = $this->appStoreGetDeveloperAppsRequest($artist_id, $country, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
+        $request = $this->appStoreGetDeveloperAppsRequest($artist_id, $country, $limit, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1535,6 +1539,7 @@ class AppStoreApi
      *
      * @param  string $artist_id Numeric artistId (developer id) (required)
      * @param  string $country (optional, default to 'us')
+     * @param  int $limit Most apps to return, 1-200. (optional, default to 50)
      * @param  string $prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)
      * @param  string $x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. (optional)
      * @param  string $idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;. (optional)
@@ -1547,7 +1552,7 @@ class AppStoreApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function appStoreGetDeveloperAppsRequest($artist_id, $country = 'us', $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['appStoreGetDeveloperApps'][0])
+    public function appStoreGetDeveloperAppsRequest($artist_id, $country = 'us', $limit = 50, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['appStoreGetDeveloperApps'][0])
     {
 
         // verify the required parameter 'artist_id' is set
@@ -1558,6 +1563,13 @@ class AppStoreApi
         }
 
 
+        if ($limit !== null && $limit > 200) {
+            throw new \InvalidArgumentException('invalid value for "$limit" when calling AppStoreApi.appStoreGetDeveloperApps, must be smaller than or equal to 200.');
+        }
+        if ($limit !== null && $limit < 1) {
+            throw new \InvalidArgumentException('invalid value for "$limit" when calling AppStoreApi.appStoreGetDeveloperApps, must be bigger than or equal to 1.');
+        }
+        
 
 
         if ($idempotency_key !== null && strlen($idempotency_key) > 200) {
@@ -1593,6 +1605,15 @@ class AppStoreApi
             $country,
             'country', // param base name
             'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $limit,
+            'limit', // param base name
+            'integer', // openApiType
             'form', // style
             true, // explode
             false // required
@@ -2589,7 +2610,7 @@ class AppStoreApi
      * @param  string $query Search term, e.g. &#39;chat&#39; (required)
      * @param  string $country App Store country code (optional, default to 'us')
      * @param  string $entity software | iPadSoftware | macSoftware (optional, default to 'software')
-     * @param  int $limit limit (optional, default to 25)
+     * @param  int $limit limit (optional, default to 50)
      * @param  int $offset offset (optional, default to 0)
      * @param  string $lang Language, e.g. &#39;en_us&#39; (optional)
      * @param  string $prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)
@@ -2605,7 +2626,7 @@ class AppStoreApi
      * @throws \InvalidArgumentException
      * @return mixed|\ScrapeBadger\Model\HTTPValidationError|\ScrapeBadger\Model\AsyncAccepted
      */
-    public function appStoreSearchApps($query, $country = 'us', $entity = 'software', $limit = 25, $offset = 0, $lang = null, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['appStoreSearchApps'][0])
+    public function appStoreSearchApps($query, $country = 'us', $entity = 'software', $limit = 50, $offset = 0, $lang = null, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['appStoreSearchApps'][0])
     {
         list($response) = $this->appStoreSearchAppsWithHttpInfo($query, $country, $entity, $limit, $offset, $lang, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
         return $response;
@@ -2619,7 +2640,7 @@ class AppStoreApi
      * @param  string $query Search term, e.g. &#39;chat&#39; (required)
      * @param  string $country App Store country code (optional, default to 'us')
      * @param  string $entity software | iPadSoftware | macSoftware (optional, default to 'software')
-     * @param  int $limit (optional, default to 25)
+     * @param  int $limit (optional, default to 50)
      * @param  int $offset (optional, default to 0)
      * @param  string $lang Language, e.g. &#39;en_us&#39; (optional)
      * @param  string $prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)
@@ -2635,7 +2656,7 @@ class AppStoreApi
      * @throws \InvalidArgumentException
      * @return array of mixed|\ScrapeBadger\Model\HTTPValidationError|\ScrapeBadger\Model\AsyncAccepted, HTTP status code, HTTP response headers (array of strings)
      */
-    public function appStoreSearchAppsWithHttpInfo($query, $country = 'us', $entity = 'software', $limit = 25, $offset = 0, $lang = null, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['appStoreSearchApps'][0])
+    public function appStoreSearchAppsWithHttpInfo($query, $country = 'us', $entity = 'software', $limit = 50, $offset = 0, $lang = null, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['appStoreSearchApps'][0])
     {
         $request = $this->appStoreSearchAppsRequest($query, $country, $entity, $limit, $offset, $lang, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
 
@@ -2826,7 +2847,7 @@ class AppStoreApi
      * @param  string $query Search term, e.g. &#39;chat&#39; (required)
      * @param  string $country App Store country code (optional, default to 'us')
      * @param  string $entity software | iPadSoftware | macSoftware (optional, default to 'software')
-     * @param  int $limit (optional, default to 25)
+     * @param  int $limit (optional, default to 50)
      * @param  int $offset (optional, default to 0)
      * @param  string $lang Language, e.g. &#39;en_us&#39; (optional)
      * @param  string $prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)
@@ -2841,7 +2862,7 @@ class AppStoreApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function appStoreSearchAppsAsync($query, $country = 'us', $entity = 'software', $limit = 25, $offset = 0, $lang = null, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['appStoreSearchApps'][0])
+    public function appStoreSearchAppsAsync($query, $country = 'us', $entity = 'software', $limit = 50, $offset = 0, $lang = null, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['appStoreSearchApps'][0])
     {
         return $this->appStoreSearchAppsAsyncWithHttpInfo($query, $country, $entity, $limit, $offset, $lang, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType)
             ->then(
@@ -2859,7 +2880,7 @@ class AppStoreApi
      * @param  string $query Search term, e.g. &#39;chat&#39; (required)
      * @param  string $country App Store country code (optional, default to 'us')
      * @param  string $entity software | iPadSoftware | macSoftware (optional, default to 'software')
-     * @param  int $limit (optional, default to 25)
+     * @param  int $limit (optional, default to 50)
      * @param  int $offset (optional, default to 0)
      * @param  string $lang Language, e.g. &#39;en_us&#39; (optional)
      * @param  string $prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)
@@ -2874,7 +2895,7 @@ class AppStoreApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function appStoreSearchAppsAsyncWithHttpInfo($query, $country = 'us', $entity = 'software', $limit = 25, $offset = 0, $lang = null, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['appStoreSearchApps'][0])
+    public function appStoreSearchAppsAsyncWithHttpInfo($query, $country = 'us', $entity = 'software', $limit = 50, $offset = 0, $lang = null, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['appStoreSearchApps'][0])
     {
         $returnType = 'mixed';
         $request = $this->appStoreSearchAppsRequest($query, $country, $entity, $limit, $offset, $lang, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
@@ -2921,7 +2942,7 @@ class AppStoreApi
      * @param  string $query Search term, e.g. &#39;chat&#39; (required)
      * @param  string $country App Store country code (optional, default to 'us')
      * @param  string $entity software | iPadSoftware | macSoftware (optional, default to 'software')
-     * @param  int $limit (optional, default to 25)
+     * @param  int $limit (optional, default to 50)
      * @param  int $offset (optional, default to 0)
      * @param  string $lang Language, e.g. &#39;en_us&#39; (optional)
      * @param  string $prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)
@@ -2936,7 +2957,7 @@ class AppStoreApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function appStoreSearchAppsRequest($query, $country = 'us', $entity = 'software', $limit = 25, $offset = 0, $lang = null, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['appStoreSearchApps'][0])
+    public function appStoreSearchAppsRequest($query, $country = 'us', $entity = 'software', $limit = 50, $offset = 0, $lang = null, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['appStoreSearchApps'][0])
     {
 
         // verify the required parameter 'query' is set

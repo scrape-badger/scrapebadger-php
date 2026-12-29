@@ -1,6 +1,6 @@
 {
     "name": "scrape-badger/scrapebadger-php",
-    "version": "0.2.2",
+    "version": "0.3.0",
     "description": "Unified credit-based scraping API. https://docs.scrapebadger.com",
     "keywords": [
         "openapitools",

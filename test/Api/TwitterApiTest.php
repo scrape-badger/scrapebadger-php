@@ -168,6 +168,18 @@ class TwitterApiTest extends TestCase
     }
 
     /**
+     * Test case for twitterGetAboutThisAccount
+     *
+     * Get about this account.
+     *
+     */
+    public function testTwitterGetAboutThisAccount()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for twitterGetArticleById
      *
      * Get article by ID.
@@ -198,6 +210,30 @@ class TwitterApiTest extends TestCase
      *
      */
     public function testTwitterGetCommunityDetails()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for twitterGetCommunityMembers
+     *
+     * Get community members.
+     *
+     */
+    public function testTwitterGetCommunityMembers()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for twitterGetCommunityModerators
+     *
+     * Get community moderators.
+     *
+     */
+    public function testTwitterGetCommunityModerators()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
@@ -252,12 +288,84 @@ class TwitterApiTest extends TestCase
     }
 
     /**
+     * Test case for twitterGetFollowerIds
+     *
+     * Get follower ids.
+     *
+     */
+    public function testTwitterGetFollowerIds()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for twitterGetFollowingIds
+     *
+     * Get following ids.
+     *
+     */
+    public function testTwitterGetFollowingIds()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for twitterGetLatestFollowers
+     *
+     * Get latest followers.
+     *
+     */
+    public function testTwitterGetLatestFollowers()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for twitterGetLatestFollowing
+     *
+     * Get latest following.
+     *
+     */
+    public function testTwitterGetLatestFollowing()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for twitterGetListDetails
      *
      * Get list details.
      *
      */
     public function testTwitterGetListDetails()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for twitterGetListMembers
+     *
+     * Get list members.
+     *
+     */
+    public function testTwitterGetListMembers()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for twitterGetListSubscribers
+     *
+     * Get list subscribers.
+     *
+     */
+    public function testTwitterGetListSubscribers()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
@@ -318,6 +426,18 @@ class TwitterApiTest extends TestCase
      *
      */
     public function testTwitterGetStreamMonitor()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for twitterGetTrendLocations
+     *
+     * Get trend locations.
+     *
+     */
+    public function testTwitterGetTrendLocations()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
@@ -492,6 +612,18 @@ class TwitterApiTest extends TestCase
     }
 
     /**
+     * Test case for twitterGetUserHighlights
+     *
+     * Get user highlights.
+     *
+     */
+    public function testTwitterGetUserHighlights()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for twitterGetUserMentions
      *
      * Get user mentions.
@@ -522,6 +654,18 @@ class TwitterApiTest extends TestCase
      *
      */
     public function testTwitterGetUserTweets()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for twitterGetVerifiedFollowers
+     *
+     * Get verified followers.
+     *
+     */
+    public function testTwitterGetVerifiedFollowers()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
@@ -636,6 +780,18 @@ class TwitterApiTest extends TestCase
     }
 
     /**
+     * Test case for twitterSearchLists
+     *
+     * Search lists.
+     *
+     */
+    public function testTwitterSearchLists()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for twitterSearchPlaces
      *
      * Search places.
@@ -654,6 +810,18 @@ class TwitterApiTest extends TestCase
      *
      */
     public function testTwitterSearchTweetsAcrossCommunities()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for twitterSearchTweetsInACommunity
+     *
+     * Search tweets in a community.
+     *
+     */
+    public function testTwitterSearchTweetsInACommunity()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

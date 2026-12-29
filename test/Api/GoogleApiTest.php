@@ -72,6 +72,42 @@ class GoogleApiTest extends TestCase
     }
 
     /**
+     * Test case for googleFlightBookingOptions
+     *
+     * Flight booking options.
+     *
+     */
+    public function testGoogleFlightBookingOptions()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for googleGetAnAd
+     *
+     * Get an ad.
+     *
+     */
+    public function testGoogleGetAnAd()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for googleGetAnAdvertiser
+     *
+     * Get an advertiser.
+     *
+     */
+    public function testGoogleGetAnAdvertiser()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for googleGetAuthorCitationsPerYearChart
      *
      * Get author citations-per-year chart.
@@ -408,6 +444,30 @@ class GoogleApiTest extends TestCase
     }
 
     /**
+     * Test case for googleSearchAds
+     *
+     * Search ads.
+     *
+     */
+    public function testGoogleSearchAds()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for googleSearchAdvertisers
+     *
+     * Search advertisers.
+     *
+     */
+    public function testGoogleSearchAdvertisers()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for googleSearchGoogleImages
      *
      * Search Google Images.
@@ -462,6 +522,18 @@ class GoogleApiTest extends TestCase
      *
      */
     public function testGoogleSearchGoogleScholar()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for googleSearchGoogleTrends
+     *
+     * Search Google Trends.
+     *
+     */
+    public function testGoogleSearchGoogleTrends()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
@@ -534,6 +606,18 @@ class GoogleApiTest extends TestCase
      *
      */
     public function testGoogleTrendingNews()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for googleTrendingNow
+     *
+     * Trending now.
+     *
+     */
+    public function testGoogleTrendingNow()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

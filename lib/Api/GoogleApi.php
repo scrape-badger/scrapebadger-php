@@ -8824,6 +8824,7 @@ class GoogleApi
      * @param  bool $product Only the tiles Google marked buyable (price + stock), drawn from the same grid (optional, default to false)
      * @param  bool $visual_matches Always true in practice — &#x60;false&#x60; is reported back in &#x60;warnings&#x60; (optional, default to true)
      * @param  bool $exact_matches Return only the pages hosting this image, flagged exact_match. Available for most images (8/10 in sampling); falls back to the full grid otherwise, saying so in warnings (optional, default to false)
+     * @param  bool $image_only_fallback When Google does not answer the image together with &#x60;query&#x60;, return the matches for the image alone instead of an error, after about 15 seconds. &#x60;query_applied&#x60; in the response says whether the text was used, and &#x60;warnings&#x60; says when it was not. No effect without &#x60;query&#x60;. (optional, default to false)
      * @param  string $prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)
      * @param  string $x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. (optional)
      * @param  string $idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;. (optional)
@@ -8837,9 +8838,9 @@ class GoogleApi
      * @throws \InvalidArgumentException
      * @return mixed|\ScrapeBadger\Model\HTTPValidationError|\ScrapeBadger\Model\AsyncAccepted
      */
-    public function googleGoogleLensVisualSearch($url, $query = null, $country = null, $language = null, $gl = 'us', $hl = 'en', $product = false, $visual_matches = true, $exact_matches = false, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['googleGoogleLensVisualSearch'][0])
+    public function googleGoogleLensVisualSearch($url, $query = null, $country = null, $language = null, $gl = 'us', $hl = 'en', $product = false, $visual_matches = true, $exact_matches = false, $image_only_fallback = false, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['googleGoogleLensVisualSearch'][0])
     {
-        list($response) = $this->googleGoogleLensVisualSearchWithHttpInfo($url, $query, $country, $language, $gl, $hl, $product, $visual_matches, $exact_matches, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
+        list($response) = $this->googleGoogleLensVisualSearchWithHttpInfo($url, $query, $country, $language, $gl, $hl, $product, $visual_matches, $exact_matches, $image_only_fallback, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
         return $response;
     }
 
@@ -8857,6 +8858,7 @@ class GoogleApi
      * @param  bool $product Only the tiles Google marked buyable (price + stock), drawn from the same grid (optional, default to false)
      * @param  bool $visual_matches Always true in practice — &#x60;false&#x60; is reported back in &#x60;warnings&#x60; (optional, default to true)
      * @param  bool $exact_matches Return only the pages hosting this image, flagged exact_match. Available for most images (8/10 in sampling); falls back to the full grid otherwise, saying so in warnings (optional, default to false)
+     * @param  bool $image_only_fallback When Google does not answer the image together with &#x60;query&#x60;, return the matches for the image alone instead of an error, after about 15 seconds. &#x60;query_applied&#x60; in the response says whether the text was used, and &#x60;warnings&#x60; says when it was not. No effect without &#x60;query&#x60;. (optional, default to false)
      * @param  string $prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)
      * @param  string $x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. (optional)
      * @param  string $idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;. (optional)
@@ -8870,9 +8872,9 @@ class GoogleApi
      * @throws \InvalidArgumentException
      * @return array of mixed|\ScrapeBadger\Model\HTTPValidationError|\ScrapeBadger\Model\AsyncAccepted, HTTP status code, HTTP response headers (array of strings)
      */
-    public function googleGoogleLensVisualSearchWithHttpInfo($url, $query = null, $country = null, $language = null, $gl = 'us', $hl = 'en', $product = false, $visual_matches = true, $exact_matches = false, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['googleGoogleLensVisualSearch'][0])
+    public function googleGoogleLensVisualSearchWithHttpInfo($url, $query = null, $country = null, $language = null, $gl = 'us', $hl = 'en', $product = false, $visual_matches = true, $exact_matches = false, $image_only_fallback = false, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['googleGoogleLensVisualSearch'][0])
     {
-        $request = $this->googleGoogleLensVisualSearchRequest($url, $query, $country, $language, $gl, $hl, $product, $visual_matches, $exact_matches, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
+        $request = $this->googleGoogleLensVisualSearchRequest($url, $query, $country, $language, $gl, $hl, $product, $visual_matches, $exact_matches, $image_only_fallback, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -9067,6 +9069,7 @@ class GoogleApi
      * @param  bool $product Only the tiles Google marked buyable (price + stock), drawn from the same grid (optional, default to false)
      * @param  bool $visual_matches Always true in practice — &#x60;false&#x60; is reported back in &#x60;warnings&#x60; (optional, default to true)
      * @param  bool $exact_matches Return only the pages hosting this image, flagged exact_match. Available for most images (8/10 in sampling); falls back to the full grid otherwise, saying so in warnings (optional, default to false)
+     * @param  bool $image_only_fallback When Google does not answer the image together with &#x60;query&#x60;, return the matches for the image alone instead of an error, after about 15 seconds. &#x60;query_applied&#x60; in the response says whether the text was used, and &#x60;warnings&#x60; says when it was not. No effect without &#x60;query&#x60;. (optional, default to false)
      * @param  string $prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)
      * @param  string $x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. (optional)
      * @param  string $idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;. (optional)
@@ -9079,9 +9082,9 @@ class GoogleApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function googleGoogleLensVisualSearchAsync($url, $query = null, $country = null, $language = null, $gl = 'us', $hl = 'en', $product = false, $visual_matches = true, $exact_matches = false, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['googleGoogleLensVisualSearch'][0])
+    public function googleGoogleLensVisualSearchAsync($url, $query = null, $country = null, $language = null, $gl = 'us', $hl = 'en', $product = false, $visual_matches = true, $exact_matches = false, $image_only_fallback = false, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['googleGoogleLensVisualSearch'][0])
     {
-        return $this->googleGoogleLensVisualSearchAsyncWithHttpInfo($url, $query, $country, $language, $gl, $hl, $product, $visual_matches, $exact_matches, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType)
+        return $this->googleGoogleLensVisualSearchAsyncWithHttpInfo($url, $query, $country, $language, $gl, $hl, $product, $visual_matches, $exact_matches, $image_only_fallback, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -9103,6 +9106,7 @@ class GoogleApi
      * @param  bool $product Only the tiles Google marked buyable (price + stock), drawn from the same grid (optional, default to false)
      * @param  bool $visual_matches Always true in practice — &#x60;false&#x60; is reported back in &#x60;warnings&#x60; (optional, default to true)
      * @param  bool $exact_matches Return only the pages hosting this image, flagged exact_match. Available for most images (8/10 in sampling); falls back to the full grid otherwise, saying so in warnings (optional, default to false)
+     * @param  bool $image_only_fallback When Google does not answer the image together with &#x60;query&#x60;, return the matches for the image alone instead of an error, after about 15 seconds. &#x60;query_applied&#x60; in the response says whether the text was used, and &#x60;warnings&#x60; says when it was not. No effect without &#x60;query&#x60;. (optional, default to false)
      * @param  string $prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)
      * @param  string $x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. (optional)
      * @param  string $idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;. (optional)
@@ -9115,10 +9119,10 @@ class GoogleApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function googleGoogleLensVisualSearchAsyncWithHttpInfo($url, $query = null, $country = null, $language = null, $gl = 'us', $hl = 'en', $product = false, $visual_matches = true, $exact_matches = false, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['googleGoogleLensVisualSearch'][0])
+    public function googleGoogleLensVisualSearchAsyncWithHttpInfo($url, $query = null, $country = null, $language = null, $gl = 'us', $hl = 'en', $product = false, $visual_matches = true, $exact_matches = false, $image_only_fallback = false, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['googleGoogleLensVisualSearch'][0])
     {
         $returnType = 'mixed';
-        $request = $this->googleGoogleLensVisualSearchRequest($url, $query, $country, $language, $gl, $hl, $product, $visual_matches, $exact_matches, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
+        $request = $this->googleGoogleLensVisualSearchRequest($url, $query, $country, $language, $gl, $hl, $product, $visual_matches, $exact_matches, $image_only_fallback, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -9168,6 +9172,7 @@ class GoogleApi
      * @param  bool $product Only the tiles Google marked buyable (price + stock), drawn from the same grid (optional, default to false)
      * @param  bool $visual_matches Always true in practice — &#x60;false&#x60; is reported back in &#x60;warnings&#x60; (optional, default to true)
      * @param  bool $exact_matches Return only the pages hosting this image, flagged exact_match. Available for most images (8/10 in sampling); falls back to the full grid otherwise, saying so in warnings (optional, default to false)
+     * @param  bool $image_only_fallback When Google does not answer the image together with &#x60;query&#x60;, return the matches for the image alone instead of an error, after about 15 seconds. &#x60;query_applied&#x60; in the response says whether the text was used, and &#x60;warnings&#x60; says when it was not. No effect without &#x60;query&#x60;. (optional, default to false)
      * @param  string $prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)
      * @param  string $x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. (optional)
      * @param  string $idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;. (optional)
@@ -9180,7 +9185,7 @@ class GoogleApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function googleGoogleLensVisualSearchRequest($url, $query = null, $country = null, $language = null, $gl = 'us', $hl = 'en', $product = false, $visual_matches = true, $exact_matches = false, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['googleGoogleLensVisualSearch'][0])
+    public function googleGoogleLensVisualSearchRequest($url, $query = null, $country = null, $language = null, $gl = 'us', $hl = 'en', $product = false, $visual_matches = true, $exact_matches = false, $image_only_fallback = false, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['googleGoogleLensVisualSearch'][0])
     {
 
         // verify the required parameter 'url' is set
@@ -9189,6 +9194,7 @@ class GoogleApi
                 'Missing the required parameter $url when calling googleGoogleLensVisualSearch'
             );
         }
+
 
 
 
@@ -9304,6 +9310,15 @@ class GoogleApi
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $exact_matches,
             'exact_matches', // param base name
+            'boolean', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $image_only_fallback,
+            'image_only_fallback', // param base name
             'boolean', // openApiType
             'form', // style
             true, // explode

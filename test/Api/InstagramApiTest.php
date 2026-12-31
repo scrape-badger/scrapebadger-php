@@ -120,6 +120,18 @@ class InstagramApiTest extends TestCase
     }
 
     /**
+     * Test case for instagramGetCommentReplies
+     *
+     * Get comment replies.
+     *
+     */
+    public function testInstagramGetCommentReplies()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for instagramGetComments
      *
      * Get comments.
@@ -168,6 +180,18 @@ class InstagramApiTest extends TestCase
     }
 
     /**
+     * Test case for instagramGetHighlight
+     *
+     * Get highlight.
+     *
+     */
+    public function testInstagramGetHighlight()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for instagramGetHighlights
      *
      * Get highlights.
@@ -204,6 +228,30 @@ class InstagramApiTest extends TestCase
     }
 
     /**
+     * Test case for instagramGetOembed
+     *
+     * Get oEmbed.
+     *
+     */
+    public function testInstagramGetOembed()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for instagramGetPinnedPosts
+     *
+     * Get pinned posts.
+     *
+     */
+    public function testInstagramGetPinnedPosts()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for instagramGetPostReelDetail
      *
      * Get post/reel detail.
@@ -222,6 +270,18 @@ class InstagramApiTest extends TestCase
      *
      */
     public function testInstagramGetProfile()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for instagramGetStory
+     *
+     * Get story.
+     *
+     */
+    public function testInstagramGetStory()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
@@ -264,6 +324,30 @@ class InstagramApiTest extends TestCase
     }
 
     /**
+     * Test case for instagramGetUserVideos
+     *
+     * Get user videos.
+     *
+     */
+    public function testInstagramGetUserVideos()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for instagramHashtagReels
+     *
+     * Hashtag reels.
+     *
+     */
+    public function testInstagramHashtagReels()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for instagramHealth
      *
      * Health.
@@ -288,12 +372,36 @@ class InstagramApiTest extends TestCase
     }
 
     /**
+     * Test case for instagramMediaUsingAnAudioTrack
+     *
+     * Media using an audio track.
+     *
+     */
+    public function testInstagramMediaUsingAnAudioTrack()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for instagramRecentHashtagPosts
      *
      * Recent hashtag posts.
      *
      */
     public function testInstagramRecentHashtagPosts()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for instagramRecentLocationPosts
+     *
+     * Recent location posts.
+     *
+     */
+    public function testInstagramRecentLocationPosts()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
@@ -312,12 +420,72 @@ class InstagramApiTest extends TestCase
     }
 
     /**
+     * Test case for instagramSearchFollowers
+     *
+     * Search followers.
+     *
+     */
+    public function testInstagramSearchFollowers()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for instagramSearchHashtags
      *
      * Search hashtags.
      *
      */
     public function testInstagramSearchHashtags()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for instagramSearchLocations
+     *
+     * Search locations.
+     *
+     */
+    public function testInstagramSearchLocations()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for instagramSearchMusic
+     *
+     * Search music.
+     *
+     */
+    public function testInstagramSearchMusic()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for instagramSearchReels
+     *
+     * Search reels.
+     *
+     */
+    public function testInstagramSearchReels()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for instagramSearchSuggestions
+     *
+     * Search suggestions.
+     *
+     */
+    public function testInstagramSearchSuggestions()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
@@ -342,6 +510,30 @@ class InstagramApiTest extends TestCase
      *
      */
     public function testInstagramTopHashtagPosts()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for instagramTopLocationPosts
+     *
+     * Top location posts.
+     *
+     */
+    public function testInstagramTopLocationPosts()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for instagramTrendingAudio
+     *
+     * Trending audio.
+     *
+     */
+    public function testInstagramTrendingAudio()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

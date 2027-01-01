@@ -1496,7 +1496,7 @@ redditSearchRedditPosts($q, $subreddit, $sort, $t, $limit, $after, $prefer, $x_c
 
 Search Reddit posts
 
-Search Reddit's current web UI globally or within one or more subreddits.  Pass pagination.after unchanged with the same query, scope, sort and time filter. Search cursors expire after 30 minutes. Reddit's native page may contain fewer rows than limit; continue while after is present.  Reddit reads only the first 256 UTF-8 bytes of a search query and ignores the rest, so a longer query returns 422. Several subreddits are searched as (q) (subreddit:a OR subreddit:b ...), and that whole string counts toward the limit: split long subreddit lists across requests.
+Search Reddit posts globally or within one or more subreddits: up to ``limit`` posts per request.  Pass pagination.after unchanged with the same query, scope, sort and time filter. The first 10 posts of a page are complete; the later ones have no upvote_ratio, media or awards (Get Post has them). A page can hold fewer posts than limit, for example for nsfw:yes queries; continue while after is present. Cursors that start with rs1. expire after 30 minutes.  Reddit reads only the first 256 UTF-8 bytes of a search query and ignores the rest, so a longer query returns 422. Several subreddits are searched as (q) (subreddit:a OR subreddit:b ...), and that whole string counts toward the limit: split long subreddit lists across requests.
 
 ### Example
 

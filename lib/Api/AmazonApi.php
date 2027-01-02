@@ -4568,7 +4568,9 @@ class AmazonApi
      *
      * @param  string $seller_id seller_id (required)
      * @param  string $domain domain (optional, default to 'com')
-     * @param  int $page page (optional, default to 1)
+     * @param  int $page Page number, up to 170: Amazon repeats the last page after that. A page past the end of a shorter storefront has no products and is not billed. (optional, default to 1)
+     * @param  float $min_price Lowest price, to the cent, in the marketplace&#39;s currency. Read a storefront of more than 170 pages in price ranges. (optional)
+     * @param  float $max_price Highest price, to the cent, in the marketplace&#39;s currency. (optional)
      * @param  string $prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)
      * @param  string $x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. (optional)
      * @param  string $idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;. (optional)
@@ -4582,9 +4584,9 @@ class AmazonApi
      * @throws \InvalidArgumentException
      * @return mixed|\ScrapeBadger\Model\HTTPValidationError|\ScrapeBadger\Model\AsyncAccepted
      */
-    public function amazonGetSellerStorefrontProducts($seller_id, $domain = 'com', $page = 1, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['amazonGetSellerStorefrontProducts'][0])
+    public function amazonGetSellerStorefrontProducts($seller_id, $domain = 'com', $page = 1, $min_price = null, $max_price = null, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['amazonGetSellerStorefrontProducts'][0])
     {
-        list($response) = $this->amazonGetSellerStorefrontProductsWithHttpInfo($seller_id, $domain, $page, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
+        list($response) = $this->amazonGetSellerStorefrontProductsWithHttpInfo($seller_id, $domain, $page, $min_price, $max_price, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
         return $response;
     }
 
@@ -4595,7 +4597,9 @@ class AmazonApi
      *
      * @param  string $seller_id (required)
      * @param  string $domain (optional, default to 'com')
-     * @param  int $page (optional, default to 1)
+     * @param  int $page Page number, up to 170: Amazon repeats the last page after that. A page past the end of a shorter storefront has no products and is not billed. (optional, default to 1)
+     * @param  float $min_price Lowest price, to the cent, in the marketplace&#39;s currency. Read a storefront of more than 170 pages in price ranges. (optional)
+     * @param  float $max_price Highest price, to the cent, in the marketplace&#39;s currency. (optional)
      * @param  string $prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)
      * @param  string $x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. (optional)
      * @param  string $idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;. (optional)
@@ -4609,9 +4613,9 @@ class AmazonApi
      * @throws \InvalidArgumentException
      * @return array of mixed|\ScrapeBadger\Model\HTTPValidationError|\ScrapeBadger\Model\AsyncAccepted, HTTP status code, HTTP response headers (array of strings)
      */
-    public function amazonGetSellerStorefrontProductsWithHttpInfo($seller_id, $domain = 'com', $page = 1, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['amazonGetSellerStorefrontProducts'][0])
+    public function amazonGetSellerStorefrontProductsWithHttpInfo($seller_id, $domain = 'com', $page = 1, $min_price = null, $max_price = null, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['amazonGetSellerStorefrontProducts'][0])
     {
-        $request = $this->amazonGetSellerStorefrontProductsRequest($seller_id, $domain, $page, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
+        $request = $this->amazonGetSellerStorefrontProductsRequest($seller_id, $domain, $page, $min_price, $max_price, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -4799,7 +4803,9 @@ class AmazonApi
      *
      * @param  string $seller_id (required)
      * @param  string $domain (optional, default to 'com')
-     * @param  int $page (optional, default to 1)
+     * @param  int $page Page number, up to 170: Amazon repeats the last page after that. A page past the end of a shorter storefront has no products and is not billed. (optional, default to 1)
+     * @param  float $min_price Lowest price, to the cent, in the marketplace&#39;s currency. Read a storefront of more than 170 pages in price ranges. (optional)
+     * @param  float $max_price Highest price, to the cent, in the marketplace&#39;s currency. (optional)
      * @param  string $prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)
      * @param  string $x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. (optional)
      * @param  string $idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;. (optional)
@@ -4812,9 +4818,9 @@ class AmazonApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function amazonGetSellerStorefrontProductsAsync($seller_id, $domain = 'com', $page = 1, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['amazonGetSellerStorefrontProducts'][0])
+    public function amazonGetSellerStorefrontProductsAsync($seller_id, $domain = 'com', $page = 1, $min_price = null, $max_price = null, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['amazonGetSellerStorefrontProducts'][0])
     {
-        return $this->amazonGetSellerStorefrontProductsAsyncWithHttpInfo($seller_id, $domain, $page, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType)
+        return $this->amazonGetSellerStorefrontProductsAsyncWithHttpInfo($seller_id, $domain, $page, $min_price, $max_price, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -4829,7 +4835,9 @@ class AmazonApi
      *
      * @param  string $seller_id (required)
      * @param  string $domain (optional, default to 'com')
-     * @param  int $page (optional, default to 1)
+     * @param  int $page Page number, up to 170: Amazon repeats the last page after that. A page past the end of a shorter storefront has no products and is not billed. (optional, default to 1)
+     * @param  float $min_price Lowest price, to the cent, in the marketplace&#39;s currency. Read a storefront of more than 170 pages in price ranges. (optional)
+     * @param  float $max_price Highest price, to the cent, in the marketplace&#39;s currency. (optional)
      * @param  string $prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)
      * @param  string $x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. (optional)
      * @param  string $idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;. (optional)
@@ -4842,10 +4850,10 @@ class AmazonApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function amazonGetSellerStorefrontProductsAsyncWithHttpInfo($seller_id, $domain = 'com', $page = 1, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['amazonGetSellerStorefrontProducts'][0])
+    public function amazonGetSellerStorefrontProductsAsyncWithHttpInfo($seller_id, $domain = 'com', $page = 1, $min_price = null, $max_price = null, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['amazonGetSellerStorefrontProducts'][0])
     {
         $returnType = 'mixed';
-        $request = $this->amazonGetSellerStorefrontProductsRequest($seller_id, $domain, $page, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
+        $request = $this->amazonGetSellerStorefrontProductsRequest($seller_id, $domain, $page, $min_price, $max_price, $prefer, $x_callback_url, $idempotency_key, $async, $async_wait, $callback_url, $idempotency_key2, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -4888,7 +4896,9 @@ class AmazonApi
      *
      * @param  string $seller_id (required)
      * @param  string $domain (optional, default to 'com')
-     * @param  int $page (optional, default to 1)
+     * @param  int $page Page number, up to 170: Amazon repeats the last page after that. A page past the end of a shorter storefront has no products and is not billed. (optional, default to 1)
+     * @param  float $min_price Lowest price, to the cent, in the marketplace&#39;s currency. Read a storefront of more than 170 pages in price ranges. (optional)
+     * @param  float $max_price Highest price, to the cent, in the marketplace&#39;s currency. (optional)
      * @param  string $prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)
      * @param  string $x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. (optional)
      * @param  string $idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;. (optional)
@@ -4901,7 +4911,7 @@ class AmazonApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function amazonGetSellerStorefrontProductsRequest($seller_id, $domain = 'com', $page = 1, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['amazonGetSellerStorefrontProducts'][0])
+    public function amazonGetSellerStorefrontProductsRequest($seller_id, $domain = 'com', $page = 1, $min_price = null, $max_price = null, $prefer = null, $x_callback_url = null, $idempotency_key = null, $async = null, $async_wait = null, $callback_url = null, $idempotency_key2 = null, string $contentType = self::contentTypes['amazonGetSellerStorefrontProducts'][0])
     {
 
         // verify the required parameter 'seller_id' is set
@@ -4912,8 +4922,19 @@ class AmazonApi
         }
 
 
+        if ($page !== null && $page > 170) {
+            throw new \InvalidArgumentException('invalid value for "$page" when calling AmazonApi.amazonGetSellerStorefrontProducts, must be smaller than or equal to 170.');
+        }
         if ($page !== null && $page < 1) {
             throw new \InvalidArgumentException('invalid value for "$page" when calling AmazonApi.amazonGetSellerStorefrontProducts, must be bigger than or equal to 1.');
+        }
+        
+        if ($min_price !== null && $min_price < 0) {
+            throw new \InvalidArgumentException('invalid value for "$min_price" when calling AmazonApi.amazonGetSellerStorefrontProducts, must be bigger than or equal to 0.');
+        }
+        
+        if ($max_price !== null && $max_price < 0) {
+            throw new \InvalidArgumentException('invalid value for "$max_price" when calling AmazonApi.amazonGetSellerStorefrontProducts, must be bigger than or equal to 0.');
         }
         
 
@@ -4960,6 +4981,24 @@ class AmazonApi
             $page,
             'page', // param base name
             'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $min_price,
+            'min_price', // param base name
+            'number', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $max_price,
+            'max_price', // param base name
+            'number', // openApiType
             'form', // style
             true, // explode
             false // required

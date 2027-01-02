@@ -207,6 +207,8 @@ docs/Model/KayakFlightOffer.md
 docs/Model/KayakFlightSearch.md
 docs/Model/KayakFlightSegment.md
 docs/Model/KayakHotel.md
+docs/Model/KayakHotelCalendar.md
+docs/Model/KayakHotelCalendarDay.md
 docs/Model/KayakHotelDetails.md
 docs/Model/KayakHotelFilters.md
 docs/Model/KayakHotelOffer.md
@@ -511,6 +513,8 @@ lib/Model/KayakFlightOffer.php
 lib/Model/KayakFlightSearch.php
 lib/Model/KayakFlightSegment.php
 lib/Model/KayakHotel.php
+lib/Model/KayakHotelCalendar.php
+lib/Model/KayakHotelCalendarDay.php
 lib/Model/KayakHotelDetails.php
 lib/Model/KayakHotelFilters.php
 lib/Model/KayakHotelOffer.php
@@ -813,6 +817,8 @@ test/Model/KayakFlightOfferTest.php
 test/Model/KayakFlightSearchTest.php
 test/Model/KayakFlightSegmentTest.php
 test/Model/KayakFlightTest.php
+test/Model/KayakHotelCalendarDayTest.php
+test/Model/KayakHotelCalendarTest.php
 test/Model/KayakHotelDetailsTest.php
 test/Model/KayakHotelFiltersTest.php
 test/Model/KayakHotelOfferTest.php

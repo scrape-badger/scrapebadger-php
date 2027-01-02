@@ -132,6 +132,18 @@ class KayakApiTest extends TestCase
     }
 
     /**
+     * Test case for kayakGetHotelCalendar
+     *
+     * Get hotel calendar.
+     *
+     */
+    public function testKayakGetHotelCalendar()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for kayakGetHotelRates
      *
      * Get hotel rates.

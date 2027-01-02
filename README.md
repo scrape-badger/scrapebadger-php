@@ -482,6 +482,7 @@ Class | Method | HTTP request | Description
 *KayakApi* | [**kayakGetCarPriceCalendar**](docs/Api/KayakApi.md#kayakgetcarpricecalendar) | **GET** /v1/kayak/cars/calendar | Get car price calendar
 *KayakApi* | [**kayakGetFlightPriceCalendar**](docs/Api/KayakApi.md#kayakgetflightpricecalendar) | **GET** /v1/kayak/flights/calendar | Get flight price calendar
 *KayakApi* | [**kayakGetHotel**](docs/Api/KayakApi.md#kayakgethotel) | **GET** /v1/kayak/hotels/{hotel_id} | Get hotel
+*KayakApi* | [**kayakGetHotelCalendar**](docs/Api/KayakApi.md#kayakgethotelcalendar) | **GET** /v1/kayak/hotels/calendar | Get hotel calendar
 *KayakApi* | [**kayakGetHotelRates**](docs/Api/KayakApi.md#kayakgethotelrates) | **GET** /v1/kayak/hotels/{hotel_id}/rates | Get hotel rates
 *KayakApi* | [**kayakGetHotelReviews**](docs/Api/KayakApi.md#kayakgethotelreviews) | **GET** /v1/kayak/hotels/{hotel_id}/reviews | Get hotel reviews
 *KayakApi* | [**kayakKayakScraperHealthCheck**](docs/Api/KayakApi.md#kayakkayakscraperhealthcheck) | **GET** /v1/kayak/health | Kayak scraper health check
@@ -1011,6 +1012,8 @@ Class | Method | HTTP request | Description
 - [KayakFlightSearch](docs/Model/KayakFlightSearch.md)
 - [KayakFlightSegment](docs/Model/KayakFlightSegment.md)
 - [KayakHotel](docs/Model/KayakHotel.md)
+- [KayakHotelCalendar](docs/Model/KayakHotelCalendar.md)
+- [KayakHotelCalendarDay](docs/Model/KayakHotelCalendarDay.md)
 - [KayakHotelDetails](docs/Model/KayakHotelDetails.md)
 - [KayakHotelFilters](docs/Model/KayakHotelFilters.md)
 - [KayakHotelOffer](docs/Model/KayakHotelOffer.md)
